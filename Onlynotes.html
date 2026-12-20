@@ -8,13 +8,21 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A0A0A">
+<meta name="description" content="Onlynotes: free past exam papers for Bangladeshi university students. Practise with a timer, check answers, and share papers with your classmates.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onlynotes">
+<meta property="og:title" content="Onlynotes - Past exam papers for university students">
+<meta property="og:description" content="Browse past papers by university and department, practise with a timer, then check the answers.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Onlynotes - Past exam papers for university students">
+<meta name="twitter:description" content="Browse past papers by university and department, practise with a timer, then check the answers.">
 <style>
 :root{--bg:#0A0A0A;--card:#161616;--cardb:#262626;--ink:#fff;--muted:#9A9A9A;--accent:#14B8A6;--nav:#111;--hdr:rgba(10,10,10,.88);--code:#5EEAD4;--tabon:#0F3D3A;--tabink:#5EEAD4;--hover:#3a3a3a;--tagbg:#262626;--tagink:#ddd;--sk1:#161616;--sk2:#222;--toastbg:#fff;--toastink:#111;--logo-ink:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 :root[data-theme="light"]{--bg:#FFFFFF;--card:#F4F5F7;--cardb:#E3E6EB;--ink:#0A0A0A;--muted:#5F6672;--accent:#0D9488;--nav:#fff;--hdr:rgba(255,255,255,.92);--code:#0F766E;--tabon:#CCFBF1;--tabink:#0F766E;--hover:#C4CAD3;--tagbg:#E8EAEE;--tagink:#374151;--sk1:#EEF0F3;--sk2:#E2E5EA;--toastbg:#0A0A0A;--toastink:#fff;--logo-ink:#0A0A0A;color-scheme:light}
 .lt{stroke:var(--logo-ink)}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:96px}
+body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI","Nirmala UI","Noto Sans Bengali",sans-serif;padding-bottom:96px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hdr);backdrop-filter:blur(14px);border-bottom:1px solid var(--cardb)}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
@@ -77,17 +85,18 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-
 .frow{margin-top:10px}.frow img{max-height:240px;object-fit:contain;margin-top:6px}.frow .btn{min-height:40px;margin-top:6px}.cname{overflow-wrap:anywhere;text-align:center}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--toastbg);color:var(--toastink);border-radius:99px;padding:10px 18px;font-size:14px;font-weight:700;max-width:90vw}
 .pv{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pv img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--cardb)}.sol{white-space:pre-wrap;margin:8px 0;overflow-wrap:anywhere}
+@media(max-width:420px){.icb{width:38px;height:38px}.brand svg{height:38px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>try{if(localStorage.getItem("onlynotes-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 </head>
 <body>
-<header><div class="wrap bar"><button class="brand" data-a="home" aria-label="Onlynotes, go to the home page" style="background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;min-height:44px"><svg xmlns="http://www.w3.org/2000/svg" height="46" style="display:block" viewBox="0 0 1364 512" role="img" aria-label="Only Notes"><defs><linearGradient id="lg" x1=".75" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#3FDDF2"/><stop offset=".5" stop-color="#2A8CF6"/><stop offset="1" stop-color="#1560E6"/></linearGradient><radialGradient id="lh" cx=".72" cy=".18" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lg)"/><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lh)"/><ellipse cx="205" cy="225" rx="26" ry="40" fill="#fff"/><path d="M285 238Q310 200 335 238" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M195 318Q256 380 330 312" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/></g><g transform="translate(540 107.6) scale(0.9)" fill="none" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2F7BFF" transform="translate(-12 12)"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g><g class="lt"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g></g></svg></button><div style="display:flex;gap:8px;align-items:center"><button class="pill" id="unib" data-a="unis" aria-label="Change university" style="color:var(--ink);font-family:inherit;cursor:pointer;min-height:44px">🎓 DU ▾</button><button class="icb" id="acct" data-a="acct" aria-label="Sign in with Google">👤</button><button class="icb" id="thm" data-a="theme" aria-label="Switch light or dark theme">☀️</button></div></div></header>
+<header><div class="wrap bar"><button class="brand" data-a="home" aria-label="Onlynotes, go to the home page" style="background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;min-height:44px"><svg xmlns="http://www.w3.org/2000/svg" height="46" style="display:block" viewBox="0 0 1364 512" role="img" aria-label="Only Notes"><defs><linearGradient id="lg" x1=".75" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#3FDDF2"/><stop offset=".5" stop-color="#2A8CF6"/><stop offset="1" stop-color="#1560E6"/></linearGradient><radialGradient id="lh" cx=".72" cy=".18" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lg)"/><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lh)"/><ellipse cx="205" cy="225" rx="26" ry="40" fill="#fff"/><path d="M285 238Q310 200 335 238" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M195 318Q256 380 330 312" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/></g><g transform="translate(540 107.6) scale(0.9)" fill="none" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2F7BFF" transform="translate(-12 12)"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g><g class="lt"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g></g></svg></button><div style="display:flex;gap:8px;align-items:center"><button class="pill" id="unib" data-a="unis" aria-label="Change university" style="color:var(--ink);font-family:inherit;cursor:pointer;min-height:44px">🎓 DU ▾</button><button class="icb" id="lng" data-a="lang" aria-label="Change language" style="font-size:13px;font-weight:800">বাং</button><button class="icb" id="acct" data-a="acct" aria-label="Sign in with Google">👤</button><button class="icb" id="thm" data-a="theme" aria-label="Switch light or dark theme">☀️</button></div></div></header>
 <main class="wrap" id="app"></main>
 <nav class="tabs" aria-label="Main">
 <button class="tab" data-a="go:browse"><span class="em">🏠</span>Home</button>
 <button class="tab" data-a="go:upload"><span class="em">📤</span>Upload</button>
-<button class="tab" data-a="go:admin"><span class="em">🛡️</span>Admin<span id="bd"></span></button>
+<button class="tab" id="admtab" style="display:none" data-a="go:admin"><span class="em">🛡️</span>Admin<span id="bd"></span></button>
 </nav>
 <div id="ovh"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -151,9 +160,9 @@ async function load(){
 }
 async function loadPending(){
   const r = await sb.from("papers").select("*").eq("status","pending").order("created_at");
-  S.pending = r.data || []; badge();
+  S.pending = r.data || []; const q = await sb.from("paper_reports").select("*").order("created_at", {ascending:false}); S.reports = q.data || []; badge();
 }
-function badge(){ $("#bd").innerHTML = S.isAdmin && S.pending.length ? `<span class="badge">${S.pending.length}</span>` : ""; }
+function badge(){ const n = S.pending.length + (S.reports || []).length; $("#bd").innerHTML = S.isAdmin && n ? `<span class="badge">${n}</span>` : ""; }
 async function setUser(u){
   S.user = u; S.isAdmin = false;
   if (u) {
@@ -217,7 +226,7 @@ function courseOpts(dep){
 function card(p, pend){
   const known = cof(p), c = known || {title:""}, n = p.file_paths.length, x = EX[p.exam_type] || ["#64748B","📄"];
   const ans = p.answer_paths && p.answer_paths.length;
-  return `<button class="cr" data-a="view:${pend?"p":"a"}:${p.id}"><span class="ct" style="background:${x[0]}">${x[1]}</span><span style="min-width:0"><span class="code">${esc(p.course_code)}</span><b>${esc(c.title)}</b><span class="tags"><i style="background:${TR[p.trimester]||"#5EEAD4"};color:#0A0A0A">${termLabel(p)} ${p.exam_year}</i><i style="background:${x[0]};color:#0A0A0A">${p.exam_type}</i><i>${n} file${n>1?"s":""}</i>${ans?'<i style="background:#FBBF24;color:#0A0A0A">answers</i>':""}${pend&&!known?'<i style="background:#FBBF24;color:#0A0A0A">custom course</i>':""}${pend?`<i>${esc(U(p))}</i>`:""}</span></span></button>`;
+  return `<button class="cr" data-a="view:${pend?"p":"a"}:${p.id}"><span class="ct" style="background:${x[0]}">${x[1]}</span><span style="min-width:0"><span class="code">${esc(p.course_code)}</span><b>${esc(c.title)}</b><span class="tags"><i style="background:${TR[p.trimester]||"#5EEAD4"};color:#0A0A0A">${termLabel(p)} ${p.exam_year}</i><i style="background:${x[0]};color:#0A0A0A">${p.exam_type}</i><i>${n} file${n>1?"s":""}</i>${ans?'<i style="background:#FBBF24;color:#0A0A0A">answers</i>':""}${p.practice_count?`<i>🔥 ${p.practice_count}</i>`:""}${bms().includes(p.id)?"<i>⭐</i>":""}${pend&&!known?'<i style="background:#FBBF24;color:#0A0A0A">custom course</i>':""}${pend?`<i>${esc(U(p))}</i>`:""}</span></span></button>`;
 }
 function cgrid(){
   const cm = cmap(), cnt = {}, dp = {};
@@ -233,9 +242,10 @@ function results(){
   const list = S.papers.filter(p => {
     const c = cof(p) || {};
     return (!q || (p.course_code+" "+(c.title||"")).toLowerCase().includes(q)) &&
-      inDept(p) && (!S.course || p.course_code===S.course) && (S.tri==="All" || p.trimester===S.tri) && (S.ex==="All" || p.exam_type===S.ex) && (!S.yr || p.exam_year===S.yr);
+      inDept(p) && (!S.course || p.course_code===S.course) && (S.tri==="All" || p.trimester===S.tri) && (S.ex==="All" || p.exam_type===S.ex) && (!S.yr || p.exam_year===S.yr) && (!S.saved || bms().includes(p.id));
   });
   if (!list.length) return `<div class="empty"><b>No papers found</b>Try different filters, or be the first to upload one in the Upload tab.</div>`;
+  if (S.sort === "Most practiced") list.sort((a, b) => (b.practice_count || 0) - (a.practice_count || 0)); else list.sort((a, b) => b.exam_year - a.exam_year || String(b.created_at).localeCompare(String(a.created_at)));
   return `<div class="list">${list.map(p => card(p,false)).join("")}</div>`;
 }
 function chips(arr, cur, key, col){ return arr.map(v => `<button class="chip" ${col&&col[v]?`style="--c:${col[v]}"`:""} aria-pressed="${String(cur)===String(v)}" data-a="f:${key}:${v}">${v==0?"All years":v}</button>`).join(""); }
@@ -246,14 +256,15 @@ function browse(){
   <div class="sw"><span aria-hidden="true">🔍</span><input class="search" id="q" type="search" aria-label="Search by course name or code" placeholder="Search course name or code" value="${esc(S.q)}"></div>
   ${deptChips()}
   <div class="ft"><button class="fti" data-a="goto:courses"><span class="em">📦</span>Question Bank</button><button class="fti" data-a="rand"><span class="em">⚡</span>Quick Practice</button><button class="fti" data-a="go:upload"><span class="em">📤</span>Upload Paper</button><button class="fti" data-a="goto:papers"><span class="em">📄</span>Latest Papers</button></div>
-  ${examBox()}${topContrib()}
+  ${histBox()}${examBox()}${topContrib()}
   <h2 id="courses">Courses</h2>${S.loading ? '<div class="cg"><div class="sk"></div><div class="sk"></div></div>' : cgrid()}
   <h2 id="papers">Papers</h2>
   <div class="chips" role="group" aria-label="${termWord()}">${chips(["All",...terms()],S.tri,"tri",TR)}</div>
   <div class="chips" role="group" aria-label="Exam type">${chips(["All","Midterm","Final","Quiz"],S.ex,"ex",E6)}</div>
   <div class="chips" role="group" aria-label="Year">${chips([0,...yrs],S.yr,"yr")}</div>
+  <div class="chips" role="group" aria-label="Sort">${chips(["Newest first","Most practiced"],S.sort,"sort")}<button class="chip" aria-pressed="${!!S.saved}" data-a="saved">⭐ Saved (${bms().length})</button></div>
   ${S.course ? `<div class="chips"><button class="chip" aria-pressed="true" data-a="course:">${esc(S.course)} ✕</button></div>` : ""}
-  <div id="res">${results()}</div>${reqBox()}`;
+  ${prepBox()}<div id="res">${results()}</div>${reqBox()}`;
 }
 function upload(){
   if (S.sent) return `<div class="panel" style="text-align:center"><h2>Sent for approval</h2><p class="lead">Thank you! An admin will check your upload. It will appear in Browse once approved.</p><button class="btn p" data-a="again">Upload another</button></div>`;
@@ -281,6 +292,7 @@ function admin(){
   if (!S.isAdmin) return `<h1>Admin.</h1><div class="empty"><b>This account is not an admin</b><button class="btn" style="margin-top:12px" data-a="logout">Sign out</button></div>`;
   return `<h1>Pending uploads.</h1><p class="lead">${S.pending.length} waiting for approval.</p>
   ${S.pending.length ? `<div class="list">${S.pending.map(p => card(p,true)).join("")}</div>` : `<div class="empty"><b>All caught up</b>New uploads appear here instantly.</div>`}
+  ${reportsBox()}
   <h2>Add courses</h2>
   <form id="addc" class="panel">
   <label class="fld"><span>University</span><select name="uni">${uniOpts(S.uni)}</select></label>
@@ -308,6 +320,7 @@ function admin(){
   <div class="acts"><button class="btn" data-a="logout">Sign out</button></div>`;
 }
 function render(){
+  syncAdmin();
   const ub = $("#unib"); if (ub) ub.textContent = "🎓 " + S.uni + " ▾";
   const ab = $("#acct"); if (ab) { ab.textContent = S.user ? myName().charAt(0).toUpperCase() : "👤"; ab.setAttribute("aria-label", S.user ? "Signed in as " + myName() + ". Tap to sign out" : "Sign in with Google"); }
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-current", b.dataset.a === "go:"+S.view ? "page" : "false"));
@@ -356,9 +369,10 @@ async function submitUpload(form){
 async function openPaper(pend, id){
   stopT(); const p = (pend ? S.pending : S.papers).find(x => x.id === id); if (!p) return;
   const c = cof(p) || {title:""};
-  $("#ovh").innerHTML = `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-label="Paper viewer"><div class="acts" style="justify-content:space-between;margin:0"><b>${esc(p.course_code)} ${esc(c.title)}</b><button class="btn" data-a="close">Close</button></div><p class="sub">${termLabel(p)} ${p.exam_year} &middot; ${p.exam_type}</p>${p.uploader_name?`<p class="sub">Uploaded by ${esc(p.uploader_name)}</p>`:""}${p.uploader_note?`<p class="sub">Note: ${esc(p.uploader_note)}</p>`:""}<div id="prac" style="position:sticky;top:0;z-index:2"></div><div id="files"><p class="sub">Loading...</p></div><div id="soc"></div><div id="adm"></div><div class="acts" id="vact"></div></div></div>`;
+  if (!pend) history.replaceState(null, "", "#paper=" + id);
+  $("#ovh").innerHTML = `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-label="Paper viewer"><div class="acts" style="justify-content:space-between;margin:0"><b>${esc(p.course_code)} ${esc(c.title)}</b><button class="btn" data-a="close">Close</button></div><p class="sub">${termLabel(p)} ${p.exam_year} &middot; ${p.exam_type}</p>${p.uploader_name?`<p class="sub">Uploaded by ${esc(p.uploader_name)}</p>`:""}${p.uploader_note?`<p class="sub">Note: ${esc(p.uploader_note)}</p>`:""}<div class="acts" id="uact"></div><div id="prac" style="position:sticky;top:0;z-index:2"></div><div id="files"><p class="sub">Loading...</p></div><div id="soc"></div><div id="adm"></div><div class="acts" id="vact"></div></div></div>`;
   if (S.isAdmin) $("#vact").innerHTML = pend ? `<button class="btn g" data-a="ok:${p.id}">Approve</button><button class="btn r" data-a="no:${p.id}">Reject</button>` : `<button class="btn r" data-a="del:${p.id}" id="delb">Delete paper</button>`;
-  if (!pend) pracIdle(p);
+  if (!pend) { pracIdle(p); $("#uact").innerHTML = actBtns(p); }
   if (S.isAdmin) adminPanel(p, pend);
   $("#files").innerHTML = await signedHTML(p.file_paths, "Page");
   if (!pend) loadSocial(p);
@@ -385,13 +399,14 @@ function startT(id){
   const m = Math.floor(Number($("#mins").value));
   if (!(m >= 1 && m <= 300)) { toast("Enter between 1 and 300 minutes"); return; }
   stopT();
+  const bp = S.papers.find(x => x.id === id); if (bp) bp.practice_count = (bp.practice_count || 0) + 1; sb.rpc("bump_practice", {pid:id}).then(() => {}, () => {});
   const e = $("#prac"); e.style.position = "sticky";
   e.innerHTML = `<div class="panel" style="text-align:center;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.35)"><div id="tt" role="timer" aria-label="Time left" style="font:800 44px/1 inherit"></div><p class="sub">Answers unlock when the timer ends.</p><button class="btn" data-a="tend:${id}">Finish early and show answers</button></div>`;
-  T = {end: Date.now() + m*60000, left: m*60, iv: setInterval(() => { tick(); if (T && T.left <= 0) endT(id); }, 1000)};
+  T = {start: Date.now(), end: Date.now() + m*60000, left: m*60, iv: setInterval(() => { tick(); if (T && T.left <= 0) endT(id); }, 1000)};
   tick();
 }
 async function endT(id){
-  stopT();
+  const tt = T; stopT(); logPractice(id, tt);
   const p = S.papers.find(x => x.id === id), e = $("#prac"); if (!p || !e) return;
   try { if (navigator.vibrate) navigator.vibrate(300); } catch (_) {}
   e.style.position = "static";
@@ -508,7 +523,7 @@ async function addUni(form){
   if (r.error) { err.textContent = r.error.code === "23505" ? "That code already exists." : "Could not add the university. Make sure the database update was run."; return; }
   toast("University added"); form.reset(); err.textContent = ""; await load();
 }
-function closeP(){ stopT(); $("#ovh").innerHTML = ""; }
+function closeP(){ stopT(); $("#ovh").innerHTML = ""; if (location.hash.startsWith("#paper=")) history.replaceState(null, "", location.pathname + location.search); }
 async function review(id, status){
   const p = S.pending.find(x => x.id === id); if (!p) return;
   const r = await sb.from("papers").update({status, reviewed_at:new Date().toISOString(), reviewed_by:S.user.id}).eq("id", id);
@@ -595,6 +610,127 @@ async function delSocial(kind, id, pid){
 }
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
+S.sort = "Newest first";
+const BN = {"Home":"হোম","Upload":"আপলোড","Admin":"অ্যাডমিন","Ready to practise?":"প্র্যাকটিসের জন্য প্রস্তুত?","Question Bank":"প্রশ্নব্যাংক","Quick Practice":"দ্রুত অনুশীলন","Upload Paper":"প্রশ্ন আপলোড","Latest Papers":"সাম্প্রতিক প্রশ্ন","Courses":"কোর্সসমূহ","Papers":"প্রশ্নপত্র","All":"সব","All years":"সব বছর","All departments":"সব বিভাগ","Midterm":"মিডটার্ম","Final":"ফাইনাল","Quiz":"কুইজ","Spring":"স্প্রিং","Summer":"সামার","Fall":"ফল","Newest first":"নতুন আগে","Most practiced":"সবচেয়ে বেশি অনুশীলিত","Close":"বন্ধ করুন","Practice with a timer":"টাইমার দিয়ে অনুশীলন করুন","Set your time and try the questions. The answers unlock when the timer ends.":"সময় ঠিক করে প্রশ্নগুলো সমাধান করুন। টাইমার শেষ হলে উত্তর খুলে যাবে।","Or type minutes":"অথবা মিনিট লিখুন","Start timer":"টাইমার শুরু করুন","Answers unlock when the timer ends.":"টাইমার শেষ হলে উত্তর খুলবে।","Finish early and show answers":"আগে শেষ করে উত্তর দেখুন","Answers":"উত্তর","Loading...":"লোড হচ্ছে...","Loading answers...":"উত্তর লোড হচ্ছে...","No answer sheet has been added for this paper yet.":"এই প্রশ্নের উত্তরপত্র এখনো যোগ করা হয়নি।","No papers yet":"এখনো কোনো প্রশ্ন নেই","Be the first: tap Upload and share a paper.":"প্রথমজন হোন: আপলোডে ট্যাপ করে একটি প্রশ্ন শেয়ার করুন।","No papers found":"কোনো প্রশ্ন পাওয়া যায়নি","Try different filters, or be the first to upload one in the Upload tab.":"অন্য ফিল্টার চেষ্টা করুন, অথবা আপলোড ট্যাবে প্রথম প্রশ্নটি আপলোড করুন।","Something went wrong":"কিছু একটা ভুল হয়েছে","Could not load papers. Check your internet and try again.":"প্রশ্ন লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।","Offline. Showing saved papers.":"অফলাইন। সংরক্ষিত প্রশ্ন দেখানো হচ্ছে।","Upload a paper.":"প্রশ্ন আপলোড করুন।","Add clear photos of the question paper. Uploads are checked by an admin before anyone sees them.":"প্রশ্নপত্রের পরিষ্কার ছবি দিন। কেউ দেখার আগে অ্যাডমিন যাচাই করবেন।","Department":"বিভাগ","Choose a department":"বিভাগ বাছাই করুন","Course (type the code or name)":"কোর্স (কোড বা নাম লিখুন)","Pick a suggestion if you see your course, or just type it yourself. An admin will check it and fix the name if needed.":"আপনার কোর্স দেখলে সাজেশন থেকে বাছুন, নইলে নিজে লিখুন। দরকার হলে অ্যাডমিন নাম ঠিক করে দেবেন।","Exam year":"পরীক্ষার বছর","Exam type":"পরীক্ষার ধরন","Semester (year.semester, like 2.1)":"সেমিস্টার (বর্ষ.সেমিস্টার, যেমন ২.১)","Trimester":"ট্রাইমেস্টার","Photos or PDF (up to 10 files)":"ছবি বা পিডিএফ (সর্বোচ্চ ১০টি ফাইল)","Answer sheet photos or PDF (optional, up to 10 files)":"উত্তরপত্রের ছবি বা পিডিএফ (ঐচ্ছিক, সর্বোচ্চ ১০টি)","Your name or nickname (optional, shown as credit)":"আপনার নাম বা ডাকনাম (ঐচ্ছিক, ক্রেডিট হিসেবে দেখানো হবে)","Note (optional)":"নোট (ঐচ্ছিক)","Photos are shrunk automatically. PDFs must be under 4 MB.":"ছবি নিজে থেকেই ছোট হবে। পিডিএফ ৪ এমবির কম হতে হবে।","Send for approval":"অনুমোদনের জন্য পাঠান","Uploading...":"আপলোড হচ্ছে...","Sent for approval":"অনুমোদনের জন্য পাঠানো হয়েছে","Thank you! An admin will check your upload. It will appear in Browse once approved.":"ধন্যবাদ! অ্যাডমিন আপনার আপলোড যাচাই করবেন। অনুমোদনের পর এটি দেখা যাবে।","Upload another":"আরেকটি আপলোড করুন","Choose your university":"বিশ্ববিদ্যালয় বাছাই করুন","Public":"পাবলিক","Private":"প্রাইভেট","International":"আন্তর্জাতিক","No university found":"কোনো বিশ্ববিদ্যালয় পাওয়া যায়নি","Sign in with Google":"গুগল দিয়ে সাইন ইন করুন","to post or vote.":"করে পোস্ট বা ভোট দিন।","Student solutions":"শিক্ষার্থীদের সমাধান","Comments":"মন্তব্য","Post solution":"সমাধান পোস্ট করুন","Post comment":"মন্তব্য পোস্ট করুন","Your solution":"আপনার সমাধান","Question (e.g. Q3)":"প্রশ্ন (যেমন Q3)","Add a comment":"মন্তব্য লিখুন","No solutions yet. Add the first one.":"এখনো কোনো সমাধান নেই। প্রথমটি যোগ করুন।","No comments yet. Ask how to solve a question.":"এখনো কোনো মন্তব্য নেই। কোনো প্রশ্ন কীভাবে করতে হয় জিজ্ঞেস করুন।","Delete":"মুছুন","Exam countdown":"পরীক্ষার কাউন্টডাউন","Exam name (optional)":"পরীক্ষার নাম (ঐচ্ছিক)","Exam date":"পরীক্ষার তারিখ","Start countdown":"কাউন্টডাউন শুরু করুন","Practise now":"এখনই অনুশীলন করুন","Clear":"মুছে ফেলুন","Your exam is today. Good luck!":"আজ আপনার পরীক্ষা। শুভকামনা!","Do one last quick practice.":"শেষবারের মতো একটু অনুশীলন করুন।","Can't find your course?":"আপনার কোর্স খুঁজে পাচ্ছেন না?","Request a course or paper":"কোর্স বা প্রশ্নের অনুরোধ করুন","Send request":"অনুরোধ পাঠান","Most requested. Tap one to upload it:":"সবচেয়ে বেশি অনুরোধ। আপলোড করতে একটিতে ট্যাপ করুন:","Request sent":"অনুরোধ পাঠানো হয়েছে","Top contributors":"সেরা অবদানকারী","Save":"সংরক্ষণ করুন","Saved":"সংরক্ষিত","Share":"শেয়ার","Download PDF":"পিডিএফ ডাউনলোড","Report":"রিপোর্ট","What is wrong?":"সমস্যা কী?","Details (optional)":"বিস্তারিত (ঐচ্ছিক)","Send report":"রিপোর্ট পাঠান","Removed from saved":"সংরক্ষণ থেকে সরানো হয়েছে","Link copied":"লিংক কপি হয়েছে","Thanks! An admin will check it.":"ধন্যবাদ! অ্যাডমিন দেখবেন।","Signed out":"সাইন আউট হয়েছে","Preparing download...":"ডাউনলোড তৈরি হচ্ছে...","No approved papers yet":"এখনো কোনো অনুমোদিত প্রশ্ন নেই","Any paper":"যেকোনো প্রশ্ন","answers":"উত্তরসহ","Start a new streak today":"আজ নতুন স্ট্রিক শুরু করুন","Search course name or code":"কোর্সের নাম বা কোড খুঁজুন","Search by course name or code":"কোর্সের নাম বা কোড দিয়ে খুঁজুন","Search university":"বিশ্ববিদ্যালয় খুঁজুন","Search universities":"বিশ্ববিদ্যালয় খুঁজুন","e.g. CSE 1110 or Data Structures":"যেমন CSE 1110 বা Data Structures","e.g. CSE 2101 or Data Structures":"যেমন CSE 2101 বা Data Structures","Anything the admin should know":"অ্যাডমিনের জানা দরকার এমন কিছু","Switch light or dark theme":"থিম বদলান","Change university":"বিশ্ববিদ্যালয় বদলান","Change language":"ভাষা বদলান"};
+const BD = "০১২৩৪৫৬৭৮৯", bd = n => String(n).replace(/\d/g, d => BD[d]);
+function trText(t){
+  const m = t.match(/^([^A-Za-z0-9]*)([\s\S]*)$/), pre = m[1], r = m[2]; let x;
+  if (BN[r]) return pre + BN[r];
+  if (x = r.match(/^(\d+) files?$/)) return pre + bd(x[1]) + "টি ফাইল";
+  if (x = r.match(/^(\d+)-day streak$/)) return pre + bd(x[1]) + " দিনের স্ট্রিক";
+  if (x = r.match(/^(\d+) papers? practised · (\d+) min total$/)) return pre + bd(x[1]) + "টি প্রশ্ন অনুশীলন · মোট " + bd(x[2]) + " মিনিট";
+  if (x = r.match(/^(\d+) days? until (.*)$/)) return pre + bd(x[1]) + " দিন বাকি: " + (x[2] === "your exam" ? "আপনার পরীক্ষা" : x[2]);
+  if (x = r.match(/^Aim for 1 paper a day\. That is (\d+) papers? before the exam\.$/)) return pre + "প্রতিদিন ১টি প্রশ্ন করুন। পরীক্ষার আগে মোট " + bd(x[1]) + "টি।";
+  if (x = r.match(/^Saved \((\d+)\)$/)) return pre + "সংরক্ষিত (" + bd(x[1]) + ")";
+  if (x = r.match(/^Random (Final|Midterm|Quiz) \((\d+)\)$/)) return pre + "র‍্যান্ডম " + BN[x[1]] + " (" + bd(x[2]) + ")";
+  if (x = r.match(/^Exam prep: (\d+) papers\. Pick one at random to practise\.$/)) return pre + "পরীক্ষার প্রস্তুতি: " + bd(x[1]) + "টি প্রশ্ন। যেকোনো একটি বেছে অনুশীলন করুন।";
+  if (x = r.match(/^Uploaded (\d+) of (\d+)$/)) return pre + bd(x[2]) + "টির মধ্যে " + bd(x[1]) + "টি আপলোড হয়েছে";
+  if (x = r.match(/^Uploaded by (.*)$/)) return pre + "আপলোড করেছেন: " + x[1];
+  if (x = r.match(/^Continue: (.*)$/)) return pre + "চালিয়ে যান: " + x[1];
+  if (x = r.match(/^Showing (.*)$/)) return pre + "দেখানো হচ্ছে: " + x[1];
+  if (x = r.match(/^by (.*)$/)) return pre + "দিয়েছেন: " + x[1];
+  if (x = r.match(/^(.*) · (\d+) courses · (\d+) papers\. Find a paper, set a timer, then check the answers\.$/)) return pre + x[1] + " · " + bd(x[2]) + "টি কোর্স · " + bd(x[3]) + "টি প্রশ্ন। প্রশ্ন খুঁজুন, টাইমার দিন, তারপর উত্তর মিলিয়ে নিন।";
+  return null;
+}
+function trNode(root){
+  if (root.nodeType === 3) { const p = root.parentNode && root.parentNode.nodeName; if (/^(SCRIPT|STYLE|OPTION|TEXTAREA)$/.test(p)) return; const t = root.nodeValue.trim(), b = t && trText(t); if (b) root.nodeValue = root.nodeValue.replace(t, b); return; }
+  if (root.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(root.nodeName)) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), l = []; let n; while (n = w.nextNode()) l.push(n); l.forEach(trNode);
+  [root, ...root.querySelectorAll("[placeholder],[aria-label]")].forEach(el => ["placeholder", "aria-label"].forEach(a => { const v = el.getAttribute && el.getAttribute(a); if (v && BN[v]) el.setAttribute(a, BN[v]); }));
+}
+try { S.lang = localStorage.getItem("onlynotes-lang") || "en"; } catch (_) { S.lang = "en"; }
+if (S.lang === "bn") {
+  document.documentElement.lang = "bn"; $("#lng").textContent = "EN";
+  trNode(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(trNode))).observe(document.body, {childList:true, subtree:true});
+}
+
+function bms(){ try { return JSON.parse(localStorage.getItem("onlynotes-bm")) || []; } catch (_) { return []; } }
+function toggleBm(id){
+  let b = bms(); const on = b.includes(id); b = on ? b.filter(x => x !== id) : [...b, id];
+  try { localStorage.setItem("onlynotes-bm", JSON.stringify(b)); } catch (_) {}
+  const bb = document.querySelector('[data-a="bm:' + id + '"]'); if (bb) bb.textContent = on ? "☆ Save" : "⭐ Saved";
+  toast(on ? "Removed from saved" : "Saved"); render();
+}
+function actBtns(p){
+  return `<button class="btn" data-a="bm:${p.id}">${bms().includes(p.id) ? "⭐ Saved" : "☆ Save"}</button><button class="btn" data-a="share:${p.id}">🔗 Share</button><button class="btn" data-a="dl:${p.id}">⬇️ Download PDF</button><button class="btn" data-a="rep:${p.id}">🚩 Report</button><div id="rep" style="width:100%"></div>`;
+}
+function hist(){ try { return JSON.parse(localStorage.getItem("onlynotes-hist")) || []; } catch (_) { return []; } }
+function dk(t){ return new Date(t).toLocaleDateString("en-CA"); }
+function logPractice(id, tt){
+  const h = hist(); h.push({id, t:Date.now(), m: tt ? Math.max(1, Math.round((Date.now() - tt.start) / 60000)) : 0});
+  try { localStorage.setItem("onlynotes-hist", JSON.stringify(h.slice(-200))); } catch (_) {}
+}
+function histBox(){
+  const h = hist(); if (!h.length) return "";
+  const days = new Set(h.map(x => dk(x.t))); let n = 0, d = new Date(); if (!days.has(dk(d))) d.setDate(d.getDate() - 1);
+  while (days.has(dk(d))) { n++; d.setDate(d.getDate() - 1); }
+  const last = [...h].reverse().map(x => S.papers.find(p => p.id === x.id)).find(Boolean), mins = h.reduce((a, x) => a + x.m, 0);
+  return `<div class="panel"><b>${n ? "🔥 " + n + "-day streak" : "Start a new streak today"}</b><p class="sub" style="margin:4px 0 0">${h.length} paper${h.length > 1 ? "s" : ""} practised &middot; ${mins} min total</p>${last ? `<button class="btn p" style="margin-top:10px" data-a="view:a:${last.id}">Continue: ${esc(last.course_code)} ${esc(last.exam_type)} ${last.exam_year}</button>` : ""}</div>`;
+}
+function prepBox(){
+  if (!S.course) return "";
+  const l = S.papers.filter(p => p.course_code === S.course && inDept(p)); if (!l.length) return "";
+  const c = cof(l[0]) || {title:""}, n = {}; l.forEach(p => n[p.exam_type] = (n[p.exam_type] || 0) + 1);
+  return `<div class="panel"><b>${esc(S.course)} ${esc(c.title)}</b><p class="sub" style="margin:4px 0 0">Exam prep: ${l.length} papers. Pick one at random to practise.</p><div class="acts">${["Final","Midterm","Quiz"].filter(t => n[t]).map(t => `<button class="btn p" data-a="rc:${t}">🎯 Random ${t} (${n[t]})</button>`).join("")}<button class="btn" data-a="rc:All">Any paper</button></div></div>`;
+}
+async function openFromHash(){
+  const m = location.hash.match(/^#paper=([\w-]+)$/); if (!m) return;
+  if (!S.papers.find(x => x.id === m[1])) {
+    const r = await sb.from("papers").select("university").eq("id", m[1]).eq("status", "approved").maybeSingle();
+    if (!r.data) { toast("Paper not found"); return; }
+    await setUni(r.data.university || "DU");
+  }
+  openPaper(false, m[1]);
+}
+async function sharePaper(id){
+  const p = findPaper(id), url = location.origin + location.pathname + "#paper=" + id, t = p ? p.course_code + " " + p.exam_type + " " + p.exam_year + " - Onlynotes" : "Onlynotes";
+  try { if (navigator.share) { await navigator.share({title:t, url}); return; } } catch (_) { return; }
+  try { await navigator.clipboard.writeText(url); toast("Link copied"); } catch (_) { prompt("Copy this link", url); }
+}
+function saveBlob(b, n){ const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+async function dlPaper(id){
+  const p = findPaper(id); if (!p) return; toast("Preparing download...");
+  try {
+    const r = await sb.storage.from("papers").createSignedUrls(p.file_paths, 600); if (r.error) throw 0;
+    const bl = await Promise.all(r.data.map(u => fetch(u.signedUrl).then(x => x.blob()))), name = (p.course_code + " " + p.exam_type + " " + p.exam_year).replace(/[^\w]+/g, "_");
+    if (bl.every(b => b.type.startsWith("image/"))) {
+      if (!window.jspdf) await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+      const doc = new window.jspdf.jsPDF({unit:"pt", format:"a4"}), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+      for (let i = 0; i < bl.length; i++) {
+        const bm = await createImageBitmap(bl[i]), k = Math.min(W / bm.width, H / bm.height), w = bm.width * k, h = bm.height * k;
+        const d = await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(bl[i]); });
+        if (i) doc.addPage(); doc.addImage(d, "JPEG", (W - w) / 2, (H - h) / 2, w, h);
+      }
+      doc.save(name + ".pdf");
+    } else bl.forEach((b, i) => saveBlob(b, name + "_" + (i + 1) + "." + (b.type.includes("pdf") ? "pdf" : "jpg")));
+  } catch (_) { toast("Could not download. Try again."); }
+}
+function showRep(id){
+  const e = $("#rep"); if (!e) return;
+  try { if (localStorage.getItem("onlynotes-rep:" + id)) { toast("You already reported this paper"); return; } } catch (_) {}
+  e.innerHTML = `<form id="repf" class="panel" data-id="${id}"><label class="fld"><span>What is wrong?</span><select name="reason">${["Wrong course","Blurry or unreadable","Wrong answer sheet","Wrong year or exam type","Other"].map(x => `<option>${x}</option>`).join("")}</select></label><label class="fld"><span>Details (optional)</span><input name="note" maxlength="200"></label><button class="btn p" style="margin-top:12px" type="submit">Send report</button></form>`;
+}
+async function sendRep(form){
+  const f = form.elements, id = form.dataset.id;
+  const r = await sb.from("paper_reports").insert({paper_id:id, reason:f.reason.value, note:f.note.value.trim() || null});
+  if (r.error) { toast("Could not send. Make sure the database update was run."); return; }
+  try { localStorage.setItem("onlynotes-rep:" + id, "1"); } catch (_) {}
+  form.remove(); toast("Thanks! An admin will check it.");
+}
+function reportsBox(){
+  const l = S.reports || [];
+  return `<h2>Reported papers (${l.length})</h2>` + (l.length ? `<div class="list">${l.map(r => { const p = findPaper(r.paper_id); return `<div class="panel" style="margin:0"><b>${esc(r.reason)}</b>${r.note ? `<p class="sub">${esc(r.note)}</p>` : ""}<div class="acts"><button class="btn" data-a="view:a:${r.paper_id}">${p ? esc(p.course_code) + " " + p.exam_year : "Open paper"}</button><button class="btn" data-a="rdel:${r.id}">Dismiss</button></div></div>`; }).join("")}</div>` : `<div class="empty"><b>No reports</b></div>`);
+}
+
+function syncAdmin(){
+  if (location.hash === "#admin") { try { localStorage.setItem("onlynotes-adm", "1"); } catch (_) {} }
+  let k = false; try { k = localStorage.getItem("onlynotes-adm") === "1"; } catch (_) {}
+  const show = S.isAdmin || k || location.hash === "#admin";
+  const t = $("#admtab"); if (t) t.style.display = show ? "" : "none";
+  if (!show && S.view === "admin") S.view = "browse";
+}
+addEventListener("hashchange", () => { if (location.hash === "#admin") S.view = "admin"; render(); openFromHash(); });
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-a]"); if (!b) { if (e.target.id === "ov") closeP(); return; }
   const [a, x, y] = b.dataset.a.split(":");
@@ -623,6 +759,14 @@ document.addEventListener("click", async e => {
   else if (a === "logout") { await sb.auth.signOut(); await setUser(null); }
   else if (a === "acct" && S.user) { await sb.auth.signOut(); await setUser(null); toast("Signed out"); }
   else if (a === "acct" || a === "signin") await sb.auth.signInWithOAuth({provider:"google", options:{redirectTo: location.origin + location.pathname}});
+  else if (a === "lang") { try { localStorage.setItem("onlynotes-lang", S.lang === "bn" ? "en" : "bn"); } catch (_) {} location.reload(); }
+  else if (a === "bm") toggleBm(x);
+  else if (a === "saved") { S.saved = !S.saved; render(); }
+  else if (a === "share") sharePaper(x);
+  else if (a === "dl") dlPaper(x);
+  else if (a === "rep") showRep(x);
+  else if (a === "rc") { const pool = S.papers.filter(q => q.course_code === S.course && inDept(q) && (x === "All" || q.exam_type === x)); if (pool.length) openPaper(false, pool[Math.floor(Math.random() * pool.length)].id); }
+  else if (a === "rdel") { await sb.from("paper_reports").delete().eq("id", x); await loadPending(); render(); }
   else if (a === "vote") vote(x, y);
   else if (a === "dsc") { const q = b.dataset.a.split(":"); delSocial(q[1], q[2], q[3]); }
   else if (a === "upfor") { S.prefill = x; S.view = "upload"; render(); window.scrollTo(0,0); }
@@ -640,6 +784,7 @@ document.addEventListener("submit", async e => {
   e.preventDefault();
   if (e.target.id === "up") submitUpload(e.target);
   if (e.target.id === "reqf") sendReq(e.target);
+  if (e.target.id === "repf") sendRep(e.target);
   if (e.target.id === "exf") setExam(e.target);
   if (e.target.id === "solf") addSocial(e.target, "solutions");
   if (e.target.id === "comf") addSocial(e.target, "comments");
@@ -654,8 +799,9 @@ document.addEventListener("submit", async e => {
 });
 
 setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
+if (location.hash === "#admin") S.view = "admin";
 render();
-if (READY) { load(); sb.auth.getSession().then(r => setUser(r.data.session ? r.data.session.user : null)); }
+if (READY) { load().then(openFromHash); sb.auth.getSession().then(r => setUser(r.data.session ? r.data.session.user : null)); }
 </script>
 </body>
 </html>
