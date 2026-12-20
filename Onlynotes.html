@@ -110,7 +110,7 @@ const DPAL = ["#E3B72E","#7EA8F8","#5BC4EB","#5DBF87","#14A38B","#FFF04D"];
 function savedDept(){ try { return localStorage.getItem("onlynotes-dept") || "All"; } catch (_) { return "All"; } }
 const UNIS0 = [["DU", "University of Dhaka", "Public"], ["RU", "Rajshahi University", "Public"], ["CU", "University of Chittagong", "Public"], ["JU", "Jahangirnagar University", "Public"], ["JnU", "Jagannath University", "Public"], ["IU", "Islamic University, Kushtia", "Public"], ["KU", "Khulna University", "Public"], ["CoU", "Comilla University", "Public"], ["BU", "University of Barishal", "Public"], ["BUET", "Bangladesh University of Engineering and Technology", "Public"], ["KUET", "Khulna University of Engineering & Technology", "Public"], ["RUET", "Rajshahi University of Engineering & Technology", "Public"], ["CUET", "Chittagong University of Engineering & Technology", "Public"], ["DUET", "Dhaka University of Engineering & Technology, Gazipur", "Public"], ["SUST", "Shahjalal University of Science and Technology", "Public"], ["MBSTU", "Mawlana Bhashani Science and Technology University", "Public"], ["HSTU", "Hajee Mohammad Danesh Science and Technology University", "Public"], ["PUST", "Pabna University of Science and Technology", "Public"], ["NSTU", "Noakhali Science and Technology University", "Public"], ["BUTEX", "Bangladesh University of Textiles", "Public"], ["BAU", "Bangladesh Agricultural University", "Public"], ["BUP", "Bangladesh University of Professionals", "Public"], ["BSMMU", "Bangabandhu Sheikh Mujib Medical University", "Public"], ["NSU", "North South University", "Private"], ["BRACU", "BRAC University", "Private"], ["IUB", "Independent University, Bangladesh", "Private"], ["AIUB", "American International University-Bangladesh", "Private"], ["UIU", "United International University", "Private"], ["EWU", "East West University", "Private"], ["AUST", "Ahsanullah University of Science and Technology", "Private"], ["ULAB", "University of Liberal Arts Bangladesh", "Private"], ["DIU", "Daffodil International University", "Private"], ["SEU", "Southeast University", "Private"], ["STAMFORD", "Stamford University Bangladesh", "Private"], ["NUB", "Northern University Bangladesh", "Private"], ["UU", "Uttara University", "Private"], ["GUB", "Green University of Bangladesh", "Private"], ["EU", "Eastern University", "Private"], ["BUBT", "Bangladesh University of Business and Technology", "Private"], ["STATE", "State University of Bangladesh", "Private"], ["METRO", "Metropolitan University, Sylhet", "Private"], ["PREMIER", "Premier University, Chattogram", "Private"], ["IUT", "Islamic University of Technology", "International"], ["AUW", "Asian University for Women", "International"]];
 function savedUni(){ try { return localStorage.getItem("onlynotes-uni") || "DU"; } catch (_) { return "DU"; } }
-const S = {view:"browse", unis:UNIS0, uni:savedUni(), utab:"Public", depts:DEPTS0, dept:savedDept(), course:"", courses:[], papers:[], pending:[], q:"", tri:"All", ex:"All", yr:0, loading:true, err:"", user:null, isAdmin:false, sent:false, busy:false, loginErr:"", subbed:false};
+const S = {view:"browse", unis:UNIS0, uni:savedUni(), utab:"Public", depts:DEPTS0.map(d => [d[0], d[1], "ALL"]), dept:savedDept(), course:"", courses:[], papers:[], pending:[], q:"", tri:"All", ex:"All", yr:0, loading:true, err:"", user:null, isAdmin:false, sent:false, busy:false, loginErr:"", subbed:false};
 
 function setTheme(t){
   document.documentElement.setAttribute("data-theme", t);
@@ -142,8 +142,9 @@ async function load(){
   ]);
   if (c.error || p.error) S.err = "Could not load papers. Check your internet and try again.";
   else { S.courses = c.data; S.papers = p.data; S.err = ""; }
-  if (d && !d.error && d.data && d.data.length) S.depts = d.data.map(x => [x.code, x.name]);
+  if (d && !d.error && d.data && d.data.length) S.depts = d.data.map(x => [x.code, x.name, x.university || "ALL"]);
   if (u && !u.error && u.data && u.data.length) S.unis = u.data.map(x => [x.code, x.name, x.type]);
+  if (S.dept !== "All" && !deptsFor().some(d => d[0] === S.dept)) S.dept = "All";
   S.loading = false; render();
 }
 async function loadPending(){
@@ -173,6 +174,11 @@ function U(p){ return p.university || "DU"; }
 function ckey(u, code){ return u + "|" + code; }
 function cmap(){ return Object.fromEntries(S.courses.map(c => [ckey(c.university || "DU", c.code), c])); }
 function cof(p){ return cmap()[ckey(U(p), p.course_code)]; }
+function isPrivate(code){ const u = S.unis.find(x => x[0] === (code || S.uni)); return !!u && u[2] === "Private"; }
+function termWord(code){ return isPrivate(code) ? "Trimester" : "Semester"; }
+function terms(code){ return isPrivate(code) ? ["Spring","Summer","Fall"] : ["1.1","1.2","2.1","2.2","3.1","3.2","4.1","4.2"]; }
+function termHint(code){ return isPrivate(code) ? "Trimester" : "Semester (year.semester, like 2.1)"; }
+function termLabel(p){ return isPrivate(U(p)) ? p.trimester : "Sem " + p.trimester; }
 function uniName(code){ const c = code || S.uni, u = S.unis.find(x => x[0] === c); return u ? u[1] : c; }
 function uniOpts(cur){ return S.unis.map(u => `<option value="${esc(u[0])}"${u[0]===cur?" selected":""}>${esc(u[0])} - ${esc(u[1])}</option>`).join(""); }
 function cdept(c){ return (c && c.department) || "EEE"; }
@@ -187,9 +193,20 @@ function courseList(dep){
   return S.courses.filter(c => (c.university || "DU") === S.uni && dep && (cdept(c) === dep || cdept(c) === "GEN")).map(c => `<option value="${esc(c.code)}">${esc(c.title)}</option>`).join("");
 }
 function findPaper(id){ return S.papers.find(x => x.id === id) || S.pending.find(x => x.id === id); }
+function deptsFor(uni){
+  const u = uni || S.uni, own = S.depts.filter(d => d[2] === u);
+  const base = own.length ? own : S.depts.filter(d => d[2] === "ALL");
+  return base.some(d => d[0] === "GEN") ? base : [...base, ["GEN", "General (all departments)", u]];
+}
+function deptOpts(uni, cur){
+  const list = deptsFor(uni);
+  const extra = cur && !list.some(d => d[0] === cur) ? `<option value="${esc(cur)}" selected>${esc(cur)}</option>` : "";
+  return extra + list.map(d => `<option value="${esc(d[0])}"${d[0]===cur?" selected":""}>${esc(d[1])}</option>`).join("");
+}
 function deptChips(){
-  const all = [["All","All departments"], ...S.depts];
-  return all.map(([c,n], i) => `<button class="chip" style="--c:${DPAL[i % DPAL.length]}" aria-pressed="${S.dept===c}" data-a="dept:${esc(c)}">${c==="All"?"🏫":(DE[c]||"🎓")} ${esc(c==="All"?"All":(DSHORT[c]||n))}</button>`).join("");
+  const list = [["All","All departments","ALL"], ...deptsFor()];
+  if (list.length > 15) return `<label class="fld" style="max-width:640px"><span>Department</span><select id="deps">${list.map(([c,n]) => `<option value="${esc(c)}"${S.dept===c?" selected":""}>${esc(n)}</option>`).join("")}</select></label>`;
+  return `<div class="chips" role="group" aria-label="Department">${list.map(([c,n,u], i) => `<button class="chip" style="--c:${DPAL[i % DPAL.length]}" aria-pressed="${S.dept===c}" data-a="dept:${esc(c)}">${c==="All"?"🏫":(DE[c]||"🎓")} ${esc(c==="All"?"All":(u==="ALL"?(DSHORT[c]||n):n))}</button>`).join("")}</div>`;
 }
 function courseOpts(dep){
   const list = S.courses.filter(c => dep && (cdept(c) === dep || cdept(c) === "GEN"));
@@ -198,7 +215,7 @@ function courseOpts(dep){
 function card(p, pend){
   const known = cof(p), c = known || {title:""}, n = p.file_paths.length, x = EX[p.exam_type] || ["#64748B","📄"];
   const ans = p.answer_paths && p.answer_paths.length;
-  return `<button class="cr" data-a="view:${pend?"p":"a"}:${p.id}"><span class="ct" style="background:${x[0]}">${x[1]}</span><span style="min-width:0"><span class="code">${esc(p.course_code)}</span><b>${esc(c.title)}</b><span class="tags"><i style="background:${TR[p.trimester]||"#262626"};color:#0A0A0A">${p.trimester} ${p.exam_year}</i><i style="background:${x[0]};color:#0A0A0A">${p.exam_type}</i><i>${n} file${n>1?"s":""}</i>${ans?'<i style="background:#FBBF24;color:#0A0A0A">answers</i>':""}${pend&&!known?'<i style="background:#FBBF24;color:#0A0A0A">custom course</i>':""}${pend?`<i>${esc(U(p))}</i>`:""}</span></span></button>`;
+  return `<button class="cr" data-a="view:${pend?"p":"a"}:${p.id}"><span class="ct" style="background:${x[0]}">${x[1]}</span><span style="min-width:0"><span class="code">${esc(p.course_code)}</span><b>${esc(c.title)}</b><span class="tags"><i style="background:${TR[p.trimester]||"#5EEAD4"};color:#0A0A0A">${termLabel(p)} ${p.exam_year}</i><i style="background:${x[0]};color:#0A0A0A">${p.exam_type}</i><i>${n} file${n>1?"s":""}</i>${ans?'<i style="background:#FBBF24;color:#0A0A0A">answers</i>':""}${pend&&!known?'<i style="background:#FBBF24;color:#0A0A0A">custom course</i>':""}${pend?`<i>${esc(U(p))}</i>`:""}</span></span></button>`;
 }
 function cgrid(){
   const cm = cmap(), cnt = {}, dp = {};
@@ -225,11 +242,11 @@ function browse(){
   const E6 = {Midterm:"#60A5FA", Final:"#F472B6", Quiz:"#A78BFA"};
   return `<h1>Ready to practise?</h1><p class="lead">${esc(uniName())} &middot; ${S.courses.filter(c => (c.university || "DU") === S.uni).length} courses &middot; ${S.papers.length} papers. Find a paper, set a timer, then check the answers.</p>
   <div class="sw"><span aria-hidden="true">🔍</span><input class="search" id="q" type="search" aria-label="Search by course name or code" placeholder="Search course name or code" value="${esc(S.q)}"></div>
-  <div class="chips" role="group" aria-label="Department">${deptChips()}</div>
+  ${deptChips()}
   <div class="ft"><button class="fti" data-a="goto:courses"><span class="em">📦</span>Question Bank</button><button class="fti" data-a="rand"><span class="em">⚡</span>Quick Practice</button><button class="fti" data-a="go:upload"><span class="em">📤</span>Upload Paper</button><button class="fti" data-a="goto:papers"><span class="em">📄</span>Latest Papers</button></div>
   <h2 id="courses">Courses</h2>${S.loading ? '<div class="cg"><div class="sk"></div><div class="sk"></div></div>' : cgrid()}
   <h2 id="papers">Papers</h2>
-  <div class="chips" role="group" aria-label="Trimester">${chips(["All","Spring","Summer","Fall"],S.tri,"tri",TR)}</div>
+  <div class="chips" role="group" aria-label="${termWord()}">${chips(["All",...terms()],S.tri,"tri",TR)}</div>
   <div class="chips" role="group" aria-label="Exam type">${chips(["All","Midterm","Final","Quiz"],S.ex,"ex",E6)}</div>
   <div class="chips" role="group" aria-label="Year">${chips([0,...yrs],S.yr,"yr")}</div>
   ${S.course ? `<div class="chips"><button class="chip" aria-pressed="true" data-a="course:">${esc(S.course)} ✕</button></div>` : ""}
@@ -241,11 +258,11 @@ function upload(){
   const y = new Date().getFullYear();
   return `<h1>Upload a paper.</h1><p class="lead">Add clear photos of the question paper. Uploads are checked by an admin before anyone sees them.</p><p class="sub">University: <b>${esc(uniName())}</b>. Tap the university box at the top to change it.</p>
   <form id="up" class="panel">
-  <label class="fld"><span>Department</span><select name="dept" id="dep" required><option value="">Choose a department</option>${S.depts.filter(d => d[0] !== "GEN").map(d => `<option value="${esc(d[0])}"${d[0]===dsel?" selected":""}>${esc(d[1])}</option>`).join("")}</select></label>
+  <label class="fld"><span>Department</span><select name="dept" id="dep" required><option value="">Choose a department</option>${deptsFor().filter(d => d[0] !== "GEN").map(d => `<option value="${esc(d[0])}"${d[0]===dsel?" selected":""}>${esc(d[1])}</option>`).join("")}</select></label>
   <label class="fld"><span>Course (type the code or name)</span><input name="course" id="crs" list="cl" maxlength="60" autocomplete="off" placeholder="e.g. CSE 1110 or Data Structures" required><datalist id="cl">${courseList(dsel)}</datalist></label>
   <p class="sub">Pick a suggestion if you see your course, or just type it yourself. An admin will check it and fix the name if needed.</p>
   <label class="fld"><span>Exam year</span><input name="year" type="number" min="2000" max="2100" value="${y}" required></label>
-  <label class="fld"><span>Trimester</span><select name="tri"><option>Spring</option><option>Summer</option><option selected>Fall</option></select></label>
+  <label class="fld"><span>${termHint()}</span><select name="tri">${terms().map(t => `<option${t==="Fall"?" selected":""}>${t}</option>`).join("")}</select></label>
   <label class="fld"><span>Exam type</span><select name="ex"><option>Midterm</option><option selected>Final</option><option>Quiz</option></select></label>
   <label class="fld"><span>Photos or PDF (up to 10 files)</span><input name="files" type="file" accept="image/*,application/pdf" multiple required></label>
   <label class="fld"><span>Answer sheet photos or PDF (optional, up to 10 files)</span><input name="answers" type="file" accept="image/*,application/pdf" multiple></label>
@@ -262,12 +279,20 @@ function admin(){
   <h2>Add courses</h2>
   <form id="addc" class="panel">
   <label class="fld"><span>University</span><select name="uni">${uniOpts(S.uni)}</select></label>
-  <label class="fld"><span>Department</span><select name="dept">${S.depts.map(d => `<option value="${esc(d[0])}">${esc(d[1])}</option>`).join("")}</select></label>
+  <label class="fld"><span>Department</span><select name="dept">${deptOpts(S.uni, "")}</select></label>
   <label class="fld"><span>Year (1 to 4)</span><input name="yr" type="number" min="1" max="4" value="1" required></label>
   <label class="fld"><span>Semester (1 to 12)</span><input name="sem" type="number" min="1" max="12" value="1" required></label>
   <label class="fld"><span>Courses, one per line: CODE, Title</span><textarea name="lines" placeholder="CSE 1110, Introduction to Programming" required></textarea></label>
   <p class="err" id="cerr" role="alert"></p>
   <button class="btn p" type="submit">Add courses</button></form>
+  <h2>Add department</h2>
+  <form id="addd" class="panel">
+  <label class="fld"><span>University</span><select name="uni">${uniOpts(S.uni)}</select></label>
+  <label class="fld"><span>Short code (example: CSE)</span><input name="code" maxlength="12" required></label>
+  <label class="fld"><span>Department name</span><input name="name" maxlength="100" required></label>
+  <p class="sub">If this university still uses the general list, it is copied first, then your department is added.</p>
+  <p class="err" id="derr" role="alert"></p>
+  <button class="btn p" type="submit">Add department</button></form>
   <h2>Add university</h2>
   <form id="addu" class="panel">
   <label class="fld"><span>Short code (example: NSU)</span><input name="code" maxlength="12" required></label>
@@ -322,7 +347,7 @@ async function submitUpload(form){
 async function openPaper(pend, id){
   stopT(); const p = (pend ? S.pending : S.papers).find(x => x.id === id); if (!p) return;
   const c = cof(p) || {title:""};
-  $("#ovh").innerHTML = `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-label="Paper viewer"><div class="acts" style="justify-content:space-between;margin:0"><b>${esc(p.course_code)} ${esc(c.title)}</b><button class="btn" data-a="close">Close</button></div><p class="sub">${p.trimester} ${p.exam_year} &middot; ${p.exam_type}</p>${p.uploader_note?`<p class="sub">Note: ${esc(p.uploader_note)}</p>`:""}<div id="prac" style="position:sticky;top:0;z-index:2"></div><div id="files"><p class="sub">Loading...</p></div><div id="adm"></div><div class="acts" id="vact"></div></div></div>`;
+  $("#ovh").innerHTML = `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-label="Paper viewer"><div class="acts" style="justify-content:space-between;margin:0"><b>${esc(p.course_code)} ${esc(c.title)}</b><button class="btn" data-a="close">Close</button></div><p class="sub">${termLabel(p)} ${p.exam_year} &middot; ${p.exam_type}</p>${p.uploader_note?`<p class="sub">Note: ${esc(p.uploader_note)}</p>`:""}<div id="prac" style="position:sticky;top:0;z-index:2"></div><div id="files"><p class="sub">Loading...</p></div><div id="adm"></div><div class="acts" id="vact"></div></div></div>`;
   if (S.isAdmin) $("#vact").innerHTML = pend ? `<button class="btn g" data-a="ok:${p.id}">Approve</button><button class="btn r" data-a="no:${p.id}">Reject</button>` : `<button class="btn r" data-a="del:${p.id}" id="delb">Delete paper</button>`;
   if (!pend) pracIdle(p);
   if (S.isAdmin) adminPanel(p, pend);
@@ -375,9 +400,9 @@ async function adminPanel(p, pend){
   <form id="ed" class="panel" data-id="${p.id}">
   <label class="fld"><span>Course (type any name or pick one)</span><input name="course" list="cl2" maxlength="60" autocomplete="off" value="${esc(p.course_code)}" required><datalist id="cl2">${S.courses.filter(x => (x.university || "DU") === U(p)).map(x => `<option value="${esc(x.code)}">${esc(x.title)}</option>`).join("")}</datalist></label>
   <label class="fld"><span>University</span><select name="uni">${uniOpts(U(p))}</select></label>
-  <label class="fld"><span>Department</span><select name="dept">${S.depts.map(d => `<option value="${esc(d[0])}"${d[0]===dep?" selected":""}>${esc(d[1])}</option>`).join("")}</select></label>
+  <label class="fld"><span>Department</span><select name="dept">${deptOpts(U(p), dep)}</select></label>
   <label class="fld"><span>Exam year</span><input name="year" type="number" min="2000" max="2100" value="${p.exam_year}" required></label>
-  <label class="fld"><span>Trimester</span><select name="tri">${opt(["Spring","Summer","Fall"], p.trimester)}</select></label>
+  <label class="fld"><span>${termHint(U(p))}</span><select name="tri">${opt([...new Set([...terms(U(p)), p.trimester])], p.trimester)}</select></label>
   <label class="fld"><span>Exam type</span><select name="ex">${opt(["Midterm","Final","Quiz"], p.exam_type)}</select></label>
   <button class="btn p" type="submit" style="margin-top:14px">Save details</button></form>
   <h2>Question photos and files</h2><div id="qf"><p class="sub">Loading...</p></div>
@@ -446,9 +471,22 @@ function uniBody(){
   $("#ulist").innerHTML = list.length ? list.map(u => `<button class="cr"${u[0]===S.uni?' style="border-color:var(--accent)"':""} data-a="uni:${esc(u[0])}"><span class="ct" style="background:${u[2]==="Public"?"#60A5FA":u[2]==="Private"?"#F472B6":"#FBBF24"}">🎓</span><span style="min-width:0"><span class="code">${esc(u[0])}</span><b>${esc(u[1])}</b><span class="tags"><i>${esc(u[2])}</i></span></span></button>`).join("") : `<div class="empty"><b>No university found</b>Ask an admin to add it.</div>`;
 }
 async function setUni(c){
-  S.uni = c; S.course = ""; S.q = ""; S.tri = "All"; S.ex = "All"; S.yr = 0;
+  S.uni = c; S.course = ""; S.q = ""; S.dept = "All"; try { localStorage.setItem("onlynotes-dept", "All"); } catch (_) {} S.tri = "All"; S.ex = "All"; S.yr = 0;
   try { localStorage.setItem("onlynotes-uni", c); } catch (_) {}
   closeP(); S.loading = true; render(); await load(); toast("Showing " + uniName());
+}
+async function addDept(form){
+  const f = form.elements, err = $("#derr"), uni = f.uni.value;
+  const code = f.code.value.trim().replace(/[\s:|]+/g, "-").slice(0, 12), name = f.name.value.trim();
+  if (!code || !name) { err.textContent = "Write a short code and the full name."; return; }
+  const own = S.depts.filter(d => d[2] === uni);
+  let rows = [];
+  if (!own.length) rows = S.depts.filter(d => d[2] === "ALL" && d[0] !== "GEN").map((d, i) => ({university:uni, code:d[0], name:d[1], sort:i + 1}));
+  if ([...own, ...rows.map(r => [r.code])].some(d => d[0] === code)) { err.textContent = "That code already exists for this university."; return; }
+  rows.push({university:uni, code, name, sort:rows.length + own.length + 1});
+  const r = await sb.from("departments").insert(rows);
+  if (r.error) { err.textContent = r.error.code === "23505" ? "That code already exists for this university." : "Could not add the department. Make sure the database update was run."; return; }
+  toast("Department added"); form.reset(); err.textContent = ""; await load();
 }
 async function addUni(form){
   const f = form.elements, err = $("#uerr2");
@@ -504,7 +542,11 @@ document.addEventListener("click", async e => {
   else if (a === "uni") setUni(x);
   else if (a === "logout") { await sb.auth.signOut(); await setUser(null); }
 });
-document.addEventListener("change", e => { if (e.target.id === "dep") $("#cl").innerHTML = courseList(e.target.value); });
+document.addEventListener("change", e => {
+  if (e.target.id === "dep") $("#cl").innerHTML = courseList(e.target.value);
+  if (e.target.id === "deps") { S.dept = e.target.value; S.course = ""; try { localStorage.setItem("onlynotes-dept", S.dept); } catch (_) {} render(); }
+  if (e.target.name === "uni" && e.target.form && (e.target.form.id === "addc" || e.target.form.id === "ed")) { const d = e.target.form.elements.dept; if (d) d.innerHTML = deptOpts(e.target.value, ""); }
+});
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeP(); });
 document.addEventListener("input", e => { if (e.target.id === "q") { S.q = e.target.value; $("#res").innerHTML = results(); } if (e.target.id === "uq") uniBody(); });
 document.addEventListener("submit", async e => {
@@ -513,6 +555,7 @@ document.addEventListener("submit", async e => {
   if (e.target.id === "addc") addCourses(e.target);
   if (e.target.id === "ed") saveDetails(e.target);
   if (e.target.id === "addu") addUni(e.target);
+  if (e.target.id === "addd") addDept(e.target);
   if (e.target.id === "login") {
     const f = e.target.elements, r = await sb.auth.signInWithPassword({email:f.email.value.trim(), password:f.pw.value});
     S.loginErr = r.error ? "Wrong email or password." : ""; if (r.error) render(); else await setUser(r.data.user);
