@@ -6,6 +6,7 @@
 <title>Onlynotes</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22 role=%22img%22 aria-label=%22Onlynotes%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%22.75%22 y1=%220%22 x2=%22.25%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233FDDF2%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%232A8CF6%22/%3E%3Cstop offset=%221%22 stop-color=%22%231560E6%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22h%22 cx=%22.72%22 cy=%22.18%22 r=%22.5%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%22.28%22/%3E%3Cstop offset=%221%22 stop-color=%22%23fff%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg%3E%3Cpath d=%22M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z%22 fill=%22url(%23g)%22/%3E%3Cpath d=%22M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z%22 fill=%22url(%23h)%22/%3E%3Cellipse cx=%22205%22 cy=%22225%22 rx=%2226%22 ry=%2240%22 fill=%22%23fff%22/%3E%3Cpath d=%22M285 238Q310 200 335 238%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2220%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M195 318Q256 380 330 312%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A0A0A">
 <style>
 :root{--bg:#0A0A0A;--card:#161616;--cardb:#262626;--ink:#fff;--muted:#9A9A9A;--accent:#14B8A6;--nav:#111;--hdr:rgba(10,10,10,.88);--code:#5EEAD4;--tabon:#0F3D3A;--tabink:#5EEAD4;--hover:#3a3a3a;--tagbg:#262626;--tagink:#ddd;--sk1:#161616;--sk2:#222;--toastbg:#fff;--toastink:#111;--logo-ink:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -75,12 +76,13 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .frow{margin-top:10px}.frow img{max-height:240px;object-fit:contain;margin-top:6px}.frow .btn{min-height:40px;margin-top:6px}.cname{overflow-wrap:anywhere;text-align:center}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--toastbg);color:var(--toastink);border-radius:99px;padding:10px 18px;font-size:14px;font-weight:700;max-width:90vw}
+.pv{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pv img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--cardb)}.sol{white-space:pre-wrap;margin:8px 0;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>try{if(localStorage.getItem("onlynotes-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 </head>
 <body>
-<header><div class="wrap bar"><button class="brand" data-a="home" aria-label="Onlynotes, go to the home page" style="background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;min-height:44px"><svg xmlns="http://www.w3.org/2000/svg" height="46" style="display:block" viewBox="0 0 1364 512" role="img" aria-label="Only Notes"><defs><linearGradient id="lg" x1=".75" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#3FDDF2"/><stop offset=".5" stop-color="#2A8CF6"/><stop offset="1" stop-color="#1560E6"/></linearGradient><radialGradient id="lh" cx=".72" cy=".18" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lg)"/><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lh)"/><ellipse cx="205" cy="225" rx="26" ry="40" fill="#fff"/><path d="M285 238Q310 200 335 238" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M195 318Q256 380 330 312" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/></g><g transform="translate(540 107.6) scale(0.9)" fill="none" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2F7BFF" transform="translate(-12 12)"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g><g class="lt"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g></g></svg></button><div style="display:flex;gap:8px;align-items:center"><button class="pill" id="unib" data-a="unis" aria-label="Change university" style="color:var(--ink);font-family:inherit;cursor:pointer;min-height:44px">🎓 DU ▾</button><button class="icb" id="thm" data-a="theme" aria-label="Switch light or dark theme">☀️</button></div></div></header>
+<header><div class="wrap bar"><button class="brand" data-a="home" aria-label="Onlynotes, go to the home page" style="background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;min-height:44px"><svg xmlns="http://www.w3.org/2000/svg" height="46" style="display:block" viewBox="0 0 1364 512" role="img" aria-label="Only Notes"><defs><linearGradient id="lg" x1=".75" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#3FDDF2"/><stop offset=".5" stop-color="#2A8CF6"/><stop offset="1" stop-color="#1560E6"/></linearGradient><radialGradient id="lh" cx=".72" cy=".18" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lg)"/><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lh)"/><ellipse cx="205" cy="225" rx="26" ry="40" fill="#fff"/><path d="M285 238Q310 200 335 238" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M195 318Q256 380 330 312" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/></g><g transform="translate(540 107.6) scale(0.9)" fill="none" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2F7BFF" transform="translate(-12 12)"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g><g class="lt"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g></g></svg></button><div style="display:flex;gap:8px;align-items:center"><button class="pill" id="unib" data-a="unis" aria-label="Change university" style="color:var(--ink);font-family:inherit;cursor:pointer;min-height:44px">🎓 DU ▾</button><button class="icb" id="acct" data-a="acct" aria-label="Sign in with Google">👤</button><button class="icb" id="thm" data-a="theme" aria-label="Switch light or dark theme">☀️</button></div></div></header>
 <main class="wrap" id="app"></main>
 <nav class="tabs" aria-label="Main">
 <button class="tab" data-a="go:browse"><span class="em">🏠</span>Home</button>
@@ -140,12 +142,12 @@ async function load(){
     sb.from("departments").select("*").order("sort"),
     sb.from("universities").select("*").order("sort")
   ]);
-  if (c.error || p.error) S.err = "Could not load papers. Check your internet and try again.";
-  else { S.courses = c.data; S.papers = p.data; S.err = ""; }
+  if (c.error || p.error) { let k = null; try { k = JSON.parse(localStorage.getItem("onlynotes-cache:" + S.uni)); } catch (_) {} if (k) { S.courses = k.c; S.papers = k.p; S.err = ""; toast("Offline. Showing saved papers."); } else S.err = "Could not load papers. Check your internet and try again."; }
+  else { S.courses = c.data; S.papers = p.data; S.err = ""; try { localStorage.setItem("onlynotes-cache:" + S.uni, JSON.stringify({c:c.data, p:p.data})); } catch (_) {} }
   if (d && !d.error && d.data && d.data.length) S.depts = d.data.map(x => [x.code, x.name, x.university || "ALL"]);
   if (u && !u.error && u.data && u.data.length) S.unis = u.data.map(x => [x.code, x.name, x.type]);
   if (S.dept !== "All" && !deptsFor().some(d => d[0] === S.dept)) S.dept = "All";
-  S.loading = false; render();
+  await loadReqs(); S.loading = false; render();
 }
 async function loadPending(){
   const r = await sb.from("papers").select("*").eq("status","pending").order("created_at");
@@ -244,30 +246,33 @@ function browse(){
   <div class="sw"><span aria-hidden="true">🔍</span><input class="search" id="q" type="search" aria-label="Search by course name or code" placeholder="Search course name or code" value="${esc(S.q)}"></div>
   ${deptChips()}
   <div class="ft"><button class="fti" data-a="goto:courses"><span class="em">📦</span>Question Bank</button><button class="fti" data-a="rand"><span class="em">⚡</span>Quick Practice</button><button class="fti" data-a="go:upload"><span class="em">📤</span>Upload Paper</button><button class="fti" data-a="goto:papers"><span class="em">📄</span>Latest Papers</button></div>
+  ${examBox()}${topContrib()}
   <h2 id="courses">Courses</h2>${S.loading ? '<div class="cg"><div class="sk"></div><div class="sk"></div></div>' : cgrid()}
   <h2 id="papers">Papers</h2>
   <div class="chips" role="group" aria-label="${termWord()}">${chips(["All",...terms()],S.tri,"tri",TR)}</div>
   <div class="chips" role="group" aria-label="Exam type">${chips(["All","Midterm","Final","Quiz"],S.ex,"ex",E6)}</div>
   <div class="chips" role="group" aria-label="Year">${chips([0,...yrs],S.yr,"yr")}</div>
   ${S.course ? `<div class="chips"><button class="chip" aria-pressed="true" data-a="course:">${esc(S.course)} ✕</button></div>` : ""}
-  <div id="res">${results()}</div>`;
+  <div id="res">${results()}</div>${reqBox()}`;
 }
 function upload(){
   if (S.sent) return `<div class="panel" style="text-align:center"><h2>Sent for approval</h2><p class="lead">Thank you! An admin will check your upload. It will appear in Browse once approved.</p><button class="btn p" data-a="again">Upload another</button></div>`;
   const dsel = S.dept !== "All" && S.dept !== "GEN" ? S.dept : "";
-  const y = new Date().getFullYear();
+  const y = new Date().getFullYear(), pre = S.prefill || ""; S.prefill = "";
   return `<h1>Upload a paper.</h1><p class="lead">Add clear photos of the question paper. Uploads are checked by an admin before anyone sees them.</p><p class="sub">University: <b>${esc(uniName())}</b>. Tap the university box at the top to change it.</p>
   <form id="up" class="panel">
   <label class="fld"><span>Department</span><select name="dept" id="dep" required><option value="">Choose a department</option>${deptsFor().filter(d => d[0] !== "GEN").map(d => `<option value="${esc(d[0])}"${d[0]===dsel?" selected":""}>${esc(d[1])}</option>`).join("")}</select></label>
-  <label class="fld"><span>Course (type the code or name)</span><input name="course" id="crs" list="cl" maxlength="60" autocomplete="off" placeholder="e.g. CSE 1110 or Data Structures" required><datalist id="cl">${courseList(dsel)}</datalist></label>
+  <label class="fld"><span>Course (type the code or name)</span><input name="course" id="crs" value="${esc(pre)}" list="cl" maxlength="60" autocomplete="off" placeholder="e.g. CSE 1110 or Data Structures" required><datalist id="cl">${courseList(dsel)}</datalist></label>
   <p class="sub">Pick a suggestion if you see your course, or just type it yourself. An admin will check it and fix the name if needed.</p>
   <label class="fld"><span>Exam year</span><input name="year" type="number" min="2000" max="2100" value="${y}" required></label>
   <label class="fld"><span>${termHint()}</span><select name="tri">${terms().map(t => `<option${t==="Fall"?" selected":""}>${t}</option>`).join("")}</select></label>
   <label class="fld"><span>Exam type</span><select name="ex"><option>Midterm</option><option selected>Final</option><option>Quiz</option></select></label>
-  <label class="fld"><span>Photos or PDF (up to 10 files)</span><input name="files" type="file" accept="image/*,application/pdf" multiple required></label>
-  <label class="fld"><span>Answer sheet photos or PDF (optional, up to 10 files)</span><input name="answers" type="file" accept="image/*,application/pdf" multiple></label>
+  <label class="fld"><span>Photos or PDF (up to 10 files)</span><input name="files" type="file" accept="image/*,application/pdf" multiple required></label><div class="pv" id="pv1"></div>
+  <label class="fld"><span>Answer sheet photos or PDF (optional, up to 10 files)</span><input name="answers" type="file" accept="image/*,application/pdf" multiple></label><div class="pv" id="pv2"></div>
+  <label class="fld"><span>Your name or nickname (optional, shown as credit)</span><input name="who" maxlength="30" value="${esc(myName() || savedName())}"></label>
   <label class="fld"><span>Note (optional)</span><textarea name="note" maxlength="300" placeholder="Anything the admin should know"></textarea></label>
   <p class="sub">Photos are shrunk automatically. PDFs must be under 4 MB.</p>
+  <progress id="upg" max="1" value="0" hidden style="width:100%"></progress><p class="sub" id="ust" role="status"></p>
   <p class="err" id="uerr" role="alert"></p>
   <button class="btn p" type="submit" ${S.busy?"disabled":""} id="usub">${S.busy?"Uploading...":"Send for approval"}</button></form>`;
 }
@@ -304,6 +309,7 @@ function admin(){
 }
 function render(){
   const ub = $("#unib"); if (ub) ub.textContent = "🎓 " + S.uni + " ▾";
+  const ab = $("#acct"); if (ab) { ab.textContent = S.user ? myName().charAt(0).toUpperCase() : "👤"; ab.setAttribute("aria-label", S.user ? "Signed in as " + myName() + ". Tap to sign out" : "Sign in with Google"); }
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-current", b.dataset.a === "go:"+S.view ? "page" : "false"));
   if (!READY) { $("#app").innerHTML = `<div class="panel"><h2>One setup step left</h2><p>Open <b>Onlynotes.html</b> in GitHub, click the pencil icon, and paste your Supabase publishable key where it says PASTE-YOUR-PUBLISHABLE-KEY-HERE.</p></div>`; return; }
   $("#app").innerHTML = S.view==="upload" ? upload() : S.view==="admin" ? admin() : browse();
@@ -318,13 +324,13 @@ async function shrink(f){
   const blob = await new Promise(r => c.toBlob(r,"image/jpeg",.72));
   return {blob, ext:"jpg", type:"image/jpeg"};
 }
-async function putFiles(list){
+async function putFiles(list, cb){
   const out = [];
   for (const f of list) {
     const s = await shrink(f), path = "incoming/" + crypto.randomUUID() + "." + s.ext;
     const r = await sb.storage.from("papers").upload(path, s.blob, {contentType:s.type});
     if (r.error) throw new Error("Upload failed. Try again with fewer or smaller files.");
-    out.push(path);
+    out.push(path); if (cb) cb();
   }
   return out;
 }
@@ -335,9 +341,12 @@ async function submitUpload(form){
   if (el.answers.files.length > 10) { e.textContent = "Add at most 10 answer files."; return; }
   S.busy = true; $("#usub").disabled = true; $("#usub").textContent = "Uploading..."; e.textContent = "";
   try {
-    const paths = await putFiles(files);
-    const ans = await putFiles([...el.answers.files]);
-    const ins = await sb.from("papers").insert({course_code:course, department:el.dept.value, university:S.uni, exam_year:Number(el.year.value), trimester:el.tri.value, exam_type:el.ex.value, file_paths:paths, answer_paths:ans, uploader_note:el.note.value.trim()||null});
+    const who = el.who.value.trim().slice(0, 30); try { localStorage.setItem("onlynotes-name", who); } catch (_) {}
+    const af = [...el.answers.files], total = files.length + af.length, g = $("#upg"); let n = 0;
+    g.hidden = false; const cb = () => { n++; g.value = n / total; $("#ust").textContent = "Uploaded " + n + " of " + total; };
+    const paths = await putFiles(files, cb);
+    const ans = await putFiles(af, cb);
+    const ins = await sb.from("papers").insert({course_code:course, department:el.dept.value, university:S.uni, exam_year:Number(el.year.value), trimester:el.tri.value, exam_type:el.ex.value, file_paths:paths, answer_paths:ans, uploader_note:el.note.value.trim()||null, ...(who ? {uploader_name:who} : {})});
     if (ins.error) throw new Error(ins.error.message.includes("Too many") ? "Too many uploads are waiting right now. Please try again later." : "Could not save your upload. Try again.");
     S.sent = true;
   } catch (x) { e.textContent = x.message; }
@@ -347,15 +356,18 @@ async function submitUpload(form){
 async function openPaper(pend, id){
   stopT(); const p = (pend ? S.pending : S.papers).find(x => x.id === id); if (!p) return;
   const c = cof(p) || {title:""};
-  $("#ovh").innerHTML = `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-label="Paper viewer"><div class="acts" style="justify-content:space-between;margin:0"><b>${esc(p.course_code)} ${esc(c.title)}</b><button class="btn" data-a="close">Close</button></div><p class="sub">${termLabel(p)} ${p.exam_year} &middot; ${p.exam_type}</p>${p.uploader_note?`<p class="sub">Note: ${esc(p.uploader_note)}</p>`:""}<div id="prac" style="position:sticky;top:0;z-index:2"></div><div id="files"><p class="sub">Loading...</p></div><div id="adm"></div><div class="acts" id="vact"></div></div></div>`;
+  $("#ovh").innerHTML = `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-label="Paper viewer"><div class="acts" style="justify-content:space-between;margin:0"><b>${esc(p.course_code)} ${esc(c.title)}</b><button class="btn" data-a="close">Close</button></div><p class="sub">${termLabel(p)} ${p.exam_year} &middot; ${p.exam_type}</p>${p.uploader_name?`<p class="sub">Uploaded by ${esc(p.uploader_name)}</p>`:""}${p.uploader_note?`<p class="sub">Note: ${esc(p.uploader_note)}</p>`:""}<div id="prac" style="position:sticky;top:0;z-index:2"></div><div id="files"><p class="sub">Loading...</p></div><div id="soc"></div><div id="adm"></div><div class="acts" id="vact"></div></div></div>`;
   if (S.isAdmin) $("#vact").innerHTML = pend ? `<button class="btn g" data-a="ok:${p.id}">Approve</button><button class="btn r" data-a="no:${p.id}">Reject</button>` : `<button class="btn r" data-a="del:${p.id}" id="delb">Delete paper</button>`;
   if (!pend) pracIdle(p);
   if (S.isAdmin) adminPanel(p, pend);
   $("#files").innerHTML = await signedHTML(p.file_paths, "Page");
+  if (!pend) loadSocial(p);
 }
 async function signedHTML(paths, label){
-  const r = await sb.storage.from("papers").createSignedUrls(paths, 3600);
-  if (r.error) return `<p class="err">Could not load the files.</p>`;
+  let r; try { r = await sb.storage.from("papers").createSignedUrls(paths, 3600); } catch (_) { r = {error:1}; }
+  let m = {}; try { m = JSON.parse(localStorage.getItem("onlynotes-sig")) || {}; } catch (_) {}
+  if (!r.error) { r.data.forEach(u => { if (u.signedUrl) m[u.path] = u.signedUrl; }); try { localStorage.setItem("onlynotes-sig", JSON.stringify(m)); } catch (_) {} }
+  else { r = {data: paths.map(q => ({path:q, signedUrl:m[q] || ""}))}; if (!r.data.some(u => u.signedUrl)) return `<p class="err">Could not load the files. Papers you opened before work offline.</p>`; }
   return r.data.map((u,i) => !u.signedUrl ? "" : /\.pdf$/i.test(u.path) ? `<p><a class="code" href="${esc(u.signedUrl)}" target="_blank" rel="noopener">Open PDF ${i+1}</a></p>` : `<img src="${esc(u.signedUrl)}" alt="${label} ${i+1}" loading="lazy">`).join("");
 }
 function stopT(){ if (T) { clearInterval(T.iv); T = null; } }
@@ -516,6 +528,73 @@ async function delPaper(id){
   toast("Paper deleted."); closeP(); load();
 }
 
+
+function myName(){ const u = S.user; return u ? ((u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || (u.email || "Student").split("@")[0]) : ""; }
+function savedName(){ try { return localStorage.getItem("onlynotes-name") || ""; } catch (_) { return ""; } }
+function exam(){ try { return JSON.parse(localStorage.getItem("onlynotes-exam")); } catch (_) { return null; } }
+function setExam(form){ const f = form.elements; try { localStorage.setItem("onlynotes-exam", JSON.stringify({date:f.date.value, label:f.label.value.trim().slice(0, 40)})); } catch (_) {} render(); }
+function examBox(){
+  const x = exam(), d = x ? Math.ceil((new Date(x.date + "T00:00:00") - new Date().setHours(0,0,0,0)) / 864e5) : -1;
+  if (x && d >= 0) return `<div class="panel" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><b>📅 ${d === 0 ? "Your exam is today. Good luck!" : d + " day" + (d > 1 ? "s" : "") + " until " + esc(x.label || "your exam")}</b><p class="sub" style="margin:4px 0 0">${d > 0 ? "Aim for 1 paper a day. That is " + d + " paper" + (d > 1 ? "s" : "") + " before the exam." : "Do one last quick practice."}</p></div><div class="acts" style="margin:0"><button class="btn p" data-a="rand">Practise now</button><button class="btn" data-a="exclr">Clear</button></div></div>`;
+  return `<form id="exf" class="panel"><b>📅 Exam countdown</b><label class="fld"><span>Exam name (optional)</span><input name="label" maxlength="40" placeholder="e.g. CSE 1110 final"></label><label class="fld"><span>Exam date</span><input name="date" type="date" required></label><button class="btn p" style="margin-top:12px" type="submit">Start countdown</button></form>`;
+}
+function topContrib(){
+  const m = {}; S.papers.forEach(p => { const n = (p.uploader_name || "").trim(); if (n) m[n] = (m[n] || 0) + 1; });
+  const l = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  return l.length ? `<h2>🏆 Top contributors</h2><div class="chips">${l.map(([n, c], i) => `<span class="chip" style="background:${DPAL[i]};color:#0A0A0A;border:0;display:inline-grid;place-items:center">${["🥇","🥈","🥉","⭐","⭐"][i]} ${esc(n)} · ${c}</span>`).join("")}</div>` : "";
+}
+function reqBox(){
+  return `<h2>Can't find your course?</h2><form id="reqf" class="panel"><label class="fld"><span>Request a course or paper</span><input name="course" maxlength="60" placeholder="e.g. CSE 2101 or Data Structures" required></label><button class="btn p" style="margin-top:12px" type="submit">Send request</button>${S.reqs && S.reqs.length ? `<p class="sub" style="margin-top:14px">Most requested. Tap one to upload it:</p><div class="chips">${S.reqs.map(r => `<button class="chip" type="button" data-a="upfor:${esc(r.t)}">${esc(r.t)} · ${r.n}</button>`).join("")}</div>` : ""}</form>`;
+}
+async function loadReqs(){
+  const r = await sb.from("course_requests").select("course").eq("university", S.uni).limit(1000), m = {};
+  (r.data || []).forEach(x => { const k = x.course.toUpperCase(); m[k] = m[k] || {n:0, t:x.course}; m[k].n++; });
+  S.reqs = Object.values(m).sort((a, b) => b.n - a.n).slice(0, 6);
+}
+async function sendReq(form){
+  const c = normCourse(form.elements.course.value, S.uni); if (c.length < 2) { toast("Type a course code or name"); return; }
+  const k = "onlynotes-req:" + S.uni + ":" + c.toUpperCase();
+  try { if (localStorage.getItem(k)) { toast("You already requested this"); return; } } catch (_) {}
+  const r = await sb.from("course_requests").insert({university:S.uni, course:c});
+  if (r.error) { toast("Could not send. Make sure the database update was run."); return; }
+  try { localStorage.setItem(k, "1"); } catch (_) {}
+  toast("Request sent"); await loadReqs(); render();
+}
+async function loadSocial(p){
+  const e = $("#soc"); if (!e || !p) return;
+  const [c, s] = await Promise.all([sb.from("comments").select("*").eq("paper_id", p.id).order("created_at"), sb.from("solutions").select("*").eq("paper_id", p.id)]);
+  if (c.error || s.error) { e.innerHTML = ""; return; }
+  const ids = s.data.map(x => x.id), v = ids.length ? await sb.from("solution_votes").select("*").in("solution_id", ids) : {data:[]}, n = {}, mine = {};
+  (v.data || []).forEach(x => { n[x.solution_id] = (n[x.solution_id] || 0) + 1; if (S.user && x.user_id === S.user.id) mine[x.solution_id] = true; });
+  const sols = s.data.sort((a, b) => (n[b.id] || 0) - (n[a.id] || 0) || a.created_at.localeCompare(b.created_at));
+  const del = (k, x) => S.user && (S.isAdmin || x.user_id === S.user.id) ? `<button class="btn r" style="min-height:36px;padding:0 14px" data-a="dsc:${k}:${x.id}:${p.id}">Delete</button>` : "";
+  e.innerHTML = `<h2>Student solutions</h2>` + (sols.length ? sols.map(x => `<div class="panel" style="margin-top:10px"><div class="acts" style="margin:0;justify-content:space-between"><span class="code">${esc(x.question)}</span><button class="chip" aria-pressed="${!!mine[x.id]}" aria-label="Upvote" data-a="vote:${x.id}:${p.id}">▲ ${n[x.id] || 0}</button></div><p class="sol">${esc(x.body)}</p><span class="sub">by ${esc(x.author)}</span> ${del("solutions", x)}</div>`).join("") : `<p class="sub">No solutions yet. Add the first one.</p>`)
+  + (S.user ? `<form id="solf" class="panel" data-id="${p.id}"><label class="fld"><span>Question (e.g. Q3)</span><input name="question" maxlength="40"></label><label class="fld"><span>Your solution</span><textarea name="body" maxlength="2000" required></textarea></label><button class="btn p" style="margin-top:12px" type="submit">Post solution</button></form>` : `<p class="sub"><button class="btn" data-a="signin">Sign in with Google</button> to post or vote.</p>`)
+  + `<h2>Comments</h2>` + (c.data.length ? c.data.map(x => `<div class="panel" style="margin-top:10px;padding:12px"><b>${esc(x.author)}</b><p class="sol">${esc(x.body)}</p>${del("comments", x)}</div>`).join("") : `<p class="sub">No comments yet. Ask how to solve a question.</p>`)
+  + (S.user ? `<form id="comf" class="panel" data-id="${p.id}"><label class="fld"><span>Add a comment</span><textarea name="body" maxlength="1000" required></textarea></label><button class="btn p" style="margin-top:12px" type="submit">Post comment</button></form>` : "");
+}
+async function addSocial(form, kind){
+  if (!S.user) { toast("Sign in first"); return; }
+  const f = form.elements, p = findPaper(form.dataset.id), body = f.body.value.trim(); if (!p || !body) return;
+  const row = {paper_id:p.id, user_id:S.user.id, author:myName(), body:body.slice(0, kind === "solutions" ? 2000 : 1000)};
+  if (kind === "solutions") row.question = (f.question.value.trim() || "General").slice(0, 40);
+  const r = await sb.from(kind).insert(row);
+  if (r.error) { toast("Could not post. Make sure the database update was run."); return; }
+  loadSocial(p);
+}
+async function vote(sid, pid){
+  if (!S.user) { toast("Sign in with Google to vote"); return; }
+  const mine = await sb.from("solution_votes").select("user_id").eq("solution_id", sid).eq("user_id", S.user.id).maybeSingle();
+  const r = mine.data ? await sb.from("solution_votes").delete().eq("solution_id", sid).eq("user_id", S.user.id) : await sb.from("solution_votes").insert({solution_id:sid, user_id:S.user.id});
+  if (r.error) toast("Could not vote.");
+  loadSocial(findPaper(pid));
+}
+async function delSocial(kind, id, pid){
+  const r = await sb.from(kind).delete().eq("id", id); if (r.error) toast("Could not delete.");
+  loadSocial(findPaper(pid));
+}
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-a]"); if (!b) { if (e.target.id === "ov") closeP(); return; }
   const [a, x, y] = b.dataset.a.split(":");
@@ -542,8 +621,15 @@ document.addEventListener("click", async e => {
   else if (a === "utab") { S.utab = x; uniBody(); }
   else if (a === "uni") setUni(x);
   else if (a === "logout") { await sb.auth.signOut(); await setUser(null); }
+  else if (a === "acct" && S.user) { await sb.auth.signOut(); await setUser(null); toast("Signed out"); }
+  else if (a === "acct" || a === "signin") await sb.auth.signInWithOAuth({provider:"google", options:{redirectTo: location.origin + location.pathname}});
+  else if (a === "vote") vote(x, y);
+  else if (a === "dsc") { const q = b.dataset.a.split(":"); delSocial(q[1], q[2], q[3]); }
+  else if (a === "upfor") { S.prefill = x; S.view = "upload"; render(); window.scrollTo(0,0); }
+  else if (a === "exclr") { try { localStorage.removeItem("onlynotes-exam"); } catch (_) {} render(); }
 });
 document.addEventListener("change", e => {
+  if (e.target.name === "files" || e.target.name === "answers") { const bx = $(e.target.name === "files" ? "#pv1" : "#pv2"); if (bx) bx.innerHTML = [...e.target.files].map(f => f.type.startsWith("image/") ? `<img src="${URL.createObjectURL(f)}" alt="">` : `<span class="tags"><i>📄 ${esc(f.name)}</i></span>`).join(""); }
   if (e.target.id === "dep") $("#cl").innerHTML = courseList(e.target.value);
   if (e.target.id === "deps") { S.dept = e.target.value; S.course = ""; try { localStorage.setItem("onlynotes-dept", S.dept); } catch (_) {} render(); }
   if (e.target.name === "uni" && e.target.form && (e.target.form.id === "addc" || e.target.form.id === "ed")) { const d = e.target.form.elements.dept; if (d) d.innerHTML = deptOpts(e.target.value, ""); }
@@ -553,6 +639,10 @@ document.addEventListener("input", e => { if (e.target.id === "q") { S.q = e.tar
 document.addEventListener("submit", async e => {
   e.preventDefault();
   if (e.target.id === "up") submitUpload(e.target);
+  if (e.target.id === "reqf") sendReq(e.target);
+  if (e.target.id === "exf") setExam(e.target);
+  if (e.target.id === "solf") addSocial(e.target, "solutions");
+  if (e.target.id === "comf") addSocial(e.target, "comments");
   if (e.target.id === "addc") addCourses(e.target);
   if (e.target.id === "ed") saveDetails(e.target);
   if (e.target.id === "addu") addUni(e.target);
