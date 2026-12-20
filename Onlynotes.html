@@ -6,75 +6,80 @@
 <title>Onlynotes</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#0B1220;--card:rgba(255,255,255,.06);--cardb:rgba(255,255,255,.11);--ink:#F1F5F9;--muted:#94A3B8;--accent:#F37021;--glow:rgba(243,112,33,.34);--h1a:#fff;--h1b:#FDBA74;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F3F5F9;--card:#fff;--cardb:#E2E8F0;--ink:#0F172A;--muted:#64748B;--glow:rgba(243,112,33,.18);--h1a:#0F172A;--h1b:#C2410C;color-scheme:light}}
-:root[data-theme="light"]{--bg:#F3F5F9;--card:#fff;--cardb:#E2E8F0;--ink:#0F172A;--muted:#64748B;--glow:rgba(243,112,33,.18);--h1a:#0F172A;--h1b:#C2410C;color-scheme:light}
-html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#0A0A0A;--card:#161616;--cardb:#262626;--ink:#fff;--muted:#9A9A9A;--accent:#14B8A6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:100px}
+body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:96px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-body::after{content:"";position:fixed;top:-140px;right:-120px;width:440px;height:440px;border-radius:50%;background:var(--glow);filter:blur(100px);z-index:-1;pointer-events:none}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 70%,transparent)}
-.wrap{max-width:980px;margin:0 auto;padding:0 18px}
-.bar{height:60px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800}
-.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#F37021,#FB923C);display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px var(--glow)}
-.icb{width:44px;height:44px;border-radius:50%;border:1px solid var(--cardb);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,10,10,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--cardb)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.bar{height:58px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#FBBF24,#F472B6 55%,#60A5FA);display:grid;place-items:center;color:#111;font-weight:900}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--cardb);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-h1{font-size:clamp(30px,7vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:18px 0 0;background:linear-gradient(95deg,var(--h1a) 30%,var(--h1b));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:19px;margin:24px 0 10px}
+h1{font-size:clamp(26px,6vw,40px);font-weight:800;letter-spacing:-.02em;margin:20px 0 4px}
+h2{font-size:19px;margin:28px 0 12px;font-weight:800}
 .lead,.sub{color:var(--muted)}.sub{font-size:13px}
-.search,.fld input,.fld select,.fld textarea{width:100%;min-height:50px;border-radius:16px;border:1px solid var(--cardb);background:var(--card);color:var(--ink);padding:0 16px;font:inherit}
+.sw{position:relative;margin-top:14px;max-width:640px}
+.sw>span{position:absolute;left:18px;top:50%;transform:translateY(-50%);pointer-events:none}
+.search,.fld input,.fld select,.fld textarea{width:100%;min-height:52px;border-radius:16px;border:1px solid var(--cardb);background:var(--card);color:var(--ink);padding:0 16px;font:inherit}
+.search{padding-left:48px;border-radius:99px}
 .fld textarea{padding:12px 16px;min-height:80px}
-.search{margin-top:16px;max-width:600px}
-.search:focus,.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--glow);outline:0}
+.search:focus,.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--accent);outline:0}
 .fld{display:block;font-size:14px;font-weight:600;margin-top:14px}.fld>*:not(span){margin-top:6px;display:block}
+.ft{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:18px}
+.fti{background:var(--card);border:1px solid var(--cardb);border-radius:22px;padding:22px 8px 16px;color:inherit;font:700 14px inherit;cursor:pointer;display:grid;gap:8px;place-items:center;transition:transform .2s,border-color .2s}
+.fti:hover{transform:translateY(-3px);border-color:#3a3a3a}.fti .em{font-size:40px;line-height:1}
+.cg{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.ft,.cg{grid-template-columns:repeat(4,1fr)}}
+.cc{position:relative;overflow:hidden;border:0;border-radius:24px;min-height:150px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font:inherit;transition:transform .2s}
+.cc:hover{transform:translateY(-3px)}
+.cc::after{content:"";position:absolute;top:-34px;right:-34px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.22)}
+.cbadge{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;margin-bottom:4px;z-index:1}
+.cname{font-size:22px;font-weight:900;z-index:1;line-height:1.1}
+.ctitle{font-size:12px;font-weight:700;opacity:.8;text-align:center;z-index:1}
+.ccount{position:absolute;left:10px;bottom:10px;background:#fff;color:#111;border-radius:12px;padding:3px 10px;font-size:13px;font-weight:800;z-index:1}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none;margin-top:6px}
-.chip{flex:none;min-height:44px;border-radius:99px;border:1px solid var(--cardb);background:var(--card);color:var(--ink);padding:0 18px;font:600 14px inherit;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 20px var(--glow)}
+.chip{flex:none;min-height:44px;border-radius:99px;border:1px solid var(--cardb);background:var(--card);color:var(--ink);padding:0 18px;font:700 14px inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--c,var(--accent));border-color:var(--c,var(--accent));color:#0A0A0A}
 .btn{min-height:48px;border-radius:99px;border:1px solid var(--cardb);background:var(--card);color:var(--ink);padding:0 22px;font:700 15px inherit;cursor:pointer}
-.btn.p{background:linear-gradient(135deg,#F37021,#FB923C);border:0;color:#fff;box-shadow:0 10px 28px var(--glow)}
-.btn.g{background:#10B981;border:0;color:#fff}.btn.r{background:#EF4444;border:0;color:#fff}.btn:disabled{opacity:.55;cursor:wait}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--cardb);background:var(--card);border-radius:99px;padding:4px 12px;margin-top:18px}
-.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-.bento{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:20px}
-.tile{border:1px solid var(--cardb);background:var(--card);border-radius:24px;padding:18px;backdrop-filter:blur(12px);text-align:left;color:inherit;font:inherit}
-.big{grid-column:1/-1;background:linear-gradient(135deg,#F37021,#FB923C 60%,#FDBA74);border:0;color:#fff;cursor:pointer;display:flex;align-items:center;gap:14px;box-shadow:0 14px 40px var(--glow);transition:transform .2s}
-.big:hover{transform:translateY(-3px)}.big b{font-size:19px;display:block}.big span{font-size:14px}
-.big .ico{width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none;font-size:24px}
-.stat b{font-size:30px;font-weight:800;display:block;line-height:1.1}.stat span{color:var(--muted);font-size:13px}
-@media(min-width:700px){.bento{grid-template-columns:2fr 1fr 1fr}.big{grid-column:auto}}
-.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));margin-top:10px}
+.btn.p{background:#0F766E;border:1px solid var(--accent);color:#fff}
+.btn.g{background:#10B981;border:0;color:#04251a}.btn.r{background:#EF4444;border:0;color:#fff}.btn:disabled{opacity:.55;cursor:wait}
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:10px}
 .cr{display:flex;gap:14px;align-items:center;border:1px solid var(--cardb);background:var(--card);border-radius:22px;padding:14px;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;transition:transform .2s,border-color .2s}
-.cr:hover{transform:translateY(-3px);border-color:var(--accent)}
-.ct{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;color:#fff;font:800 12px/1 inherit}
-.cr b{display:block;line-height:1.25}.code{color:var(--accent);font-weight:800;font-size:13px}
+.cr:hover{transform:translateY(-3px);border-color:#3a3a3a}.cr b{display:block;line-height:1.25}
+.ct{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:24px}
+.code{color:#5EEAD4;font-weight:800;font-size:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tags i{font-style:normal;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;background:#262626;color:#ddd}
 .panel,.empty{border:1px solid var(--cardb);background:var(--card);border-radius:24px;padding:20px;margin-top:16px}
 .empty{border-style:dashed;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink)}
-.sk{height:78px;border-radius:22px;background:linear-gradient(90deg,var(--card),var(--cardb),var(--card));background-size:200% 100%;animation:sh 1.4s infinite}
+.sk{height:96px;border-radius:22px;background:linear-gradient(90deg,#161616,#222,#161616);background-size:200% 100%;animation:sh 1.4s infinite}
 @keyframes sh{to{background-position:-200% 0}}
-.err{color:#F87171;font-size:14px;margin-top:10px}.ok{color:#34D399}
+.err{color:#F87171;font-size:14px;margin-top:10px}
 .badge{background:#EF4444;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:1px 7px;margin-left:4px}
-nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;gap:4px;padding:6px;border-radius:26px;border:1px solid var(--cardb);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.3)}
-.tab{min-width:84px;min-height:50px;border-radius:20px;border:0;background:none;color:var(--muted);font:600 11px inherit;display:grid;place-items:center;gap:2px;cursor:pointer;padding:6px 10px}
-.tab[aria-current=page]{background:var(--accent);color:#fff}
-.ov{position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.7);display:flex;align-items:flex-end;justify-content:center}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#111;border-top:1px solid var(--cardb)}
+.tab{flex:1;max-width:140px;min-height:54px;border-radius:18px;border:0;background:none;color:var(--muted);font:600 12px inherit;display:grid;place-items:center;cursor:pointer;padding:4px}
+.tab .em{font-size:22px;line-height:1.1}
+.tab[aria-current=page]{background:#0F3D3A;color:#5EEAD4}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center}
 .md{width:100%;max-width:720px;max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--cardb);border-radius:28px 28px 0 0;padding:18px;animation:up .25s ease both}
 @media(min-width:700px){.ov{align-items:center}.md{border-radius:28px}}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 .md img{width:100%;border-radius:14px;margin-top:10px;border:1px solid var(--cardb);background:var(--card);min-height:120px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);border-radius:99px;padding:10px 18px;font-size:14px;font-weight:600;max-width:90vw}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;background:#fff;color:#111;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:700;max-width:90vw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap bar"><div class="brand"><span class="logo" aria-hidden="true">O</span>Onlynotes</div><button class="icb" data-a="theme" aria-label="Switch light or dark theme">&#9788;</button></div></header>
+<header><div class="wrap bar"><div class="brand"><span class="logo" aria-hidden="true">O</span>Onlynotes</div><span class="pill">🎓 EEE · UIU</span></div></header>
 <main class="wrap" id="app"></main>
 <nav class="tabs" aria-label="Main">
-<button class="tab" data-a="go:browse">&#9638;Browse</button>
-<button class="tab" data-a="go:upload">&#8679;Upload</button>
-<button class="tab" data-a="go:admin">&#9881;Admin<span id="bd"></span></button>
+<button class="tab" data-a="go:browse"><span class="em">🏠</span>Home</button>
+<button class="tab" data-a="go:upload"><span class="em">📤</span>Upload</button>
+<button class="tab" data-a="go:admin"><span class="em">🛡️</span>Admin<span id="bd"></span></button>
 </nav>
 <div id="ovh"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -88,8 +93,13 @@ const sb = READY ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const CC = {"Core EEE":"#F37021","Math & Science":"#3B82F6","CSE / Computing":"#8B5CF6","GED / Humanities":"#10B981"};
-const S = {view:"browse", courses:[], papers:[], pending:[], q:"", tri:"All", ex:"All", yr:0, loading:true, err:"", user:null, isAdmin:false, sent:false, busy:false, loginErr:"", subbed:false};
+const PAL = [["#E3B72E","#1b1500"],["#7EA8F8","#08224d"],["#5BC4EB","#06293a"],["#5DBF87","#06301b"],["#14A38B","#022b24"],["#FFF04D","#2a2600"]];
+const CE = {"Core EEE":"⚡","Math & Science":"🧪","CSE / Computing":"💻","GED / Humanities":"📚"};
+const EX = {Midterm:["#60A5FA","📝"], Final:["#F472B6","🎯"], Quiz:["#A78BFA","⚡"]};
+const TR = {Spring:"#34D399", Summer:"#FBBF24", Fall:"#FB923C"};
+const S = {view:"browse", course:"", courses:[], papers:[], pending:[], q:"", tri:"All", ex:"All", yr:0, loading:true, err:"", user:null, isAdmin:false, sent:false, busy:false, loginErr:"", subbed:false};
 
+let T = null;
 function toast(m){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
 
 async function load(){
@@ -126,9 +136,16 @@ function watch(){
 
 function cmap(){ return Object.fromEntries(S.courses.map(c => [c.code, c])); }
 function card(p, pend){
-  const c = cmap()[p.course_code] || {title:"", category:""};
-  const n = p.file_paths.length;
-  return `<button class="cr" data-a="view:${pend?"p":"a"}:${p.id}"><span class="ct" style="background:${CC[c.category]||"#64748B"}">${esc(p.course_code.split(" ")[0])}</span><span><span class="code">${esc(p.course_code)}</span><b>${esc(c.title)}</b><span class="sub">${p.trimester} ${p.exam_year} &middot; ${p.exam_type} &middot; ${n} file${n>1?"s":""}</span></span></button>`;
+  const c = cmap()[p.course_code] || {title:""}, n = p.file_paths.length, x = EX[p.exam_type] || ["#64748B","📄"];
+  const ans = p.answer_paths && p.answer_paths.length;
+  return `<button class="cr" data-a="view:${pend?"p":"a"}:${p.id}"><span class="ct" style="background:${x[0]}">${x[1]}</span><span style="min-width:0"><span class="code">${esc(p.course_code)}</span><b>${esc(c.title)}</b><span class="tags"><i style="background:${TR[p.trimester]||"#262626"};color:#0A0A0A">${p.trimester} ${p.exam_year}</i><i style="background:${x[0]};color:#0A0A0A">${p.exam_type}</i><i>${n} file${n>1?"s":""}</i>${ans?'<i style="background:#FBBF24;color:#0A0A0A">answers</i>':""}</span></span></button>`;
+}
+function cgrid(){
+  const cm = cmap(), cnt = {};
+  S.papers.forEach(p => { cnt[p.course_code] = (cnt[p.course_code] || 0) + 1; });
+  const list = Object.keys(cnt).sort((a,b) => cnt[b] - cnt[a] || a.localeCompare(b));
+  if (!list.length) return `<div class="empty"><b>No papers yet</b>Be the first: tap Upload and share a paper.</div>`;
+  return `<div class="cg">${list.map((code,i) => { const c = cm[code] || {title:"", category:""}, k = PAL[i % PAL.length]; return `<button class="cc" style="background:${k[0]};color:${k[1]}${S.course===code?";outline:3px solid #fff":""}" data-a="course:${esc(code)}"><span class="cbadge">${CE[c.category]||"📘"}</span><b class="cname">${esc(code)}</b><span class="ctitle">${esc(c.title)}</span><span class="ccount">📄 ${cnt[code]}</span></button>`; }).join("")}</div>`;
 }
 function results(){
   if (S.loading) return `<div class="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>`;
@@ -137,21 +154,25 @@ function results(){
   const list = S.papers.filter(p => {
     const c = cm[p.course_code] || {};
     return (!q || (p.course_code+" "+(c.title||"")).toLowerCase().includes(q)) &&
-      (S.tri==="All" || p.trimester===S.tri) && (S.ex==="All" || p.exam_type===S.ex) && (!S.yr || p.exam_year===S.yr);
+      (!S.course || p.course_code===S.course) && (S.tri==="All" || p.trimester===S.tri) && (S.ex==="All" || p.exam_type===S.ex) && (!S.yr || p.exam_year===S.yr);
   });
   if (!list.length) return `<div class="empty"><b>No papers found</b>Try different filters, or be the first to upload one in the Upload tab.</div>`;
   return `<div class="list">${list.map(p => card(p,false)).join("")}</div>`;
 }
-function chips(arr, cur, key){ return arr.map(v => `<button class="chip" aria-pressed="${String(cur)===String(v)}" data-a="f:${key}:${v}">${v==0?"All years":v}</button>`).join(""); }
+function chips(arr, cur, key, col){ return arr.map(v => `<button class="chip" ${col&&col[v]?`style="--c:${col[v]}"`:""} aria-pressed="${String(cur)===String(v)}" data-a="f:${key}:${v}">${v==0?"All years":v}</button>`).join(""); }
 function browse(){
   const yrs = [...new Set(S.papers.map(p => p.exam_year))].sort((a,b)=>b-a);
-  return `<span class="eyebrow"><i></i>EEE Department, UIU</span><h1>Know what repeats. Ace what&rsquo;s next.</h1><p class="lead">Past papers by course and year. Search a course, then narrow by trimester and exam type.</p>
-  <input class="search" id="q" type="search" aria-label="Search by course name or code" placeholder="Search course name or code, e.g. Circuits" value="${esc(S.q)}">
-  <div class="bento"><button class="tile big" data-a="go:upload"><span class="ico">&#8679;</span><span><b>Upload a paper</b><span>Share photos. An admin approves them first.</span></span></button><div class="tile stat"><b>${S.courses.length}</b><span>Courses</span></div><div class="tile stat"><b>${S.papers.length}</b><span>Approved papers</span></div></div>
-  <div class="chips" role="group" aria-label="Trimester">${chips(["All","Spring","Summer","Fall"],S.tri,"tri")}</div>
-  <div class="chips" role="group" aria-label="Exam type">${chips(["All","Midterm","Final","Quiz"],S.ex,"ex")}</div>
+  const E6 = {Midterm:"#60A5FA", Final:"#F472B6", Quiz:"#A78BFA"};
+  return `<h1>Ready to practise?</h1><p class="lead">${S.courses.length} courses &middot; ${S.papers.length} papers. Find a paper, set a timer, then check the answers.</p>
+  <div class="sw"><span aria-hidden="true">🔍</span><input class="search" id="q" type="search" aria-label="Search by course name or code" placeholder="Search course name or code" value="${esc(S.q)}"></div>
+  <div class="ft"><button class="fti" data-a="goto:courses"><span class="em">📦</span>Question Bank</button><button class="fti" data-a="rand"><span class="em">⚡</span>Quick Practice</button><button class="fti" data-a="go:upload"><span class="em">📤</span>Upload Paper</button><button class="fti" data-a="goto:papers"><span class="em">📄</span>Latest Papers</button></div>
+  <h2 id="courses">Courses</h2>${S.loading ? '<div class="cg"><div class="sk"></div><div class="sk"></div></div>' : cgrid()}
+  <h2 id="papers">Papers</h2>
+  <div class="chips" role="group" aria-label="Trimester">${chips(["All","Spring","Summer","Fall"],S.tri,"tri",TR)}</div>
+  <div class="chips" role="group" aria-label="Exam type">${chips(["All","Midterm","Final","Quiz"],S.ex,"ex",E6)}</div>
   <div class="chips" role="group" aria-label="Year">${chips([0,...yrs],S.yr,"yr")}</div>
-  <h2>Papers</h2><div id="res">${results()}</div>`;
+  ${S.course ? `<div class="chips"><button class="chip" aria-pressed="true" data-a="course:">${esc(S.course)} ✕</button></div>` : ""}
+  <div id="res">${results()}</div>`;
 }
 function upload(){
   if (S.sent) return `<div class="panel" style="text-align:center"><h2>Sent for approval</h2><p class="lead">Thank you! An admin will check your upload. It will appear in Browse once approved.</p><button class="btn p" data-a="again">Upload another</button></div>`;
@@ -164,6 +185,7 @@ function upload(){
   <label class="fld"><span>Trimester</span><select name="tri"><option>Spring</option><option>Summer</option><option selected>Fall</option></select></label>
   <label class="fld"><span>Exam type</span><select name="ex"><option>Midterm</option><option selected>Final</option><option>Quiz</option></select></label>
   <label class="fld"><span>Photos or PDF (up to 10 files)</span><input name="files" type="file" accept="image/*,application/pdf" multiple required></label>
+  <label class="fld"><span>Answer sheet photos or PDF (optional, up to 10 files)</span><input name="answers" type="file" accept="image/*,application/pdf" multiple></label>
   <label class="fld"><span>Note (optional)</span><textarea name="note" maxlength="300" placeholder="Anything the admin should know"></textarea></label>
   <p class="sub">Photos are shrunk automatically. PDFs must be under 4 MB.</p>
   <p class="err" id="uerr" role="alert"></p>
@@ -191,20 +213,26 @@ async function shrink(f){
   const blob = await new Promise(r => c.toBlob(r,"image/jpeg",.72));
   return {blob, ext:"jpg", type:"image/jpeg"};
 }
+async function putFiles(list){
+  const out = [];
+  for (const f of list) {
+    const s = await shrink(f), path = "incoming/" + crypto.randomUUID() + "." + s.ext;
+    const r = await sb.storage.from("papers").upload(path, s.blob, {contentType:s.type});
+    if (r.error) throw new Error("Upload failed. Try again with fewer or smaller files.");
+    out.push(path);
+  }
+  return out;
+}
 async function submitUpload(form){
   const e = $("#uerr"), el = form.elements, files = [...el.files.files];
   if (!el.course.value) { e.textContent = "Choose a course."; return; }
   if (!files.length || files.length > 10) { e.textContent = "Add between 1 and 10 files."; return; }
+  if (el.answers.files.length > 10) { e.textContent = "Add at most 10 answer files."; return; }
   S.busy = true; $("#usub").disabled = true; $("#usub").textContent = "Uploading..."; e.textContent = "";
   try {
-    const paths = [];
-    for (const f of files) {
-      const s = await shrink(f), path = "incoming/" + crypto.randomUUID() + "." + s.ext;
-      const r = await sb.storage.from("papers").upload(path, s.blob, {contentType:s.type});
-      if (r.error) throw new Error("Upload failed. Try again with fewer or smaller files.");
-      paths.push(path);
-    }
-    const ins = await sb.from("papers").insert({course_code:el.course.value, exam_year:Number(el.year.value), trimester:el.tri.value, exam_type:el.ex.value, file_paths:paths, uploader_note:el.note.value.trim()||null});
+    const paths = await putFiles(files);
+    const ans = await putFiles([...el.answers.files]);
+    const ins = await sb.from("papers").insert({course_code:el.course.value, exam_year:Number(el.year.value), trimester:el.tri.value, exam_type:el.ex.value, file_paths:paths, answer_paths:ans, uploader_note:el.note.value.trim()||null});
     if (ins.error) throw new Error(ins.error.message.includes("Too many") ? "Too many uploads are waiting right now. Please try again later." : "Could not save your upload. Try again.");
     S.sent = true;
   } catch (x) { e.textContent = x.message; }
@@ -214,17 +242,67 @@ async function submitUpload(form){
 async function openPaper(pend, id){
   const p = (pend ? S.pending : S.papers).find(x => x.id === id); if (!p) return;
   const c = cmap()[p.course_code] || {title:""};
-  $("#ovh").innerHTML = `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-label="Paper viewer"><div class="acts" style="justify-content:space-between;margin:0"><b>${esc(p.course_code)} ${esc(c.title)}</b><button class="btn" data-a="close">Close</button></div><p class="sub">${p.trimester} ${p.exam_year} &middot; ${p.exam_type}</p>${p.uploader_note?`<p class="sub">Note: ${esc(p.uploader_note)}</p>`:""}<div id="files"><p class="sub">Loading...</p></div><div class="acts" id="vact"></div></div></div>`;
+  $("#ovh").innerHTML = `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-label="Paper viewer"><div class="acts" style="justify-content:space-between;margin:0"><b>${esc(p.course_code)} ${esc(c.title)}</b><button class="btn" data-a="close">Close</button></div><p class="sub">${p.trimester} ${p.exam_year} &middot; ${p.exam_type}</p>${p.uploader_note?`<p class="sub">Note: ${esc(p.uploader_note)}</p>`:""}<div id="prac" style="position:sticky;top:0;z-index:2"></div><div id="files"><p class="sub">Loading...</p></div><div id="adm"></div><div class="acts" id="vact"></div></div></div>`;
   if (S.isAdmin) $("#vact").innerHTML = pend ? `<button class="btn g" data-a="ok:${p.id}">Approve</button><button class="btn r" data-a="no:${p.id}">Reject</button>` : `<button class="btn r" data-a="del:${p.id}" id="delb">Delete paper</button>`;
-  const r = await sb.storage.from("papers").createSignedUrls(p.file_paths, 3600);
-  $("#files").innerHTML = r.error ? `<p class="err">Could not load the files.</p>` : r.data.map((u,i) => !u.signedUrl ? "" : /\.pdf$/i.test(u.path) ? `<p><a class="code" href="${esc(u.signedUrl)}" target="_blank" rel="noopener">Open PDF ${i+1}</a></p>` : `<img src="${esc(u.signedUrl)}" alt="Page ${i+1} of the paper" loading="lazy">`).join("");
+  if (!pend) pracIdle(p);
+  if (S.isAdmin) adminAns(p, pend);
+  $("#files").innerHTML = await signedHTML(p.file_paths, "Page");
 }
-function closeP(){ $("#ovh").innerHTML = ""; }
+async function signedHTML(paths, label){
+  const r = await sb.storage.from("papers").createSignedUrls(paths, 3600);
+  if (r.error) return `<p class="err">Could not load the files.</p>`;
+  return r.data.map((u,i) => !u.signedUrl ? "" : /\.pdf$/i.test(u.path) ? `<p><a class="code" href="${esc(u.signedUrl)}" target="_blank" rel="noopener">Open PDF ${i+1}</a></p>` : `<img src="${esc(u.signedUrl)}" alt="${label} ${i+1}" loading="lazy">`).join("");
+}
+function stopT(){ if (T) { clearInterval(T.iv); T = null; } }
+function pracIdle(p){
+  const e = $("#prac"); if (!e) return; e.style.position = "static";
+  e.innerHTML = `<div class="panel" style="margin-top:10px"><b>Practice with a timer</b><p class="sub">Set your time and try the questions. The answers unlock when the timer ends.</p><div class="chips">${[30,60,90,120].map(m => `<button class="chip" data-a="mins:${m}">${m} min</button>`).join("")}</div><label class="fld"><span>Or type minutes</span><input id="mins" type="number" min="1" max="300" value="60"></label><button class="btn p" style="margin-top:12px" data-a="tstart:${p.id}">Start timer</button></div>`;
+}
+function tick(){
+  const e = $("#tt"); if (!e || !T) return;
+  T.left = Math.max(0, Math.ceil((T.end - Date.now()) / 1000));
+  e.textContent = String(Math.floor(T.left/60)).padStart(2,"0") + ":" + String(T.left%60).padStart(2,"0");
+  e.style.color = T.left <= 60 ? "#EF4444" : T.left <= 300 ? "#F59E0B" : "var(--accent)";
+}
+function startT(id){
+  const m = Math.floor(Number($("#mins").value));
+  if (!(m >= 1 && m <= 300)) { toast("Enter between 1 and 300 minutes"); return; }
+  stopT();
+  const e = $("#prac"); e.style.position = "sticky";
+  e.innerHTML = `<div class="panel" style="text-align:center;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.35)"><div id="tt" role="timer" aria-label="Time left" style="font:800 44px/1 inherit"></div><p class="sub">Answers unlock when the timer ends.</p><button class="btn" data-a="tend:${id}">Finish early and show answers</button></div>`;
+  T = {end: Date.now() + m*60000, left: m*60, iv: setInterval(() => { tick(); if (T && T.left <= 0) endT(id); }, 1000)};
+  tick();
+}
+async function endT(id){
+  stopT();
+  const p = S.papers.find(x => x.id === id), e = $("#prac"); if (!p || !e) return;
+  try { if (navigator.vibrate) navigator.vibrate(300); } catch (_) {}
+  e.style.position = "static";
+  e.innerHTML = `<div class="panel" style="background:var(--bg)"><b>Answers</b><div id="ans"><p class="sub">Loading answers...</p></div></div>`;
+  $("#ans").innerHTML = p.answer_paths && p.answer_paths.length ? await signedHTML(p.answer_paths, "Answer page") : '<p class="sub">No answer sheet has been added for this paper yet.</p>';
+}
+async function adminAns(p, pend){
+  const has = p.answer_paths && p.answer_paths.length, e = $("#adm"); if (!e) return;
+  e.innerHTML = `<h2>Answer files (admin view)</h2><div id="ans0">${has ? '<p class="sub">Loading...</p>' : '<p class="sub">No answer files yet.</p>'}</div>${pend ? "" : `<label class="fld"><span>Add answer files</span><input id="af" type="file" accept="image/*,application/pdf" multiple></label><button class="btn" style="margin-top:10px" data-a="saveans:${p.id}">Save answer files</button>`}`;
+  if (has) $("#ans0").innerHTML = await signedHTML(p.answer_paths, "Answer page");
+}
+async function saveAns(id){
+  const p = S.papers.find(x => x.id === id), f = [...$("#af").files];
+  if (!f.length) { toast("Choose answer files first"); return; }
+  if ((p.answer_paths || []).length + f.length > 10) { toast("A paper can have at most 10 answer files"); return; }
+  try {
+    const paths = await putFiles(f);
+    const r = await sb.from("papers").update({answer_paths:[...(p.answer_paths || []), ...paths]}).eq("id", id);
+    if (r.error) throw new Error("Could not save the answer files.");
+    toast("Answer files saved."); closeP(); await load();
+  } catch (x) { toast(x.message); }
+}
+function closeP(){ stopT(); $("#ovh").innerHTML = ""; }
 async function review(id, status){
   const p = S.pending.find(x => x.id === id); if (!p) return;
   const r = await sb.from("papers").update({status, reviewed_at:new Date().toISOString(), reviewed_by:S.user.id}).eq("id", id);
   if (r.error) { toast("Could not update. Try again."); return; }
-  if (status === "rejected") await sb.storage.from("papers").remove(p.file_paths);
+  if (status === "rejected") await sb.storage.from("papers").remove([...p.file_paths, ...(p.answer_paths || [])]);
   toast(status === "approved" ? "Approved. It is now visible to everyone." : "Rejected and files removed.");
   closeP(); await Promise.all([loadPending(), load()]);
 }
@@ -233,7 +311,7 @@ async function delPaper(id){
   const b = $("#delb");
   if (armed !== id) { armed = id; b.textContent = "Tap again to confirm delete"; setTimeout(() => { armed = ""; if (b) b.textContent = "Delete paper"; }, 4000); return; }
   const p = S.papers.find(x => x.id === id); armed = "";
-  await sb.storage.from("papers").remove(p.file_paths);
+  await sb.storage.from("papers").remove([...p.file_paths, ...(p.answer_paths || [])]);
   const r = await sb.from("papers").delete().eq("id", id);
   if (r.error) { toast("Could not delete."); return; }
   toast("Paper deleted."); closeP(); load();
@@ -246,10 +324,17 @@ document.addEventListener("click", async e => {
   else if (a === "go") { S.view = x; render(); window.scrollTo(0,0); }
   else if (a === "f") { const v = b.dataset.a.split(":")[2]; if (x==="yr") S.yr = Number(v); else S[x] = v; render(); }
   else if (a === "view") openPaper(x === "p", y);
+  else if (a === "course") { S.course = x || ""; render(); if (x) document.getElementById("papers").scrollIntoView(); }
+  else if (a === "goto") { const t = document.getElementById(x); if (t) t.scrollIntoView(); }
+  else if (a === "rand") { if (!S.papers.length) { toast("No approved papers yet"); return; } openPaper(false, S.papers[Math.floor(Math.random() * S.papers.length)].id); }
   else if (a === "close") closeP();
   else if (a === "ok") review(x, "approved");
   else if (a === "no") review(x, "rejected");
   else if (a === "del") delPaper(x);
+  else if (a === "mins") { $("#mins").value = x; }
+  else if (a === "tstart") startT(x);
+  else if (a === "tend") endT(x);
+  else if (a === "saveans") saveAns(x);
   else if (a === "again") { S.sent = false; render(); }
   else if (a === "logout") { await sb.auth.signOut(); await setUser(null); }
 });
