@@ -81,7 +81,7 @@ nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + e
 <script>
 // ====== SETUP: paste your Supabase publishable key between the quotes (it starts with sb_publishable_) ======
 const SUPABASE_URL = "https://bzkcechndeejvwbmgawx.supabase.co";
-const SUPABASE_KEY = "PASTE-YOUR-PUBLISHABLE-KEY-HERE";
+const SUPABASE_KEY = "sb_publishable_XlVs_xkT2-VKpeHacpBdPQ_A3CUQ7QF";
 // ========================================================================================================
 const READY = !SUPABASE_KEY.startsWith("PASTE");
 const sb = READY ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
@@ -178,7 +178,7 @@ function admin(){
 }
 function render(){
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-current", b.dataset.a === "go:"+S.view ? "page" : "false"));
-  if (!READY) { $("#app").innerHTML = `<div class="panel"><h2>One setup step left</h2><p>Open <b>index.html</b> in GitHub, click the pencil icon, and paste your Supabase publishable key where it says PASTE-YOUR-PUBLISHABLE-KEY-HERE.</p></div>`; return; }
+  if (!READY) { $("#app").innerHTML = `<div class="panel"><h2>One setup step left</h2><p>Open <b>Onlynotes.html</b> in GitHub, click the pencil icon, and paste your Supabase publishable key where it says PASTE-YOUR-PUBLISHABLE-KEY-HERE.</p></div>`; return; }
   $("#app").innerHTML = S.view==="upload" ? upload() : S.view==="admin" ? admin() : browse();
 }
 
