@@ -4,19 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Onlynotes</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22 role=%22img%22 aria-label=%22Onlynotes%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%22.75%22 y1=%220%22 x2=%22.25%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233FDDF2%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%232A8CF6%22/%3E%3Cstop offset=%221%22 stop-color=%22%231560E6%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22h%22 cx=%22.72%22 cy=%22.18%22 r=%22.5%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%22.28%22/%3E%3Cstop offset=%221%22 stop-color=%22%23fff%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg%3E%3Cpath d=%22M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z%22 fill=%22url(%23g)%22/%3E%3Cpath d=%22M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z%22 fill=%22url(%23h)%22/%3E%3Cellipse cx=%22205%22 cy=%22225%22 rx=%2226%22 ry=%2240%22 fill=%22%23fff%22/%3E%3Cpath d=%22M285 238Q310 200 335 238%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2220%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M195 318Q256 380 330 312%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0A0A0A">
 <style>
-:root{--bg:#0A0A0A;--card:#161616;--cardb:#262626;--ink:#fff;--muted:#9A9A9A;--accent:#14B8A6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#0A0A0A;--card:#161616;--cardb:#262626;--ink:#fff;--muted:#9A9A9A;--accent:#14B8A6;--nav:#111;--hdr:rgba(10,10,10,.88);--code:#5EEAD4;--tabon:#0F3D3A;--tabink:#5EEAD4;--hover:#3a3a3a;--tagbg:#262626;--tagink:#ddd;--sk1:#161616;--sk2:#222;--toastbg:#fff;--toastink:#111;--logo-ink:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="light"]{--bg:#FFFFFF;--card:#F4F5F7;--cardb:#E3E6EB;--ink:#0A0A0A;--muted:#5F6672;--accent:#0D9488;--nav:#fff;--hdr:rgba(255,255,255,.92);--code:#0F766E;--tabon:#CCFBF1;--tabink:#0F766E;--hover:#C4CAD3;--tagbg:#E8EAEE;--tagink:#374151;--sk1:#EEF0F3;--sk2:#E2E5EA;--toastbg:#0A0A0A;--toastink:#fff;--logo-ink:#0A0A0A;color-scheme:light}
+.lt{stroke:var(--logo-ink)}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:96px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,10,10,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--cardb)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hdr);backdrop-filter:blur(14px);border-bottom:1px solid var(--cardb)}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-.bar{height:58px;display:flex;align-items:center;justify-content:space-between}
+.bar{height:64px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
-.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#FBBF24,#F472B6 55%,#60A5FA);display:grid;place-items:center;color:#111;font-weight:900}
 .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--cardb);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
+.icb{width:44px;height:44px;border-radius:50%;border:1px solid var(--cardb);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 h1{font-size:clamp(26px,6vw,40px);font-weight:800;letter-spacing:-.02em;margin:20px 0 4px}
 h2{font-size:19px;margin:28px 0 12px;font-weight:800}
@@ -30,7 +34,7 @@ h2{font-size:19px;margin:28px 0 12px;font-weight:800}
 .fld{display:block;font-size:14px;font-weight:600;margin-top:14px}.fld>*:not(span){margin-top:6px;display:block}
 .ft{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:18px}
 .fti{background:var(--card);border:1px solid var(--cardb);border-radius:22px;padding:22px 8px 16px;color:inherit;font:700 14px inherit;cursor:pointer;display:grid;gap:8px;place-items:center;transition:transform .2s,border-color .2s}
-.fti:hover{transform:translateY(-3px);border-color:#3a3a3a}.fti .em{font-size:40px;line-height:1}
+.fti:hover{transform:translateY(-3px);border-color:var(--hover)}.fti .em{font-size:40px;line-height:1}
 .cg{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
 @media(min-width:700px){.ft,.cg{grid-template-columns:repeat(4,1fr)}}
 .cc{position:relative;overflow:hidden;border:0;border-radius:24px;min-height:150px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font:inherit;transition:transform .2s}
@@ -48,33 +52,34 @@ h2{font-size:19px;margin:28px 0 12px;font-weight:800}
 .btn.g{background:#10B981;border:0;color:#04251a}.btn.r{background:#EF4444;border:0;color:#fff}.btn:disabled{opacity:.55;cursor:wait}
 .list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:10px}
 .cr{display:flex;gap:14px;align-items:center;border:1px solid var(--cardb);background:var(--card);border-radius:22px;padding:14px;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;transition:transform .2s,border-color .2s}
-.cr:hover{transform:translateY(-3px);border-color:#3a3a3a}.cr b{display:block;line-height:1.25}
+.cr:hover{transform:translateY(-3px);border-color:var(--hover)}.cr b{display:block;line-height:1.25}
 .ct{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:24px}
-.code{color:#5EEAD4;font-weight:800;font-size:13px}
+.code{color:var(--code);font-weight:800;font-size:13px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.tags i{font-style:normal;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;background:#262626;color:#ddd}
+.tags i{font-style:normal;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;background:var(--tagbg);color:var(--tagink)}
 .panel,.empty{border:1px solid var(--cardb);background:var(--card);border-radius:24px;padding:20px;margin-top:16px}
 .empty{border-style:dashed;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink)}
-.sk{height:96px;border-radius:22px;background:linear-gradient(90deg,#161616,#222,#161616);background-size:200% 100%;animation:sh 1.4s infinite}
+.sk{height:96px;border-radius:22px;background:linear-gradient(90deg,var(--sk1),var(--sk2),var(--sk1));background-size:200% 100%;animation:sh 1.4s infinite}
 @keyframes sh{to{background-position:-200% 0}}
-.err{color:#F87171;font-size:14px;margin-top:10px}
+.err{color:#EF4444;font-size:14px;margin-top:10px}
 .badge{background:#EF4444;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:1px 7px;margin-left:4px}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#111;border-top:1px solid var(--cardb)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--nav);border-top:1px solid var(--cardb)}
 .tab{flex:1;max-width:140px;min-height:54px;border-radius:18px;border:0;background:none;color:var(--muted);font:600 12px inherit;display:grid;place-items:center;cursor:pointer;padding:4px}
 .tab .em{font-size:22px;line-height:1.1}
-.tab[aria-current=page]{background:#0F3D3A;color:#5EEAD4}
+.tab[aria-current=page]{background:var(--tabon);color:var(--tabink)}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center}
-.md{width:100%;max-width:720px;max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--cardb);border-radius:28px 28px 0 0;padding:18px;animation:up .25s ease both}
+.md{width:100%;max-width:720px;max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--cardb);border-radius:28px 28px 0 0;padding:18px;animation:up .25s ease both}
 @media(min-width:700px){.ov{align-items:center}.md{border-radius:28px}}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 .md img{width:100%;border-radius:14px;margin-top:10px;border:1px solid var(--cardb);background:var(--card);min-height:120px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;background:#fff;color:#111;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:700;max-width:90vw}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--toastbg);color:var(--toastink);border-radius:99px;padding:10px 18px;font-size:14px;font-weight:700;max-width:90vw}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>try{if(localStorage.getItem("onlynotes-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 </head>
 <body>
-<header><div class="wrap bar"><div class="brand"><span class="logo" aria-hidden="true">O</span>Onlynotes</div><span class="pill">🎓 EEE · UIU</span></div></header>
+<header><div class="wrap bar"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" height="46" style="display:block" viewBox="0 0 1364 512" role="img" aria-label="Only Notes"><defs><linearGradient id="lg" x1=".75" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#3FDDF2"/><stop offset=".5" stop-color="#2A8CF6"/><stop offset="1" stop-color="#1560E6"/></linearGradient><radialGradient id="lh" cx=".72" cy=".18" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lg)"/><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lh)"/><ellipse cx="205" cy="225" rx="26" ry="40" fill="#fff"/><path d="M285 238Q310 200 335 238" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M195 318Q256 380 330 312" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/></g><g transform="translate(540 107.6) scale(0.9)" fill="none" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2F7BFF" transform="translate(-12 12)"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g><g class="lt"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g></g></svg></div><div style="display:flex;gap:8px;align-items:center"><span class="pill">🎓 UIU</span><button class="icb" id="thm" data-a="theme" aria-label="Switch light or dark theme">☀️</button></div></div></header>
 <main class="wrap" id="app"></main>
 <nav class="tabs" aria-label="Main">
 <button class="tab" data-a="go:browse"><span class="em">🏠</span>Home</button>
@@ -97,18 +102,43 @@ const PAL = [["#E3B72E","#1b1500"],["#7EA8F8","#08224d"],["#5BC4EB","#06293a"],[
 const CE = {"Core EEE":"⚡","Math & Science":"🧪","CSE / Computing":"💻","GED / Humanities":"📚"};
 const EX = {Midterm:["#60A5FA","📝"], Final:["#F472B6","🎯"], Quiz:["#A78BFA","⚡"]};
 const TR = {Spring:"#34D399", Summer:"#FBBF24", Fall:"#FB923C"};
-const S = {view:"browse", course:"", courses:[], papers:[], pending:[], q:"", tri:"All", ex:"All", yr:0, loading:true, err:"", user:null, isAdmin:false, sent:false, busy:false, loginErr:"", subbed:false};
+const DEPTS0 = [["BBA","BBA"],["BBA-AIS","BBA in AIS"],["ECO","Economics"],["EDS","Environment & Development Studies"],["JOURN","Journalism"],["ENG","English"],["CSE","CSE"],["EEE","EEE"],["CIVIL","Civil"],["DS","Data Science"],["PHARM","Pharmacy"],["BGE","Biotechnology & Genetic"],["GEN","General (all departments)"]];
+const DE = {BBA:"💼","BBA-AIS":"📊",ECO:"📈",EDS:"🌍",JOURN:"📰",ENG:"✍️",CSE:"💻",EEE:"⚡",CIVIL:"🏗️",DS:"🤖",PHARM:"💊",BGE:"🧬",GEN:"📚"};
+const DSHORT = {"BBA-AIS":"BBA AIS",ECO:"Economics",EDS:"EDS",JOURN:"Journalism",ENG:"English",DS:"Data Science",CIVIL:"Civil",PHARM:"Pharmacy",BGE:"Biotech",GEN:"General"};
+const DPAL = ["#E3B72E","#7EA8F8","#5BC4EB","#5DBF87","#14A38B","#FFF04D"];
+function savedDept(){ try { return localStorage.getItem("onlynotes-dept") || "All"; } catch (_) { return "All"; } }
+const S = {view:"browse", depts:DEPTS0, dept:savedDept(), course:"", courses:[], papers:[], pending:[], q:"", tri:"All", ex:"All", yr:0, loading:true, err:"", user:null, isAdmin:false, sent:false, busy:false, loginErr:"", subbed:false};
 
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  try { localStorage.setItem("onlynotes-theme", t); } catch (_) {}
+  const b = $("#thm"); if (b) b.textContent = t === "light" ? "🌙" : "☀️";
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t === "light" ? "#FFFFFF" : "#0A0A0A");
+}
+async function addCourses(form){
+  const f = form.elements, err = $("#cerr"), rows = [];
+  for (const line of f.lines.value.split("\n")) {
+    const i = line.indexOf(","); if (i < 1) continue;
+    const code = line.slice(0, i).trim().replace(/\s+/g, " ").toUpperCase(), title = line.slice(i + 1).trim();
+    if (code && title) rows.push({code, title, category: f.dept.value === "GEN" ? "GED / Humanities" : "Core", year_level: Number(f.yr.value), semester: Number(f.sem.value), department: f.dept.value});
+  }
+  if (!rows.length) { err.textContent = "Write each course as CODE, Title on its own line."; return; }
+  const r = await sb.from("courses").insert(rows);
+  if (r.error) { err.textContent = r.error.code === "23505" ? "One of these course codes already exists." : "Could not add the courses. Check the year and semester numbers."; return; }
+  toast(rows.length + " course" + (rows.length > 1 ? "s" : "") + " added"); form.reset(); await load();
+}
 let T = null;
 function toast(m){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
 
 async function load(){
-  const [c,p] = await Promise.all([
+  const [c,p,d] = await Promise.all([
     sb.from("courses").select("*").order("code"),
-    sb.from("papers").select("*").eq("status","approved").order("exam_year",{ascending:false})
+    sb.from("papers").select("*").eq("status","approved").order("exam_year",{ascending:false}),
+    sb.from("departments").select("*").order("sort")
   ]);
   if (c.error || p.error) S.err = "Could not load papers. Check your internet and try again.";
   else { S.courses = c.data; S.papers = p.data; S.err = ""; }
+  if (d && !d.error && d.data && d.data.length) S.depts = d.data.map(x => [x.code, x.name]);
   S.loading = false; render();
 }
 async function loadPending(){
@@ -135,6 +165,16 @@ function watch(){
 }
 
 function cmap(){ return Object.fromEntries(S.courses.map(c => [c.code, c])); }
+function cdept(c){ return (c && c.department) || "EEE"; }
+function inDept(code){ if (S.dept === "All") return true; const d = cdept(cmap()[code]); return d === S.dept || d === "GEN"; }
+function deptChips(){
+  const all = [["All","All departments"], ...S.depts];
+  return all.map(([c,n], i) => `<button class="chip" style="--c:${DPAL[i % DPAL.length]}" aria-pressed="${S.dept===c}" data-a="dept:${esc(c)}">${c==="All"?"🏫":(DE[c]||"🎓")} ${esc(c==="All"?"All":(DSHORT[c]||n))}</button>`).join("");
+}
+function courseOpts(dep){
+  const list = S.courses.filter(c => dep && (cdept(c) === dep || cdept(c) === "GEN"));
+  return `<option value="">${dep ? (list.length ? "Choose a course" : "No courses yet for this department") : "Choose a department first"}</option>` + list.map(c => `<option value="${esc(c.code)}">${esc(c.code)} ${esc(c.title)}</option>`).join("");
+}
 function card(p, pend){
   const c = cmap()[p.course_code] || {title:""}, n = p.file_paths.length, x = EX[p.exam_type] || ["#64748B","📄"];
   const ans = p.answer_paths && p.answer_paths.length;
@@ -142,10 +182,10 @@ function card(p, pend){
 }
 function cgrid(){
   const cm = cmap(), cnt = {};
-  S.papers.forEach(p => { cnt[p.course_code] = (cnt[p.course_code] || 0) + 1; });
+  S.papers.forEach(p => { if (inDept(p.course_code)) cnt[p.course_code] = (cnt[p.course_code] || 0) + 1; });
   const list = Object.keys(cnt).sort((a,b) => cnt[b] - cnt[a] || a.localeCompare(b));
   if (!list.length) return `<div class="empty"><b>No papers yet</b>Be the first: tap Upload and share a paper.</div>`;
-  return `<div class="cg">${list.map((code,i) => { const c = cm[code] || {title:"", category:""}, k = PAL[i % PAL.length]; return `<button class="cc" style="background:${k[0]};color:${k[1]}${S.course===code?";outline:3px solid #fff":""}" data-a="course:${esc(code)}"><span class="cbadge">${CE[c.category]||"📘"}</span><b class="cname">${esc(code)}</b><span class="ctitle">${esc(c.title)}</span><span class="ccount">📄 ${cnt[code]}</span></button>`; }).join("")}</div>`;
+  return `<div class="cg">${list.map((code,i) => { const c = cm[code] || {title:"", category:""}, k = PAL[i % PAL.length]; return `<button class="cc" style="background:${k[0]};color:${k[1]}${S.course===code?";outline:3px solid #fff":""}" data-a="course:${esc(code)}"><span class="cbadge">${DE[c.department||"EEE"]||CE[c.category]||"📘"}</span><b class="cname">${esc(code)}</b><span class="ctitle">${esc(c.title)}</span><span class="ccount">📄 ${cnt[code]}</span></button>`; }).join("")}</div>`;
 }
 function results(){
   if (S.loading) return `<div class="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>`;
@@ -154,7 +194,7 @@ function results(){
   const list = S.papers.filter(p => {
     const c = cm[p.course_code] || {};
     return (!q || (p.course_code+" "+(c.title||"")).toLowerCase().includes(q)) &&
-      (!S.course || p.course_code===S.course) && (S.tri==="All" || p.trimester===S.tri) && (S.ex==="All" || p.exam_type===S.ex) && (!S.yr || p.exam_year===S.yr);
+      inDept(p.course_code) && (!S.course || p.course_code===S.course) && (S.tri==="All" || p.trimester===S.tri) && (S.ex==="All" || p.exam_type===S.ex) && (!S.yr || p.exam_year===S.yr);
   });
   if (!list.length) return `<div class="empty"><b>No papers found</b>Try different filters, or be the first to upload one in the Upload tab.</div>`;
   return `<div class="list">${list.map(p => card(p,false)).join("")}</div>`;
@@ -165,6 +205,7 @@ function browse(){
   const E6 = {Midterm:"#60A5FA", Final:"#F472B6", Quiz:"#A78BFA"};
   return `<h1>Ready to practise?</h1><p class="lead">${S.courses.length} courses &middot; ${S.papers.length} papers. Find a paper, set a timer, then check the answers.</p>
   <div class="sw"><span aria-hidden="true">🔍</span><input class="search" id="q" type="search" aria-label="Search by course name or code" placeholder="Search course name or code" value="${esc(S.q)}"></div>
+  <div class="chips" role="group" aria-label="Department">${deptChips()}</div>
   <div class="ft"><button class="fti" data-a="goto:courses"><span class="em">📦</span>Question Bank</button><button class="fti" data-a="rand"><span class="em">⚡</span>Quick Practice</button><button class="fti" data-a="go:upload"><span class="em">📤</span>Upload Paper</button><button class="fti" data-a="goto:papers"><span class="em">📄</span>Latest Papers</button></div>
   <h2 id="courses">Courses</h2>${S.loading ? '<div class="cg"><div class="sk"></div><div class="sk"></div></div>' : cgrid()}
   <h2 id="papers">Papers</h2>
@@ -176,11 +217,13 @@ function browse(){
 }
 function upload(){
   if (S.sent) return `<div class="panel" style="text-align:center"><h2>Sent for approval</h2><p class="lead">Thank you! An admin will check your upload. It will appear in Browse once approved.</p><button class="btn p" data-a="again">Upload another</button></div>`;
-  const opts = S.courses.map(c => `<option value="${esc(c.code)}">${esc(c.code)} ${esc(c.title)}</option>`).join("");
+  const dsel = S.dept !== "All" && S.dept !== "GEN" ? S.dept : "";
   const y = new Date().getFullYear();
   return `<h1>Upload a paper.</h1><p class="lead">Add clear photos of the question paper. Uploads are checked by an admin before anyone sees them.</p>
   <form id="up" class="panel">
-  <label class="fld"><span>Course</span><select name="course" required><option value="">Choose a course</option>${opts}</select></label>
+  <label class="fld"><span>Department</span><select name="dept" id="dep" required><option value="">Choose a department</option>${S.depts.filter(d => d[0] !== "GEN").map(d => `<option value="${esc(d[0])}"${d[0]===dsel?" selected":""}>${esc(d[1])}</option>`).join("")}</select></label>
+  <label class="fld"><span>Course</span><select name="course" id="crs" required>${courseOpts(dsel)}</select></label>
+  <p class="sub">Cannot find your course? Ask an admin to add it.</p>
   <label class="fld"><span>Exam year</span><input name="year" type="number" min="2000" max="2100" value="${y}" required></label>
   <label class="fld"><span>Trimester</span><select name="tri"><option>Spring</option><option>Summer</option><option selected>Fall</option></select></label>
   <label class="fld"><span>Exam type</span><select name="ex"><option>Midterm</option><option selected>Final</option><option>Quiz</option></select></label>
@@ -196,6 +239,14 @@ function admin(){
   if (!S.isAdmin) return `<h1>Admin.</h1><div class="empty"><b>This account is not an admin</b><button class="btn" style="margin-top:12px" data-a="logout">Sign out</button></div>`;
   return `<h1>Pending uploads.</h1><p class="lead">${S.pending.length} waiting for approval.</p>
   ${S.pending.length ? `<div class="list">${S.pending.map(p => card(p,true)).join("")}</div>` : `<div class="empty"><b>All caught up</b>New uploads appear here instantly.</div>`}
+  <h2>Add courses</h2>
+  <form id="addc" class="panel">
+  <label class="fld"><span>Department</span><select name="dept">${S.depts.map(d => `<option value="${esc(d[0])}">${esc(d[1])}</option>`).join("")}</select></label>
+  <label class="fld"><span>Year (1 to 4)</span><input name="yr" type="number" min="1" max="4" value="1" required></label>
+  <label class="fld"><span>Semester (1 to 12)</span><input name="sem" type="number" min="1" max="12" value="1" required></label>
+  <label class="fld"><span>Courses, one per line: CODE, Title</span><textarea name="lines" placeholder="CSE 1110, Introduction to Programming" required></textarea></label>
+  <p class="err" id="cerr" role="alert"></p>
+  <button class="btn p" type="submit">Add courses</button></form>
   <div class="acts"><button class="btn" data-a="logout">Sign out</button></div>`;
 }
 function render(){
@@ -320,9 +371,10 @@ async function delPaper(id){
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-a]"); if (!b) { if (e.target.id === "ov") closeP(); return; }
   const [a, x, y] = b.dataset.a.split(":");
-  if (a === "theme") { const r = document.documentElement; r.setAttribute("data-theme", getComputedStyle(r).colorScheme === "dark" ? "light" : "dark"); }
+  if (a === "theme") setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
   else if (a === "go") { S.view = x; render(); window.scrollTo(0,0); }
   else if (a === "f") { const v = b.dataset.a.split(":")[2]; if (x==="yr") S.yr = Number(v); else S[x] = v; render(); }
+  else if (a === "dept") { S.dept = x; S.course = ""; try { localStorage.setItem("onlynotes-dept", x); } catch (_) {} render(); }
   else if (a === "view") openPaper(x === "p", y);
   else if (a === "course") { S.course = x || ""; render(); if (x) document.getElementById("papers").scrollIntoView(); }
   else if (a === "goto") { const t = document.getElementById(x); if (t) t.scrollIntoView(); }
@@ -338,17 +390,20 @@ document.addEventListener("click", async e => {
   else if (a === "again") { S.sent = false; render(); }
   else if (a === "logout") { await sb.auth.signOut(); await setUser(null); }
 });
+document.addEventListener("change", e => { if (e.target.id === "dep") $("#crs").innerHTML = courseOpts(e.target.value); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeP(); });
 document.addEventListener("input", e => { if (e.target.id === "q") { S.q = e.target.value; $("#res").innerHTML = results(); } });
 document.addEventListener("submit", async e => {
   e.preventDefault();
   if (e.target.id === "up") submitUpload(e.target);
+  if (e.target.id === "addc") addCourses(e.target);
   if (e.target.id === "login") {
     const f = e.target.elements, r = await sb.auth.signInWithPassword({email:f.email.value.trim(), password:f.pw.value});
     S.loginErr = r.error ? "Wrong email or password." : ""; if (r.error) render(); else await setUser(r.data.user);
   }
 });
 
+setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
 render();
 if (READY) { load(); sb.auth.getSession().then(r => setUser(r.data.session ? r.data.session.user : null)); }
 </script>
