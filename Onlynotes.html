@@ -59,7 +59,7 @@ h2{font-size:19px;margin:28px 0 12px;font-weight:800}
 .btn{min-height:48px;border-radius:99px;border:1px solid var(--cardb);background:var(--card);color:var(--ink);padding:0 22px;font:700 15px inherit;cursor:pointer}
 .btn.p{background:#0F766E;border:1px solid var(--accent);color:#fff}
 .btn.g{background:#10B981;border:0;color:#04251a}.btn.r{background:#EF4444;border:0;color:#fff}.btn:disabled{opacity:.55;cursor:wait}
-.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:10px}
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));margin-top:10px}
 .cr{display:flex;gap:14px;align-items:center;border:1px solid var(--cardb);background:var(--card);border-radius:22px;padding:14px;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;transition:transform .2s,border-color .2s}
 .cr:hover{transform:translateY(-3px);border-color:var(--hover)}.cr b{display:block;line-height:1.25}
 .ct{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:24px}
@@ -77,7 +77,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-
 .tab .em{font-size:22px;line-height:1.1}
 .tab[aria-current=page]{background:var(--tabon);color:var(--tabink)}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center}
-.md{width:100%;max-width:720px;max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--cardb);border-radius:28px 28px 0 0;padding:18px;animation:up .25s ease both}
+.md{width:100%;max-width:720px;max-height:92vh;max-height:92dvh;overscroll-behavior:contain;overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--cardb);border-radius:28px 28px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));animation:up .25s ease both}
 @media(min-width:700px){.ov{align-items:center}.md{border-radius:28px}}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 .md img{width:100%;border-radius:14px;margin-top:10px;border:1px solid var(--cardb);background:var(--card);min-height:120px}
@@ -86,6 +86,9 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--toastbg);color:var(--toastink);border-radius:99px;padding:10px 18px;font-size:14px;font-weight:700;max-width:90vw}
 .pv{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pv img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--cardb)}.sol{white-space:pre-wrap;margin:8px 0;overflow-wrap:anywhere}
 @media(max-width:420px){.icb{width:38px;height:38px}.brand svg{height:38px}}
+body:has(.ov){overflow:hidden}.md #files img{cursor:zoom-in}.fbox{display:none}.fbox.o{display:block}.ftog{margin-top:8px}
+@media(min-width:700px){.fbox{display:block}.ftog{display:none}}
+@media(max-width:600px){#prac[style*="sticky"] .sub{display:none}#prac[style*="sticky"] .panel{padding:10px;margin-top:6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>try{if(localStorage.getItem("onlynotes-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
@@ -259,10 +262,13 @@ function browse(){
   ${histBox()}${examBox()}${topContrib()}
   <h2 id="courses">Courses</h2>${S.loading ? '<div class="cg"><div class="sk"></div><div class="sk"></div></div>' : cgrid()}
   <h2 id="papers">Papers</h2>
+  <button class="chip ftog" aria-pressed="${!!S.fopen}" data-a="ftog">⚙️ Filters${(n => n ? " (" + n + ")" : "")((S.tri !== "All") + (S.ex !== "All") + (S.yr ? 1 : 0))}</button>
+  <div class="fbox${S.fopen ? " o" : ""}">
   <div class="chips" role="group" aria-label="${termWord()}">${chips(["All",...terms()],S.tri,"tri",TR)}</div>
   <div class="chips" role="group" aria-label="Exam type">${chips(["All","Midterm","Final","Quiz"],S.ex,"ex",E6)}</div>
   <div class="chips" role="group" aria-label="Year">${chips([0,...yrs],S.yr,"yr")}</div>
   <div class="chips" role="group" aria-label="Sort">${chips(["Newest first","Most practiced"],S.sort,"sort")}<button class="chip" aria-pressed="${!!S.saved}" data-a="saved">⭐ Saved (${bms().length})</button></div>
+  </div>
   ${S.course ? `<div class="chips"><button class="chip" aria-pressed="true" data-a="course:">${esc(S.course)} ✕</button></div>` : ""}
   ${prepBox()}<div id="res">${results()}</div>${reqBox()}`;
 }
@@ -322,10 +328,10 @@ function admin(){
 function render(){
   syncAdmin();
   const ub = $("#unib"); if (ub) ub.textContent = "🎓 " + S.uni + " ▾";
-  const ab = $("#acct"); if (ab) { ab.textContent = S.user ? myName().charAt(0).toUpperCase() : "👤"; ab.setAttribute("aria-label", S.user ? "Signed in as " + myName() + ". Tap to sign out" : "Sign in with Google"); }
+  const ab = $("#acct"); if (ab) { ab.textContent = S.user ? myName().charAt(0).toUpperCase() : "👤"; ab.setAttribute("aria-label", S.user ? "Open my profile, signed in as " + myName() : "Open my profile"); }
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-current", b.dataset.a === "go:"+S.view ? "page" : "false"));
   if (!READY) { $("#app").innerHTML = `<div class="panel"><h2>One setup step left</h2><p>Open <b>Onlynotes.html</b> in GitHub, click the pencil icon, and paste your Supabase publishable key where it says PASTE-YOUR-PUBLISHABLE-KEY-HERE.</p></div>`; return; }
-  $("#app").innerHTML = S.view==="upload" ? upload() : S.view==="admin" ? admin() : browse();
+  $("#app").innerHTML = S.view==="upload" ? upload() : S.view==="admin" ? admin() : S.view==="profile" ? profile() : browse();
 }
 
 async function shrink(f){
@@ -361,7 +367,7 @@ async function submitUpload(form){
     const ans = await putFiles(af, cb);
     const ins = await sb.from("papers").insert({course_code:course, department:el.dept.value, university:S.uni, exam_year:Number(el.year.value), trimester:el.tri.value, exam_type:el.ex.value, file_paths:paths, answer_paths:ans, uploader_note:el.note.value.trim()||null, ...(who ? {uploader_name:who} : {})});
     if (ins.error) throw new Error(ins.error.message.includes("Too many") ? "Too many uploads are waiting right now. Please try again later." : "Could not save your upload. Try again.");
-    S.sent = true;
+    S.sent = true; logUpload();
   } catch (x) { e.textContent = x.message; }
   S.busy = false; render();
 }
@@ -369,8 +375,8 @@ async function submitUpload(form){
 async function openPaper(pend, id){
   stopT(); const p = (pend ? S.pending : S.papers).find(x => x.id === id); if (!p) return;
   const c = cof(p) || {title:""};
-  if (!pend) history.replaceState(null, "", "#paper=" + id);
-  $("#ovh").innerHTML = `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-label="Paper viewer"><div class="acts" style="justify-content:space-between;margin:0"><b>${esc(p.course_code)} ${esc(c.title)}</b><button class="btn" data-a="close">Close</button></div><p class="sub">${termLabel(p)} ${p.exam_year} &middot; ${p.exam_type}</p>${p.uploader_name?`<p class="sub">Uploaded by ${esc(p.uploader_name)}</p>`:""}${p.uploader_note?`<p class="sub">Note: ${esc(p.uploader_note)}</p>`:""}<div class="acts" id="uact"></div><div id="prac" style="position:sticky;top:0;z-index:2"></div><div id="files"><p class="sub">Loading...</p></div><div id="soc"></div><div id="adm"></div><div class="acts" id="vact"></div></div></div>`;
+  if (!pend && location.hash !== "#paper=" + id) { const op = $("#ovh").children.length; (op ? history.replaceState : history.pushState).call(history, null, "", "#paper=" + id); if (!op) S.pushed = true; }
+  $("#ovh").innerHTML = `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-label="Paper viewer"><div class="acts" style="justify-content:space-between;margin:0"><b>${esc(p.course_code)} ${esc(c.title)}</b><button class="btn" data-a="close">Close</button></div><p class="sub">${termLabel(p)} ${p.exam_year} &middot; ${p.exam_type}</p>${p.uploader_name?`<p class="sub">Uploaded by ${esc(p.uploader_name)}</p>`:""}${p.uploader_note?`<p class="sub">Note: ${esc(p.uploader_note)}</p>`:""}<div class="acts" id="uact"></div><div id="prac" style="position:sticky;top:0;z-index:2"></div><p class="sub">Tap a page to zoom in.</p><div id="files"><p class="sub">Loading...</p></div><div id="soc"></div><div id="adm"></div><div class="acts" id="vact"></div></div></div>`;
   if (S.isAdmin) $("#vact").innerHTML = pend ? `<button class="btn g" data-a="ok:${p.id}">Approve</button><button class="btn r" data-a="no:${p.id}">Reject</button>` : `<button class="btn r" data-a="del:${p.id}" id="delb">Delete paper</button>`;
   if (!pend) { pracIdle(p); $("#uact").innerHTML = actBtns(p); }
   if (S.isAdmin) adminPanel(p, pend);
@@ -410,7 +416,7 @@ async function endT(id){
   const p = S.papers.find(x => x.id === id), e = $("#prac"); if (!p || !e) return;
   try { if (navigator.vibrate) navigator.vibrate(300); } catch (_) {}
   e.style.position = "static";
-  e.innerHTML = `<div class="panel" style="background:var(--bg)"><b>Answers</b><div id="ans"><p class="sub">Loading answers...</p></div></div>`;
+  e.innerHTML = `<div class="panel" style="background:var(--bg)"><b>Answers</b><div id="ans"><p class="sub">Loading answers...</p></div><div class="acts"><button class="btn g" data-a="solved:${id}">✅ I solved it</button></div></div>`;
   $("#ans").innerHTML = p.answer_paths && p.answer_paths.length ? await signedHTML(p.answer_paths, "Answer page") : '<p class="sub">No answer sheet has been added for this paper yet.</p>';
 }
 async function fileRows(paths, kind, id){
@@ -523,7 +529,7 @@ async function addUni(form){
   if (r.error) { err.textContent = r.error.code === "23505" ? "That code already exists." : "Could not add the university. Make sure the database update was run."; return; }
   toast("University added"); form.reset(); err.textContent = ""; await load();
 }
-function closeP(){ stopT(); $("#ovh").innerHTML = ""; if (location.hash.startsWith("#paper=")) history.replaceState(null, "", location.pathname + location.search); }
+function closeP(){ stopT(); $("#ovh").innerHTML = ""; if (S.pushed) { S.pushed = false; history.back(); } else if (location.hash.startsWith("#paper=")) history.replaceState(null, "", location.pathname + location.search); }
 async function review(id, status){
   const p = S.pending.find(x => x.id === id); if (!p) return;
   const r = await sb.from("papers").update({status, reviewed_at:new Date().toISOString(), reviewed_by:S.user.id}).eq("id", id);
@@ -582,7 +588,7 @@ async function loadSocial(p){
   const ids = s.data.map(x => x.id), v = ids.length ? await sb.from("solution_votes").select("*").in("solution_id", ids) : {data:[]}, n = {}, mine = {};
   (v.data || []).forEach(x => { n[x.solution_id] = (n[x.solution_id] || 0) + 1; if (S.user && x.user_id === S.user.id) mine[x.solution_id] = true; });
   const sols = s.data.sort((a, b) => (n[b.id] || 0) - (n[a.id] || 0) || a.created_at.localeCompare(b.created_at));
-  const del = (k, x) => S.user && (S.isAdmin || x.user_id === S.user.id) ? `<button class="btn r" style="min-height:36px;padding:0 14px" data-a="dsc:${k}:${x.id}:${p.id}">Delete</button>` : "";
+  const del = (k, x) => S.user && (S.isAdmin || x.user_id === S.user.id) ? `<button class="btn r" style="min-height:44px;padding:0 16px" data-a="dsc:${k}:${x.id}:${p.id}">Delete</button>` : "";
   e.innerHTML = `<h2>Student solutions</h2>` + (sols.length ? sols.map(x => `<div class="panel" style="margin-top:10px"><div class="acts" style="margin:0;justify-content:space-between"><span class="code">${esc(x.question)}</span><button class="chip" aria-pressed="${!!mine[x.id]}" aria-label="Upvote" data-a="vote:${x.id}:${p.id}">▲ ${n[x.id] || 0}</button></div><p class="sol">${esc(x.body)}</p><span class="sub">by ${esc(x.author)}</span> ${del("solutions", x)}</div>`).join("") : `<p class="sub">No solutions yet. Add the first one.</p>`)
   + (S.user ? `<form id="solf" class="panel" data-id="${p.id}"><label class="fld"><span>Question (e.g. Q3)</span><input name="question" maxlength="40"></label><label class="fld"><span>Your solution</span><textarea name="body" maxlength="2000" required></textarea></label><button class="btn p" style="margin-top:12px" type="submit">Post solution</button></form>` : `<p class="sub"><button class="btn" data-a="signin">Sign in with Google</button> to post or vote.</p>`)
   + `<h2>Comments</h2>` + (c.data.length ? c.data.map(x => `<div class="panel" style="margin-top:10px;padding:12px"><b>${esc(x.author)}</b><p class="sol">${esc(x.body)}</p>${del("comments", x)}</div>`).join("") : `<p class="sub">No comments yet. Ask how to solve a question.</p>`)
@@ -611,6 +617,129 @@ async function delSocial(kind, id, pid){
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
 S.sort = "Newest first";
+const N = n => S.lang === "bn" ? bd(n) : String(n), L = (e, b) => S.lang === "bn" ? b : e;
+const LV = [0, 50, 150, 300, 600, 1000], LN = [["Seed","বীজ"],["Sprout","চারা"],["Sapling","ছোট গাছ"],["Young tree","তরুণ গাছ"],["Big tree","বড় গাছ"],["Fruit tree","ফলের গাছ"]];
+function fm(m){ return m >= 60 ? N(Math.floor(m / 60)) + L("h ", "ঘ ") + N(m % 60) + L("m", "মি") : N(m) + L(" min", " মিনিট"); }
+function pts(){ try { return +localStorage.getItem("onlynotes-pts") || 0; } catch (_) { return 0; } }
+function lvOf(v){ let l = 0; LV.forEach((x, i) => { if (v >= x) l = i; }); return l; }
+function addPts(n){ if (!n) return; const a = lvOf(pts()); try { localStorage.setItem("onlynotes-pts", String(pts() + n)); } catch (_) {} if (lvOf(pts()) > a) setTimeout(() => toast("🌳 " + L("Your tree grew!", "আপনার গাছ বড় হয়েছে!")), 1500); }
+function logUpload(){ try { localStorage.setItem("onlynotes-up", String((+localStorage.getItem("onlynotes-up") || 0) + 1)); } catch (_) {} addPts(20); toast("+20 " + L("points for uploading", "আপলোডের জন্য পয়েন্ট")); }
+function markSolved(id){
+  const h = hist(); let e = null; for (let i = h.length - 1; i >= 0; i--) if (h[i].id === id) { e = h[i]; break; }
+  if (!e || e.s) { toast(L("Already marked", "আগেই চিহ্নিত করা হয়েছে")); return; }
+  e.s = 1; if (e.p > 0) { e.p += 15; addPts(15); }
+  try { localStorage.setItem("onlynotes-hist", JSON.stringify(h)); } catch (_) {}
+  const b = document.querySelector('[data-a="solved:' + id + '"]'); if (b) b.outerHTML = `<span class="tags"><i style="background:#10B981;color:#04251a">✅ ${L("Solved", "সমাধান হয়েছে")}</i></span>`;
+  toast(e.p > 15 ? "+15 " + L("points", "পয়েন্ট") : L("Marked as solved", "সমাধান হয়েছে বলে চিহ্নিত"));
+}
+function treeSvg(lv){
+  let b = "";
+  if (lv === 0) b = '<ellipse cx="100" cy="178" rx="9" ry="6" fill="#8B5A2B"/>';
+  else if (lv === 1) b = '<path d="M100 184V148" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/><ellipse cx="86" cy="148" rx="15" ry="8" fill="#22c55e" transform="rotate(-25 86 148)"/><ellipse cx="114" cy="142" rx="15" ry="8" fill="#16a34a" transform="rotate(25 114 142)"/>';
+  else {
+    const h = [0,0,34,52,66,74][lv], r = [0,0,20,28,34,38][lv], cy = 184 - h, c = (x, y, rr, f) => `<circle cx="${x}" cy="${y}" r="${rr}" fill="${f}"/>`;
+    b = `<rect x="${lv > 3 ? 91 : 94}" y="${cy}" width="${lv > 3 ? 18 : 12}" height="${h}" rx="4" fill="#8B5A2B"/>` + c(100 - r * .75, cy + r * .15, r * .72, "#16a34a") + c(100 + r * .75, cy + r * .15, r * .72, "#16a34a") + c(100, cy - r * .3, r, "#22c55e") + (lv > 3 ? c(100, cy - r * .85, r * .7, "#4ade80") : "");
+    if (lv === 5) b += [[84, cy - 4], [120, cy - 12], [100, cy + 14], [128, cy + 12], [76, cy - 18]].map(q => c(q[0], q[1], 4.5, "#ef4444")).join("");
+  }
+  return `<svg viewBox="0 0 200 200" width="100%" role="img" aria-label="Tree level ${lv}"><ellipse cx="100" cy="188" rx="70" ry="8" fill="#5b3a1e" opacity=".45"/>${b}</svg>`;
+}
+// ---- Pomodoro study timer (saved to the same study-time totals as paper practice) ----
+const PRESETS = {"15":[15,3], "25":[25,5], "50":[50,10]};
+function pomo(){ try { return JSON.parse(localStorage.getItem("onlynotes-pomo")) || []; } catch (_) { return []; } }
+function logPomo(m, p){
+  const a = pomo(); a.push({t:Date.now(), m, p});
+  try { localStorage.setItem("onlynotes-pomo", JSON.stringify(a.slice(-300))); } catch (_) {}
+  if (p) addPts(p);
+}
+const PM = {preset:"25", mode:"focus", running:false, end:0, round:1, iv:null, total:1500, left:1500};
+try { const sp = localStorage.getItem("onlynotes-pomo-preset"); if (sp && PRESETS[sp]) PM.preset = sp; } catch (_) {}
+function pmDur(mode){ const f = PRESETS[PM.preset]; return (mode === "focus" ? f[0] : mode === "short" ? f[1] : f[1] * 3) * 60; }
+PM.total = PM.left = pmDur("focus");
+function pmLabel(){ return PM.mode === "focus" ? L("Focus", "মনোযোগ") : PM.mode === "short" ? L("Short break", "ছোট বিরতি") : L("Long break", "লম্বা বিরতি"); }
+function pmFmt(s){ return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+function pmInfo(){ return pmLabel() + " · " + L("Round ", "রাউন্ড ") + N(PM.round) + L(" of 4", " / ৪"); }
+function pmPaint(){
+  const t = $("#pm-time"); if (t) { t.textContent = pmFmt(PM.left); t.style.color = PM.mode === "focus" ? "var(--accent)" : "#FBBF24"; }
+  const l = $("#pm-label"); if (l) l.textContent = pmInfo();
+  const b = $("#pm-toggle"); if (b) b.textContent = PM.running ? L("Pause", "থামান") : L("Start", "শুরু");
+  document.title = PM.running ? pmFmt(PM.left) + " " + pmLabel() + " · Onlynotes" : "Onlynotes";
+}
+function pomoInner(){
+  const chip = (k, lab) => `<button class="chip" aria-pressed="${PM.preset === k}" data-a="pm:preset:${k}">${lab}</button>`;
+  return `<b>🍅 ${L("Study timer (Pomodoro)", "স্টাডি টাইমার (পোমোডোরো)")}</b>
+  <p class="sub" style="margin:4px 0 0">${L("Focus, then take a short break. Every 4th break is a long one. Finished focus sessions count as study time and earn points (up to 6 sessions a day).", "মনোযোগ দিয়ে পড়ুন, তারপর ছোট বিরতি নিন। প্রতি ৪র্থ বিরতি লম্বা। শেষ হওয়া সেশন পড়ার সময় হিসেবে গণ্য হয় ও পয়েন্ট দেয় (দিনে ৬টি সেশন পর্যন্ত)।")}</p>
+  <div class="chips" style="justify-content:center" role="group" aria-label="${L("Focus and break minutes", "মনোযোগ ও বিরতির মিনিট")}">${chip("15", "15 / 3")}${chip("25", "25 / 5")}${chip("50", "50 / 10")}</div>
+  <div style="text-align:center"><div id="pm-label" class="sub" style="font-weight:700">${esc(pmInfo())}</div>
+  <div id="pm-time" role="timer" aria-label="${L("Time left", "বাকি সময়")}" style="font-size:54px;font-weight:800;line-height:1.1;margin:6px 0;color:${PM.mode === "focus" ? "var(--accent)" : "#FBBF24"}">${pmFmt(PM.left)}</div>
+  <div class="acts" style="justify-content:center"><button class="btn p" id="pm-toggle" data-a="pm:toggle">${PM.running ? L("Pause", "থামান") : L("Start", "শুরু")}</button><button class="btn" data-a="pm:skip">${L("Skip", "এড়িয়ে যান")}</button><button class="btn" data-a="pm:reset">${L("Reset", "রিসেট")}</button></div></div>`;
+}
+function pmRefresh(){ const e = $("#pomo"); if (e) e.innerHTML = pomoInner(); pmPaint(); }
+function pmStop(){ if (PM.iv) clearInterval(PM.iv); PM.iv = null; PM.running = false; }
+function pmSync(){ if (PM.running) PM.left = Math.max(0, Math.ceil((PM.end - Date.now()) / 1000)); }
+function pmSaveElapsed(){
+  pmSync();
+  if (PM.mode === "focus") { const m = Math.floor((PM.total - PM.left) / 60); if (m >= 1) logPomo(m, 0); }
+  pmStop();
+}
+function pmNext(){
+  if (PM.mode === "focus") PM.mode = PM.round >= 4 ? "long" : "short";
+  else { PM.round = PM.mode === "long" ? 1 : PM.round + 1; PM.mode = "focus"; }
+  PM.total = PM.left = pmDur(PM.mode); pmStop();
+}
+function pmDone(){
+  const wasFocus = PM.mode === "focus", m = Math.round(PM.total / 60);
+  pmStop();
+  try { if (navigator.vibrate) navigator.vibrate([300, 100, 300]); } catch (_) {}
+  if (wasFocus) {
+    const earned = pomo().filter(x => dk(x.t) === dk(Date.now()) && x.p > 0).length;
+    const p = earned < 6 ? Math.max(1, Math.floor(m / 5)) : 0;
+    logPomo(m, p);
+    toast(L("Focus session done!", "ফোকাস সেশন শেষ!") + (p ? " +" + N(p) + " " + L("points", "পয়েন্ট") : ""));
+  } else toast(L("Break is over. Ready to focus?", "বিরতি শেষ। আবার মনোযোগ দিন?"));
+  pmNext(); pmRefresh();
+}
+function pmTick(){ pmSync(); pmPaint(); if (PM.left <= 0) pmDone(); }
+function pmAct(x, y){
+  if (x === "toggle") {
+    if (PM.running) { pmSync(); pmStop(); }
+    else { PM.running = true; PM.end = Date.now() + PM.left * 1000; PM.iv = setInterval(pmTick, 1000); }
+    pmPaint();
+  } else if (x === "reset") { pmSaveElapsed(); PM.total = PM.left = pmDur(PM.mode); pmRefresh(); }
+  else if (x === "skip") { pmSaveElapsed(); pmNext(); pmRefresh(); }
+  else if (x === "preset" && PRESETS[y]) {
+    pmSaveElapsed(); PM.preset = y; PM.mode = "focus"; PM.round = 1; PM.total = PM.left = pmDur("focus");
+    try { localStorage.setItem("onlynotes-pomo-preset", y); } catch (_) {}
+    pmRefresh();
+  }
+}
+function profile(){
+  const h = hist(), loc = S.lang === "bn" ? "bn-BD" : "en-US", P = pts(), lv = lvOf(P), nx = LV[lv + 1];
+  const pm = pomo();
+  const day = i => { const d0 = new Date(); d0.setDate(d0.getDate() - i); const k = dk(d0), es = h.filter(x => dk(x.t) === k), ps = pm.filter(x => dk(x.t) === k); return {d:d0, m:es.reduce((a, x) => a + x.m, 0) + ps.reduce((a, x) => a + x.m, 0), n:es.length + ps.length, s:es.filter(x => x.s).length, p:es.reduce((a, x) => a + (x.p || 0), 0) + ps.reduce((a, x) => a + (x.p || 0), 0)}; };
+  const wk = [6,5,4,3,2,1,0].map(i => day(i)), t = day(0), mx = Math.max(30, ...wk.map(x => x.m)), sum = k => wk.reduce((a, x) => a + x[k], 0);
+  const thisW = sum("m"), lastW = [13,12,11,10,9,8,7].map(i => day(i)).reduce((a, x) => a + x.m, 0);
+  const days = new Set([...h, ...pm].map(x => dk(x.t))); let st = 0, d = new Date(); if (!days.has(dk(d))) d.setDate(d.getDate() - 1); while (days.has(dk(d))) { st++; d.setDate(d.getDate() - 1); }
+  let up = 0; try { up = +localStorage.getItem("onlynotes-up") || 0; } catch (_) {}
+  const tg = (a, b) => `<i>${N(a)} ${L(b[0], b[1])}</i>`;
+  const who = S.user ? `<div style="display:flex;gap:12px;align-items:center"><span class="ct" style="background:var(--accent);color:#fff;font-weight:800;border-radius:50%">${esc(myName().charAt(0).toUpperCase())}</span><div><b>${esc(myName())}</b><div class="sub">${esc(S.user.email || "")}</div></div></div>` : `<div><b>${L("You are not signed in", "আপনি সাইন ইন করেননি")}</b><p class="sub" style="margin:4px 0 10px">${L("Sign in to post solutions and comments.", "সমাধান ও মন্তব্য করতে সাইন ইন করুন।")}</p><button class="btn p" data-a="signin">${L("Sign in with Google", "গুগল দিয়ে সাইন ইন করুন")}</button></div>`;
+  const prev = h.length ? `<div class="list">${[...h].reverse().slice(0, 10).map(x => { const q = S.papers.find(z => z.id === x.id) || {}, c = x.c || q.course_code || L("Paper", "প্রশ্ন"), y = x.y || q.exam_year || "", e = x.e || q.exam_type || ""; return `<button class="cr" data-a="reopen:${x.id}"><span class="ct" style="background:${x.s ? "#10B981" : "#60A5FA"}">${x.s ? "✅" : "📝"}</span><span style="min-width:0"><span class="code">${esc(c)} ${esc(y)}</span><b>${new Date(x.t).toLocaleString(loc, {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"})}</b><span class="tags">${e ? `<i>${esc(e)}</i>` : ""}<i>${fm(x.m)}</i>${x.p ? `<i>+${N(x.p)}</i>` : ""}</span></span></button>`; }).join("")}</div>` : `<div class="empty"><b>${L("No practice yet", "এখনো কোনো অনুশীলন নেই")}</b>${L("Start a timer on any paper and it will show up here.", "যেকোনো প্রশ্নে টাইমার চালু করুন, এখানে দেখা যাবে।")}</div>`;
+  const seenS = new Set(), solvedList = [...h].reverse().filter(x => x.s && !seenS.has(x.id) && seenS.add(x.id));
+  const solved = solvedList.length ? `<div class="list">${solvedList.slice(0, 10).map(x => { const q = S.papers.find(z => z.id === x.id) || {}, c = x.c || q.course_code || L("Paper", "প্রশ্ন"), y = x.y || q.exam_year || "", e = x.e || q.exam_type || ""; return `<button class="cr" data-a="reopen:${x.id}"><span class="ct" style="background:#10B981">✅</span><span style="min-width:0"><span class="code">${esc(c)} ${esc(y)}</span><b>${new Date(x.t).toLocaleString(loc, {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"})}</b><span class="tags">${e ? `<i>${esc(e)}</i>` : ""}<i>${fm(x.m)}</i></span></span></button>`; }).join("")}</div>` : `<div class="empty"><b>${L("No solved questions yet", "এখনো কোনো সমাধান নেই")}</b>${L("After a timed practice, tap “I solved it” to see it here.", "টাইমার অনুশীলনের পর “সমাধান করেছি” চাপলে এখানে দেখা যাবে।")}</div>`;
+  return `<h1>${L("My profile", "আমার প্রোফাইল")}</h1><div class="panel">${who}</div><div class="panel" id="pomo">${pomoInner()}</div>
+  <div class="panel" style="text-align:center"><b>🌳 ${L("Point tree", "পয়েন্ট গাছ")}</b><div style="max-width:220px;margin:6px auto 0">${treeSvg(lv)}</div><h2 style="margin:4px 0">${L(LN[lv][0], LN[lv][1])} &middot; ${N(P)} ${L("points", "পয়েন্ট")}</h2>${nx ? `<div style="height:10px;border-radius:99px;background:var(--cardb);overflow:hidden"><div style="width:${Math.round((P - LV[lv]) / (nx - LV[lv]) * 100)}%;height:100%;background:var(--accent)"></div></div><p class="sub">${L(N(nx - P) + " points to grow into a " + LN[lv + 1][0], LN[lv + 1][1] + " হতে আরও " + N(nx - P) + " পয়েন্ট বাকি")}</p>` : `<p class="sub">${L("Your tree is fully grown!", "আপনার গাছ পূর্ণ বড় হয়েছে!")}</p>`}<p class="sub">${L("Earn points: practise 5+ minutes on a paper (10 to 22), mark it solved (+15), upload a paper (+20).", "পয়েন্ট পান: প্রশ্নে ৫+ মিনিট অনুশীলন (১০ থেকে ২২), সমাধান চিহ্নিত (+১৫), প্রশ্ন আপলোড (+২০)।")}</p></div>
+  <div class="panel"><b>📅 ${L("Today's report", "আজকের রিপোর্ট")}</b><h1 style="margin:6px 0">${fm(t.m)}</h1><p class="sub" style="margin:0 0 8px">${L("study time today", "আজকের পড়ার সময়")}</p><div class="tags">${tg(t.n, ["sessions", "সেশন"])}${tg(t.s, ["solved", "সমাধান"])}<i>+${N(t.p)} ${L("points", "পয়েন্ট")}</i></div></div>
+  <div class="panel"><b>📊 ${L("Weekly report", "সাপ্তাহিক রিপোর্ট")}</b><div style="display:flex;gap:6px;align-items:flex-end;margin-top:14px">${wk.map(x => `<div style="flex:1;text-align:center"><div class="sub" style="font-size:11px">${x.m ? N(x.m) : ""}</div><div style="height:${Math.round(x.m / mx * 90)}px;min-height:3px;background:${x.m ? "var(--accent)" : "var(--cardb)"};border-radius:6px"></div><div class="sub" style="font-size:11px;margin-top:4px">${esc(x.d.toLocaleDateString(loc, {weekday:"short"}))}</div></div>`).join("")}</div><div class="tags" style="margin-top:12px"><i>${fm(thisW)}</i>${tg(sum("n"), ["sessions", "সেশন"])}${tg(sum("s"), ["solved", "সমাধান"])}<i>+${N(sum("p"))} ${L("points", "পয়েন্ট")}</i></div><p class="sub">${lastW ? (thisW >= lastW ? "▲ " : "▼ ") + N(Math.abs(Math.round((thisW - lastW) / lastW * 100))) + "% " + L("vs last week", "গত সপ্তাহের তুলনায়") : L("No study recorded last week.", "গত সপ্তাহে কোনো পড়া নেই।")}</p></div>
+  <div class="panel"><b>🏅 ${L("Your totals", "আপনার মোট")}</b><div class="tags" style="margin-top:8px"><i>🔥 ${N(st)} ${L("day streak", "দিনের স্ট্রিক")}</i>${tg(h.length, ["sessions", "সেশন"])}${tg(h.filter(x => x.s).length, ["solved", "সমাধান"])}${tg(up, ["uploads", "আপলোড"])}</div></div>
+  <h2>✅ ${L("Solved questions", "সমাধান করা প্রশ্ন")} (${N(solvedList.length)})</h2>${solved}
+  <h2>🕘 ${L("Previous questions", "আগের প্রশ্ন")}</h2>${prev}
+  <p class="sub">${L("Your progress is saved on this device only.", "আপনার অগ্রগতি শুধু এই ডিভাইসে সংরক্ষিত।")}</p>${S.user ? `<div class="acts"><button class="btn" data-a="logout">${L("Sign out", "সাইন আউট")}</button></div>` : ""}`;
+}
+
+function openZoom(src){
+  const z = document.createElement("div"); z.id = "zoom"; z.style.cssText = "position:fixed;inset:0;z-index:70;background:#000;overflow:auto;-webkit-overflow-scrolling:touch";
+  z.innerHTML = `<button class="btn" data-a="zoomx" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:2">Close</button><img src="${esc(src)}" alt="" style="width:200%;max-width:none;display:block">`;
+  document.body.appendChild(z);
+}
 let ts = 0;
 function textSearch(){
   clearTimeout(ts); const q = S.q.trim().toLowerCase();
@@ -651,11 +780,12 @@ async function indexAll(){
   finally { if (w) await w.terminate(); ixBusy = false; if (S.view === "admin") render(); }
 }
 
-const BN = {"Home":"হোম","Upload":"আপলোড","Admin":"অ্যাডমিন","Ready to practise?":"প্র্যাকটিসের জন্য প্রস্তুত?","Question Bank":"প্রশ্নব্যাংক","Quick Practice":"দ্রুত অনুশীলন","Upload Paper":"প্রশ্ন আপলোড","Latest Papers":"সাম্প্রতিক প্রশ্ন","Courses":"কোর্সসমূহ","Papers":"প্রশ্নপত্র","All":"সব","All years":"সব বছর","All departments":"সব বিভাগ","Midterm":"মিডটার্ম","Final":"ফাইনাল","Quiz":"কুইজ","Spring":"স্প্রিং","Summer":"সামার","Fall":"ফল","Newest first":"নতুন আগে","Most practiced":"সবচেয়ে বেশি অনুশীলিত","Close":"বন্ধ করুন","Practice with a timer":"টাইমার দিয়ে অনুশীলন করুন","Set your time and try the questions. The answers unlock when the timer ends.":"সময় ঠিক করে প্রশ্নগুলো সমাধান করুন। টাইমার শেষ হলে উত্তর খুলে যাবে।","Or type minutes":"অথবা মিনিট লিখুন","Start timer":"টাইমার শুরু করুন","Answers unlock when the timer ends.":"টাইমার শেষ হলে উত্তর খুলবে।","Finish early and show answers":"আগে শেষ করে উত্তর দেখুন","Answers":"উত্তর","Loading...":"লোড হচ্ছে...","Loading answers...":"উত্তর লোড হচ্ছে...","No answer sheet has been added for this paper yet.":"এই প্রশ্নের উত্তরপত্র এখনো যোগ করা হয়নি।","No papers yet":"এখনো কোনো প্রশ্ন নেই","Be the first: tap Upload and share a paper.":"প্রথমজন হোন: আপলোডে ট্যাপ করে একটি প্রশ্ন শেয়ার করুন।","No papers found":"কোনো প্রশ্ন পাওয়া যায়নি","Try different filters, or be the first to upload one in the Upload tab.":"অন্য ফিল্টার চেষ্টা করুন, অথবা আপলোড ট্যাবে প্রথম প্রশ্নটি আপলোড করুন।","Something went wrong":"কিছু একটা ভুল হয়েছে","Could not load papers. Check your internet and try again.":"প্রশ্ন লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।","Offline. Showing saved papers.":"অফলাইন। সংরক্ষিত প্রশ্ন দেখানো হচ্ছে।","Upload a paper.":"প্রশ্ন আপলোড করুন।","Add clear photos of the question paper. Uploads are checked by an admin before anyone sees them.":"প্রশ্নপত্রের পরিষ্কার ছবি দিন। কেউ দেখার আগে অ্যাডমিন যাচাই করবেন।","Department":"বিভাগ","Choose a department":"বিভাগ বাছাই করুন","Course (type the code or name)":"কোর্স (কোড বা নাম লিখুন)","Pick a suggestion if you see your course, or just type it yourself. An admin will check it and fix the name if needed.":"আপনার কোর্স দেখলে সাজেশন থেকে বাছুন, নইলে নিজে লিখুন। দরকার হলে অ্যাডমিন নাম ঠিক করে দেবেন।","Exam year":"পরীক্ষার বছর","Exam type":"পরীক্ষার ধরন","Semester (year.semester, like 2.1)":"সেমিস্টার (বর্ষ.সেমিস্টার, যেমন ২.১)","Trimester":"ট্রাইমেস্টার","Photos or PDF (up to 10 files)":"ছবি বা পিডিএফ (সর্বোচ্চ ১০টি ফাইল)","Answer sheet photos or PDF (optional, up to 10 files)":"উত্তরপত্রের ছবি বা পিডিএফ (ঐচ্ছিক, সর্বোচ্চ ১০টি)","Your name or nickname (optional, shown as credit)":"আপনার নাম বা ডাকনাম (ঐচ্ছিক, ক্রেডিট হিসেবে দেখানো হবে)","Note (optional)":"নোট (ঐচ্ছিক)","Photos are shrunk automatically. PDFs must be under 4 MB.":"ছবি নিজে থেকেই ছোট হবে। পিডিএফ ৪ এমবির কম হতে হবে।","Send for approval":"অনুমোদনের জন্য পাঠান","Uploading...":"আপলোড হচ্ছে...","Sent for approval":"অনুমোদনের জন্য পাঠানো হয়েছে","Thank you! An admin will check your upload. It will appear in Browse once approved.":"ধন্যবাদ! অ্যাডমিন আপনার আপলোড যাচাই করবেন। অনুমোদনের পর এটি দেখা যাবে।","Upload another":"আরেকটি আপলোড করুন","Choose your university":"বিশ্ববিদ্যালয় বাছাই করুন","Public":"পাবলিক","Private":"প্রাইভেট","International":"আন্তর্জাতিক","No university found":"কোনো বিশ্ববিদ্যালয় পাওয়া যায়নি","Sign in with Google":"গুগল দিয়ে সাইন ইন করুন","to post or vote.":"করে পোস্ট বা ভোট দিন।","Student solutions":"শিক্ষার্থীদের সমাধান","Comments":"মন্তব্য","Post solution":"সমাধান পোস্ট করুন","Post comment":"মন্তব্য পোস্ট করুন","Your solution":"আপনার সমাধান","Question (e.g. Q3)":"প্রশ্ন (যেমন Q3)","Add a comment":"মন্তব্য লিখুন","No solutions yet. Add the first one.":"এখনো কোনো সমাধান নেই। প্রথমটি যোগ করুন।","No comments yet. Ask how to solve a question.":"এখনো কোনো মন্তব্য নেই। কোনো প্রশ্ন কীভাবে করতে হয় জিজ্ঞেস করুন।","Delete":"মুছুন","Exam countdown":"পরীক্ষার কাউন্টডাউন","Exam name (optional)":"পরীক্ষার নাম (ঐচ্ছিক)","Exam date":"পরীক্ষার তারিখ","Start countdown":"কাউন্টডাউন শুরু করুন","Practise now":"এখনই অনুশীলন করুন","Clear":"মুছে ফেলুন","Your exam is today. Good luck!":"আজ আপনার পরীক্ষা। শুভকামনা!","Do one last quick practice.":"শেষবারের মতো একটু অনুশীলন করুন।","Can't find your course?":"আপনার কোর্স খুঁজে পাচ্ছেন না?","Request a course or paper":"কোর্স বা প্রশ্নের অনুরোধ করুন","Send request":"অনুরোধ পাঠান","Most requested. Tap one to upload it:":"সবচেয়ে বেশি অনুরোধ। আপলোড করতে একটিতে ট্যাপ করুন:","Request sent":"অনুরোধ পাঠানো হয়েছে","Top contributors":"সেরা অবদানকারী","Save":"সংরক্ষণ করুন","Saved":"সংরক্ষিত","Share":"শেয়ার","Download PDF":"পিডিএফ ডাউনলোড","Report":"রিপোর্ট","What is wrong?":"সমস্যা কী?","Details (optional)":"বিস্তারিত (ঐচ্ছিক)","Send report":"রিপোর্ট পাঠান","Removed from saved":"সংরক্ষণ থেকে সরানো হয়েছে","Link copied":"লিংক কপি হয়েছে","Thanks! An admin will check it.":"ধন্যবাদ! অ্যাডমিন দেখবেন।","Signed out":"সাইন আউট হয়েছে","Preparing download...":"ডাউনলোড তৈরি হচ্ছে...","No approved papers yet":"এখনো কোনো অনুমোদিত প্রশ্ন নেই","Any paper":"যেকোনো প্রশ্ন","answers":"উত্তরসহ","Start a new streak today":"আজ নতুন স্ট্রিক শুরু করুন","Search course, code or question text":"কোর্স, কোড বা প্রশ্নের লেখা খুঁজুন","text match":"লেখায় মিল","Search university":"বিশ্ববিদ্যালয় খুঁজুন","Search universities":"বিশ্ববিদ্যালয় খুঁজুন","e.g. CSE 1110 or Data Structures":"যেমন CSE 1110 বা Data Structures","e.g. CSE 2101 or Data Structures":"যেমন CSE 2101 বা Data Structures","Anything the admin should know":"অ্যাডমিনের জানা দরকার এমন কিছু","Switch light or dark theme":"থিম বদলান","Change university":"বিশ্ববিদ্যালয় বদলান","Change language":"ভাষা বদলান"};
+const BN = {"Home":"হোম","Upload":"আপলোড","Admin":"অ্যাডমিন","Ready to practise?":"প্র্যাকটিসের জন্য প্রস্তুত?","Question Bank":"প্রশ্নব্যাংক","Quick Practice":"দ্রুত অনুশীলন","Upload Paper":"প্রশ্ন আপলোড","Latest Papers":"সাম্প্রতিক প্রশ্ন","Courses":"কোর্সসমূহ","Papers":"প্রশ্নপত্র","All":"সব","All years":"সব বছর","All departments":"সব বিভাগ","Midterm":"মিডটার্ম","Final":"ফাইনাল","Quiz":"কুইজ","Spring":"স্প্রিং","Summer":"সামার","Fall":"ফল","Newest first":"নতুন আগে","Most practiced":"সবচেয়ে বেশি অনুশীলিত","Close":"বন্ধ করুন","Practice with a timer":"টাইমার দিয়ে অনুশীলন করুন","Set your time and try the questions. The answers unlock when the timer ends.":"সময় ঠিক করে প্রশ্নগুলো সমাধান করুন। টাইমার শেষ হলে উত্তর খুলে যাবে।","Or type minutes":"অথবা মিনিট লিখুন","Start timer":"টাইমার শুরু করুন","Answers unlock when the timer ends.":"টাইমার শেষ হলে উত্তর খুলবে।","Finish early and show answers":"আগে শেষ করে উত্তর দেখুন","Answers":"উত্তর","Loading...":"লোড হচ্ছে...","Loading answers...":"উত্তর লোড হচ্ছে...","No answer sheet has been added for this paper yet.":"এই প্রশ্নের উত্তরপত্র এখনো যোগ করা হয়নি।","No papers yet":"এখনো কোনো প্রশ্ন নেই","Be the first: tap Upload and share a paper.":"প্রথমজন হোন: আপলোডে ট্যাপ করে একটি প্রশ্ন শেয়ার করুন।","No papers found":"কোনো প্রশ্ন পাওয়া যায়নি","Try different filters, or be the first to upload one in the Upload tab.":"অন্য ফিল্টার চেষ্টা করুন, অথবা আপলোড ট্যাবে প্রথম প্রশ্নটি আপলোড করুন।","Something went wrong":"কিছু একটা ভুল হয়েছে","Could not load papers. Check your internet and try again.":"প্রশ্ন লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।","Offline. Showing saved papers.":"অফলাইন। সংরক্ষিত প্রশ্ন দেখানো হচ্ছে।","Upload a paper.":"প্রশ্ন আপলোড করুন।","Add clear photos of the question paper. Uploads are checked by an admin before anyone sees them.":"প্রশ্নপত্রের পরিষ্কার ছবি দিন। কেউ দেখার আগে অ্যাডমিন যাচাই করবেন।","Department":"বিভাগ","Choose a department":"বিভাগ বাছাই করুন","Course (type the code or name)":"কোর্স (কোড বা নাম লিখুন)","Pick a suggestion if you see your course, or just type it yourself. An admin will check it and fix the name if needed.":"আপনার কোর্স দেখলে সাজেশন থেকে বাছুন, নইলে নিজে লিখুন। দরকার হলে অ্যাডমিন নাম ঠিক করে দেবেন।","Exam year":"পরীক্ষার বছর","Exam type":"পরীক্ষার ধরন","Semester (year.semester, like 2.1)":"সেমিস্টার (বর্ষ.সেমিস্টার, যেমন ২.১)","Trimester":"ট্রাইমেস্টার","Photos or PDF (up to 10 files)":"ছবি বা পিডিএফ (সর্বোচ্চ ১০টি ফাইল)","Answer sheet photos or PDF (optional, up to 10 files)":"উত্তরপত্রের ছবি বা পিডিএফ (ঐচ্ছিক, সর্বোচ্চ ১০টি)","Your name or nickname (optional, shown as credit)":"আপনার নাম বা ডাকনাম (ঐচ্ছিক, ক্রেডিট হিসেবে দেখানো হবে)","Note (optional)":"নোট (ঐচ্ছিক)","Photos are shrunk automatically. PDFs must be under 4 MB.":"ছবি নিজে থেকেই ছোট হবে। পিডিএফ ৪ এমবির কম হতে হবে।","Send for approval":"অনুমোদনের জন্য পাঠান","Uploading...":"আপলোড হচ্ছে...","Sent for approval":"অনুমোদনের জন্য পাঠানো হয়েছে","Thank you! An admin will check your upload. It will appear in Browse once approved.":"ধন্যবাদ! অ্যাডমিন আপনার আপলোড যাচাই করবেন। অনুমোদনের পর এটি দেখা যাবে।","Upload another":"আরেকটি আপলোড করুন","Choose your university":"বিশ্ববিদ্যালয় বাছাই করুন","Public":"পাবলিক","Private":"প্রাইভেট","International":"আন্তর্জাতিক","No university found":"কোনো বিশ্ববিদ্যালয় পাওয়া যায়নি","Sign in with Google":"গুগল দিয়ে সাইন ইন করুন","to post or vote.":"করে পোস্ট বা ভোট দিন।","Student solutions":"শিক্ষার্থীদের সমাধান","Comments":"মন্তব্য","Post solution":"সমাধান পোস্ট করুন","Post comment":"মন্তব্য পোস্ট করুন","Your solution":"আপনার সমাধান","Question (e.g. Q3)":"প্রশ্ন (যেমন Q3)","Add a comment":"মন্তব্য লিখুন","No solutions yet. Add the first one.":"এখনো কোনো সমাধান নেই। প্রথমটি যোগ করুন।","No comments yet. Ask how to solve a question.":"এখনো কোনো মন্তব্য নেই। কোনো প্রশ্ন কীভাবে করতে হয় জিজ্ঞেস করুন।","Delete":"মুছুন","Exam countdown":"পরীক্ষার কাউন্টডাউন","Exam name (optional)":"পরীক্ষার নাম (ঐচ্ছিক)","Exam date":"পরীক্ষার তারিখ","Start countdown":"কাউন্টডাউন শুরু করুন","Practise now":"এখনই অনুশীলন করুন","Clear":"মুছে ফেলুন","Your exam is today. Good luck!":"আজ আপনার পরীক্ষা। শুভকামনা!","Do one last quick practice.":"শেষবারের মতো একটু অনুশীলন করুন।","Can't find your course?":"আপনার কোর্স খুঁজে পাচ্ছেন না?","Request a course or paper":"কোর্স বা প্রশ্নের অনুরোধ করুন","Send request":"অনুরোধ পাঠান","Most requested. Tap one to upload it:":"সবচেয়ে বেশি অনুরোধ। আপলোড করতে একটিতে ট্যাপ করুন:","Request sent":"অনুরোধ পাঠানো হয়েছে","Top contributors":"সেরা অবদানকারী","Save":"সংরক্ষণ করুন","Saved":"সংরক্ষিত","Share":"শেয়ার","Download PDF":"পিডিএফ ডাউনলোড","Report":"রিপোর্ট","What is wrong?":"সমস্যা কী?","Details (optional)":"বিস্তারিত (ঐচ্ছিক)","Send report":"রিপোর্ট পাঠান","Removed from saved":"সংরক্ষণ থেকে সরানো হয়েছে","Link copied":"লিংক কপি হয়েছে","Thanks! An admin will check it.":"ধন্যবাদ! অ্যাডমিন দেখবেন।","Signed out":"সাইন আউট হয়েছে","Preparing download...":"ডাউনলোড তৈরি হচ্ছে...","No approved papers yet":"এখনো কোনো অনুমোদিত প্রশ্ন নেই","Any paper":"যেকোনো প্রশ্ন","answers":"উত্তরসহ","Start a new streak today":"আজ নতুন স্ট্রিক শুরু করুন","Search course, code or question text":"কোর্স, কোড বা প্রশ্নের লেখা খুঁজুন","text match":"লেখায় মিল","Search university":"বিশ্ববিদ্যালয় খুঁজুন","Search universities":"বিশ্ববিদ্যালয় খুঁজুন","e.g. CSE 1110 or Data Structures":"যেমন CSE 1110 বা Data Structures","e.g. CSE 2101 or Data Structures":"যেমন CSE 2101 বা Data Structures","Anything the admin should know":"অ্যাডমিনের জানা দরকার এমন কিছু","Switch light or dark theme":"থিম বদলান","Change university":"বিশ্ববিদ্যালয় বদলান","Change language":"ভাষা বদলান","Filters":"ফিল্টার","Tap a page to zoom in.":"বড় করে দেখতে পাতায় ট্যাপ করুন।"};
 const BD = "০১২৩৪৫৬৭৮৯", bd = n => String(n).replace(/\d/g, d => BD[d]);
 function trText(t){
   const m = t.match(/^([^A-Za-z0-9]*)([\s\S]*)$/), pre = m[1], r = m[2]; let x;
   if (BN[r]) return pre + BN[r];
+  if (x = r.match(/^Filters \((\d+)\)$/)) return pre + "ফিল্টার (" + bd(x[1]) + ")";
   if (x = r.match(/^(\d+) files?$/)) return pre + bd(x[1]) + "টি ফাইল";
   if (x = r.match(/^(\d+)-day streak$/)) return pre + bd(x[1]) + " দিনের স্ট্রিক";
   if (x = r.match(/^(\d+) papers? practised · (\d+) min total$/)) return pre + bd(x[1]) + "টি প্রশ্ন অনুশীলন · মোট " + bd(x[2]) + " মিনিট";
@@ -698,7 +828,10 @@ function actBtns(p){
 function hist(){ try { return JSON.parse(localStorage.getItem("onlynotes-hist")) || []; } catch (_) { return []; } }
 function dk(t){ return new Date(t).toLocaleDateString("en-CA"); }
 function logPractice(id, tt){
-  const h = hist(); h.push({id, t:Date.now(), m: tt ? Math.max(1, Math.round((Date.now() - tt.start) / 60000)) : 0});
+  const h = hist(), em = tt ? (Date.now() - tt.start) / 60000 : 0, pp = findPaper(id) || {}, today = dk(Date.now());
+  let pt = em >= 5 ? 10 + Math.min(12, Math.floor(em / 5)) : 0; if (pt && h.some(x => x.id === id && x.p > 0 && dk(x.t) === today)) pt = 0;
+  h.push({id, t:Date.now(), m: tt ? Math.max(1, Math.round(em)) : 0, p:pt, c:pp.course_code, e:pp.exam_type, y:pp.exam_year});
+  if (pt) { addPts(pt); toast("+" + pt + " " + L("points", "পয়েন্ট")); } else toast(L("Practise 5+ minutes on a new paper to earn points.", "পয়েন্ট পেতে নতুন প্রশ্নে ৫+ মিনিট অনুশীলন করুন।"));
   try { localStorage.setItem("onlynotes-hist", JSON.stringify(h.slice(-200))); } catch (_) {}
 }
 function histBox(){
@@ -770,8 +903,9 @@ function syncAdmin(){
   const t = $("#admtab"); if (t) t.style.display = show ? "" : "none";
   if (!show && S.view === "admin") S.view = "browse";
 }
-addEventListener("hashchange", () => { if (location.hash === "#admin") S.view = "admin"; render(); openFromHash(); });
+addEventListener("hashchange", () => { if (location.hash === "#admin") S.view = "admin"; render(); openFromHash(); if (!/^#paper=/.test(location.hash) && $("#ovh").children.length) { S.pushed = false; closeP(); } });
 document.addEventListener("click", async e => {
+  const zi = e.target.closest("#files img"); if (zi && zi.closest(".md")) { openZoom(zi.src); return; }
   const b = e.target.closest("[data-a]"); if (!b) { if (e.target.id === "ov") closeP(); return; }
   const [a, x, y] = b.dataset.a.split(":");
   if (a === "theme") setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
@@ -797,9 +931,14 @@ document.addEventListener("click", async e => {
   else if (a === "utab") { S.utab = x; uniBody(); }
   else if (a === "uni") setUni(x);
   else if (a === "logout") { await sb.auth.signOut(); await setUser(null); }
-  else if (a === "acct" && S.user) { await sb.auth.signOut(); await setUser(null); toast("Signed out"); }
-  else if (a === "acct" || a === "signin") await sb.auth.signInWithOAuth({provider:"google", options:{redirectTo: location.origin + location.pathname}});
+  else if (a === "acct") { S.view = "profile"; render(); window.scrollTo(0, 0); }
+  else if (a === "pm") pmAct(x, y);
+  else if (a === "solved") markSolved(x);
+  else if (a === "reopen") location.hash = "#paper=" + x;
+  else if (a === "signin") await sb.auth.signInWithOAuth({provider:"google", options:{redirectTo: location.origin + location.pathname}});
   else if (a === "lang") { try { localStorage.setItem("onlynotes-lang", S.lang === "bn" ? "en" : "bn"); } catch (_) {} location.reload(); }
+  else if (a === "zoomx") { const z = $("#zoom"); if (z) z.remove(); }
+  else if (a === "ftog") { S.fopen = !S.fopen; render(); }
   else if (a === "index") indexAll();
   else if (a === "bm") toggleBm(x);
   else if (a === "saved") { S.saved = !S.saved; render(); }
