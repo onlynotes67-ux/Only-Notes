@@ -161,7 +161,12 @@ async function load(){
   if (S.dept !== "All" && !deptsFor().some(d => d[0] === S.dept)) S.dept = "All";
   await loadReqs(); S.loading = false; render();
 }
+async function loadApproved(){
+  const a = await sb.from("papers").select("*").eq("status", "approved").order("created_at", {ascending:false}).limit(2000);
+  S.allApp = a.data || [];
+}
 async function loadPending(){
+  await loadApproved();
   const r = await sb.from("papers").select("*").eq("status","pending").order("created_at");
   S.pending = r.data || []; const q = await sb.from("paper_reports").select("*").order("created_at", {ascending:false}); S.reports = q.data || []; const t = await sb.from("paper_text").select("paper_id"); S.indexed = new Set((t.data || []).map(x => x.paper_id)); badge();
 }
@@ -206,7 +211,17 @@ function normCourse(v, uni){
 function courseList(dep){
   return S.courses.filter(c => (c.university || "DU") === S.uni && dep && (cdept(c) === dep || cdept(c) === "GEN")).map(c => `<option value="${esc(c.code)}">${esc(c.title)}</option>`).join("");
 }
-function findPaper(id){ return S.papers.find(x => x.id === id) || S.pending.find(x => x.id === id); }
+function findPaper(id){ return S.papers.find(x => x.id === id) || S.pending.find(x => x.id === id) || (S.allApp || []).find(x => x.id === id); }
+function approvedList(){
+  const q = (S.aq || "").trim().toLowerCase(), u = S.au || "All";
+  const list = (S.allApp || []).filter(p => (u === "All" || U(p) === u) && (!q || (p.course_code + " " + ((cof(p) || {}).title || "") + " " + U(p) + " " + p.exam_year + " " + p.exam_type + " " + (p.uploader_name || "")).toLowerCase().includes(q)));
+  const ans = list.filter(p => p.answer_paths && p.answer_paths.length).length;
+  return `<p class="sub">${list.length} approved paper${list.length === 1 ? "" : "s"} &middot; ${ans} with answers${list.length > 200 ? " (showing the first 200)" : ""}</p>` + (list.length ? `<div class="list">${list.slice(0, 200).map(p => card(p, false, true)).join("")}</div>` : `<div class="empty"><b>No approved papers found</b></div>`);
+}
+function approvedBox(){
+  const u = S.au || "All";
+  return `<h2>Approved papers</h2><div class="panel"><label class="fld"><span>University</span><select id="aun"><option value="All"${u === "All" ? " selected" : ""}>All universities</option>${uniOpts(u)}</select></label><label class="fld"><span>Search course, year, type or uploader</span><input id="aqs" type="search" value="${esc(S.aq || "")}" placeholder="e.g. CSE 1110"></label></div><div id="alist">${approvedList()}</div>`;
+}
 function deptsFor(uni){
   const u = uni || S.uni, own = S.depts.filter(d => d[2] === u);
   const base = own.length ? own : S.depts.filter(d => d[2] === "ALL");
@@ -226,10 +241,10 @@ function courseOpts(dep){
   const list = S.courses.filter(c => dep && (cdept(c) === dep || cdept(c) === "GEN"));
   return `<option value="">${dep ? (list.length ? "Choose a course" : "No courses yet for this department") : "Choose a department first"}</option>` + list.map(c => `<option value="${esc(c.code)}">${esc(c.code)} ${esc(c.title)}</option>`).join("");
 }
-function card(p, pend){
+function card(p, pend, showU){
   const known = cof(p), c = known || {title:""}, n = p.file_paths.length, x = EX[p.exam_type] || ["#64748B","📄"];
   const ans = p.answer_paths && p.answer_paths.length;
-  return `<button class="cr" data-a="view:${pend?"p":"a"}:${p.id}"><span class="ct" style="background:${x[0]}">${x[1]}</span><span style="min-width:0"><span class="code">${esc(p.course_code)}</span><b>${esc(c.title)}</b><span class="tags"><i style="background:${TR[p.trimester]||"#5EEAD4"};color:#0A0A0A">${termLabel(p)} ${p.exam_year}</i><i style="background:${x[0]};color:#0A0A0A">${p.exam_type}</i><i>${n} file${n>1?"s":""}</i>${ans?'<i style="background:#FBBF24;color:#0A0A0A">answers</i>':""}${p.practice_count?`<i>🔥 ${p.practice_count}</i>`:""}${bms().includes(p.id)?"<i>⭐</i>":""}${S.q.trim() && S.hits && S.hits.has(p.id) ? "<i>📝 text match</i>" : ""}${pend&&!known?'<i style="background:#FBBF24;color:#0A0A0A">custom course</i>':""}${pend?`<i>${esc(U(p))}</i>`:""}</span></span></button>`;
+  return `<button class="cr" data-a="view:${pend?"p":"a"}:${p.id}"><span class="ct" style="background:${x[0]}">${x[1]}</span><span style="min-width:0"><span class="code">${esc(p.course_code)}</span><b>${esc(c.title)}</b><span class="tags"><i style="background:${TR[p.trimester]||"#5EEAD4"};color:#0A0A0A">${termLabel(p)} ${p.exam_year}</i><i style="background:${x[0]};color:#0A0A0A">${p.exam_type}</i><i>${n} file${n>1?"s":""}</i>${ans?'<i style="background:#FBBF24;color:#0A0A0A">answers</i>':""}${p.practice_count?`<i>🔥 ${p.practice_count}</i>`:""}${bms().includes(p.id)?"<i>⭐</i>":""}${S.q.trim() && S.hits && S.hits.has(p.id) ? "<i>📝 text match</i>" : ""}${pend&&!known?'<i style="background:#FBBF24;color:#0A0A0A">custom course</i>':""}${pend||showU?`<i>${esc(U(p))}</i>`:""}</span></span></button>`;
 }
 function cgrid(){
   const cm = cmap(), cnt = {}, dp = {};
@@ -298,7 +313,7 @@ function admin(){
   if (!S.isAdmin) return `<h1>Admin.</h1><div class="empty"><b>This account is not an admin</b><button class="btn" style="margin-top:12px" data-a="logout">Sign out</button></div>`;
   return `<h1>Pending uploads.</h1><p class="lead">${S.pending.length} waiting for approval.</p>
   ${S.pending.length ? `<div class="list">${S.pending.map(p => card(p,true)).join("")}</div>` : `<div class="empty"><b>All caught up</b>New uploads appear here instantly.</div>`}
-  ${indexBox()}${reportsBox()}
+  ${approvedBox()}${indexBox()}${reportsBox()}
   <h2>Add courses</h2>
   <form id="addc" class="panel">
   <label class="fld"><span>University</span><select name="uni">${uniOpts(S.uni)}</select></label>
@@ -373,7 +388,7 @@ async function submitUpload(form){
 }
 
 async function openPaper(pend, id){
-  stopT(); const p = (pend ? S.pending : S.papers).find(x => x.id === id); if (!p) return;
+  stopT(); const p = (pend ? S.pending : S.papers).find(x => x.id === id) || (!pend && (S.allApp || []).find(x => x.id === id)); if (!p) return;
   const c = cof(p) || {title:""};
   if (!pend && location.hash !== "#paper=" + id) { const op = $("#ovh").children.length; (op ? history.replaceState : history.pushState).call(history, null, "", "#paper=" + id); if (!op) S.pushed = true; }
   $("#ovh").innerHTML = `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true" aria-label="Paper viewer"><div class="acts" style="justify-content:space-between;margin:0"><b>${esc(p.course_code)} ${esc(c.title)}</b><button class="btn" data-a="close">Close</button></div><p class="sub">${termLabel(p)} ${p.exam_year} &middot; ${p.exam_type}</p>${p.uploader_name?`<p class="sub">Uploaded by ${esc(p.uploader_name)}</p>`:""}${p.uploader_note?`<p class="sub">Note: ${esc(p.uploader_note)}</p>`:""}<div class="acts" id="uact"></div><div id="prac" style="position:sticky;top:0;z-index:2"></div><p class="sub">Tap a page to zoom in.</p><div id="files"><p class="sub">Loading...</p></div><div id="soc"></div><div id="adm"></div><div class="acts" id="vact"></div></div></div>`;
@@ -457,7 +472,7 @@ async function saveDetails(form){
   const upd = {course_code:course, university:f.uni.value, department:f.dept.value, exam_year:Number(f.year.value), trimester:f.tri.value, exam_type:f.ex.value};
   const r = await sb.from("papers").update(upd).eq("id", id).select();
   if (r.error || !r.data || !r.data.length) { toast("Could not save. Make sure the database update was run."); return; }
-  Object.assign(p, upd); toast("Details saved.");
+  Object.assign(p, upd); toast("Details saved."); await loadApproved();
   if (!S.pending.includes(p) && U(p) !== S.uni) { S.papers = S.papers.filter(x => x !== p); closeP(); render(); return; }
   render(); openPaper(S.pending.includes(p), id);
 }
@@ -542,11 +557,11 @@ let armed = "";
 async function delPaper(id){
   const b = $("#delb");
   if (armed !== id) { armed = id; b.textContent = "Tap again to confirm delete"; setTimeout(() => { armed = ""; if (b) b.textContent = "Delete paper"; }, 4000); return; }
-  const p = S.papers.find(x => x.id === id); armed = "";
+  const p = findPaper(id); armed = "";
   await sb.storage.from("papers").remove([...p.file_paths, ...(p.answer_paths || [])]);
   const r = await sb.from("papers").delete().eq("id", id);
   if (r.error) { toast("Could not delete."); return; }
-  toast("Paper deleted."); closeP(); load();
+  toast("Paper deleted."); closeP(); await load(); await loadPending(); if (S.view === "admin") render();
 }
 
 
@@ -954,13 +969,14 @@ document.addEventListener("click", async e => {
   else if (a === "exclr") { try { localStorage.removeItem("onlynotes-exam"); } catch (_) {} render(); }
 });
 document.addEventListener("change", e => {
+  if (e.target.id === "aun") { S.au = e.target.value; const l = $("#alist"); if (l) l.innerHTML = approvedList(); }
   if (e.target.name === "files" || e.target.name === "answers") { const bx = $(e.target.name === "files" ? "#pv1" : "#pv2"); if (bx) bx.innerHTML = [...e.target.files].map(f => f.type.startsWith("image/") ? `<img src="${URL.createObjectURL(f)}" alt="">` : `<span class="tags"><i>📄 ${esc(f.name)}</i></span>`).join(""); }
   if (e.target.id === "dep") $("#cl").innerHTML = courseList(e.target.value);
   if (e.target.id === "deps") { S.dept = e.target.value; S.course = ""; try { localStorage.setItem("onlynotes-dept", S.dept); } catch (_) {} render(); }
   if (e.target.name === "uni" && e.target.form && (e.target.form.id === "addc" || e.target.form.id === "ed")) { const d = e.target.form.elements.dept; if (d) d.innerHTML = deptOpts(e.target.value, ""); }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeP(); });
-document.addEventListener("input", e => { if (e.target.id === "q") { S.q = e.target.value; $("#res").innerHTML = results(); textSearch(); } if (e.target.id === "uq") uniBody(); });
+document.addEventListener("input", e => { if (e.target.id === "aqs") { S.aq = e.target.value; const l = $("#alist"); if (l) l.innerHTML = approvedList(); } if (e.target.id === "q") { S.q = e.target.value; $("#res").innerHTML = results(); textSearch(); } if (e.target.id === "uq") uniBody(); });
 document.addEventListener("submit", async e => {
   e.preventDefault();
   if (e.target.id === "up") submitUpload(e.target);
