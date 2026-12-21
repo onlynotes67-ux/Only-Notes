@@ -160,7 +160,7 @@ async function load(){
 }
 async function loadPending(){
   const r = await sb.from("papers").select("*").eq("status","pending").order("created_at");
-  S.pending = r.data || []; const q = await sb.from("paper_reports").select("*").order("created_at", {ascending:false}); S.reports = q.data || []; badge();
+  S.pending = r.data || []; const q = await sb.from("paper_reports").select("*").order("created_at", {ascending:false}); S.reports = q.data || []; const t = await sb.from("paper_text").select("paper_id"); S.indexed = new Set((t.data || []).map(x => x.paper_id)); badge();
 }
 function badge(){ const n = S.pending.length + (S.reports || []).length; $("#bd").innerHTML = S.isAdmin && n ? `<span class="badge">${n}</span>` : ""; }
 async function setUser(u){
@@ -226,7 +226,7 @@ function courseOpts(dep){
 function card(p, pend){
   const known = cof(p), c = known || {title:""}, n = p.file_paths.length, x = EX[p.exam_type] || ["#64748B","📄"];
   const ans = p.answer_paths && p.answer_paths.length;
-  return `<button class="cr" data-a="view:${pend?"p":"a"}:${p.id}"><span class="ct" style="background:${x[0]}">${x[1]}</span><span style="min-width:0"><span class="code">${esc(p.course_code)}</span><b>${esc(c.title)}</b><span class="tags"><i style="background:${TR[p.trimester]||"#5EEAD4"};color:#0A0A0A">${termLabel(p)} ${p.exam_year}</i><i style="background:${x[0]};color:#0A0A0A">${p.exam_type}</i><i>${n} file${n>1?"s":""}</i>${ans?'<i style="background:#FBBF24;color:#0A0A0A">answers</i>':""}${p.practice_count?`<i>🔥 ${p.practice_count}</i>`:""}${bms().includes(p.id)?"<i>⭐</i>":""}${pend&&!known?'<i style="background:#FBBF24;color:#0A0A0A">custom course</i>':""}${pend?`<i>${esc(U(p))}</i>`:""}</span></span></button>`;
+  return `<button class="cr" data-a="view:${pend?"p":"a"}:${p.id}"><span class="ct" style="background:${x[0]}">${x[1]}</span><span style="min-width:0"><span class="code">${esc(p.course_code)}</span><b>${esc(c.title)}</b><span class="tags"><i style="background:${TR[p.trimester]||"#5EEAD4"};color:#0A0A0A">${termLabel(p)} ${p.exam_year}</i><i style="background:${x[0]};color:#0A0A0A">${p.exam_type}</i><i>${n} file${n>1?"s":""}</i>${ans?'<i style="background:#FBBF24;color:#0A0A0A">answers</i>':""}${p.practice_count?`<i>🔥 ${p.practice_count}</i>`:""}${bms().includes(p.id)?"<i>⭐</i>":""}${S.q.trim() && S.hits && S.hits.has(p.id) ? "<i>📝 text match</i>" : ""}${pend&&!known?'<i style="background:#FBBF24;color:#0A0A0A">custom course</i>':""}${pend?`<i>${esc(U(p))}</i>`:""}</span></span></button>`;
 }
 function cgrid(){
   const cm = cmap(), cnt = {}, dp = {};
@@ -241,7 +241,7 @@ function results(){
   const q = S.q.trim().toLowerCase(), cm = cmap();
   const list = S.papers.filter(p => {
     const c = cof(p) || {};
-    return (!q || (p.course_code+" "+(c.title||"")).toLowerCase().includes(q)) &&
+    return (!q || (p.course_code+" "+(c.title||"")).toLowerCase().includes(q) || (S.hits && S.hits.has(p.id))) &&
       inDept(p) && (!S.course || p.course_code===S.course) && (S.tri==="All" || p.trimester===S.tri) && (S.ex==="All" || p.exam_type===S.ex) && (!S.yr || p.exam_year===S.yr) && (!S.saved || bms().includes(p.id));
   });
   if (!list.length) return `<div class="empty"><b>No papers found</b>Try different filters, or be the first to upload one in the Upload tab.</div>`;
@@ -253,7 +253,7 @@ function browse(){
   const yrs = [...new Set(S.papers.map(p => p.exam_year))].sort((a,b)=>b-a);
   const E6 = {Midterm:"#60A5FA", Final:"#F472B6", Quiz:"#A78BFA"};
   return `<h1>Ready to practise?</h1><p class="lead">${esc(uniName())} &middot; ${S.courses.filter(c => (c.university || "DU") === S.uni).length} courses &middot; ${S.papers.length} papers. Find a paper, set a timer, then check the answers.</p>
-  <div class="sw"><span aria-hidden="true">🔍</span><input class="search" id="q" type="search" aria-label="Search by course name or code" placeholder="Search course name or code" value="${esc(S.q)}"></div>
+  <div class="sw"><span aria-hidden="true">🔍</span><input class="search" id="q" type="search" aria-label="Search course, code or question text" placeholder="Search course, code or question text" value="${esc(S.q)}"></div>
   ${deptChips()}
   <div class="ft"><button class="fti" data-a="goto:courses"><span class="em">📦</span>Question Bank</button><button class="fti" data-a="rand"><span class="em">⚡</span>Quick Practice</button><button class="fti" data-a="go:upload"><span class="em">📤</span>Upload Paper</button><button class="fti" data-a="goto:papers"><span class="em">📄</span>Latest Papers</button></div>
   ${histBox()}${examBox()}${topContrib()}
@@ -292,7 +292,7 @@ function admin(){
   if (!S.isAdmin) return `<h1>Admin.</h1><div class="empty"><b>This account is not an admin</b><button class="btn" style="margin-top:12px" data-a="logout">Sign out</button></div>`;
   return `<h1>Pending uploads.</h1><p class="lead">${S.pending.length} waiting for approval.</p>
   ${S.pending.length ? `<div class="list">${S.pending.map(p => card(p,true)).join("")}</div>` : `<div class="empty"><b>All caught up</b>New uploads appear here instantly.</div>`}
-  ${reportsBox()}
+  ${indexBox()}${reportsBox()}
   <h2>Add courses</h2>
   <form id="addc" class="panel">
   <label class="fld"><span>University</span><select name="uni">${uniOpts(S.uni)}</select></label>
@@ -611,7 +611,47 @@ async function delSocial(kind, id, pid){
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
 S.sort = "Newest first";
-const BN = {"Home":"হোম","Upload":"আপলোড","Admin":"অ্যাডমিন","Ready to practise?":"প্র্যাকটিসের জন্য প্রস্তুত?","Question Bank":"প্রশ্নব্যাংক","Quick Practice":"দ্রুত অনুশীলন","Upload Paper":"প্রশ্ন আপলোড","Latest Papers":"সাম্প্রতিক প্রশ্ন","Courses":"কোর্সসমূহ","Papers":"প্রশ্নপত্র","All":"সব","All years":"সব বছর","All departments":"সব বিভাগ","Midterm":"মিডটার্ম","Final":"ফাইনাল","Quiz":"কুইজ","Spring":"স্প্রিং","Summer":"সামার","Fall":"ফল","Newest first":"নতুন আগে","Most practiced":"সবচেয়ে বেশি অনুশীলিত","Close":"বন্ধ করুন","Practice with a timer":"টাইমার দিয়ে অনুশীলন করুন","Set your time and try the questions. The answers unlock when the timer ends.":"সময় ঠিক করে প্রশ্নগুলো সমাধান করুন। টাইমার শেষ হলে উত্তর খুলে যাবে।","Or type minutes":"অথবা মিনিট লিখুন","Start timer":"টাইমার শুরু করুন","Answers unlock when the timer ends.":"টাইমার শেষ হলে উত্তর খুলবে।","Finish early and show answers":"আগে শেষ করে উত্তর দেখুন","Answers":"উত্তর","Loading...":"লোড হচ্ছে...","Loading answers...":"উত্তর লোড হচ্ছে...","No answer sheet has been added for this paper yet.":"এই প্রশ্নের উত্তরপত্র এখনো যোগ করা হয়নি।","No papers yet":"এখনো কোনো প্রশ্ন নেই","Be the first: tap Upload and share a paper.":"প্রথমজন হোন: আপলোডে ট্যাপ করে একটি প্রশ্ন শেয়ার করুন।","No papers found":"কোনো প্রশ্ন পাওয়া যায়নি","Try different filters, or be the first to upload one in the Upload tab.":"অন্য ফিল্টার চেষ্টা করুন, অথবা আপলোড ট্যাবে প্রথম প্রশ্নটি আপলোড করুন।","Something went wrong":"কিছু একটা ভুল হয়েছে","Could not load papers. Check your internet and try again.":"প্রশ্ন লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।","Offline. Showing saved papers.":"অফলাইন। সংরক্ষিত প্রশ্ন দেখানো হচ্ছে।","Upload a paper.":"প্রশ্ন আপলোড করুন।","Add clear photos of the question paper. Uploads are checked by an admin before anyone sees them.":"প্রশ্নপত্রের পরিষ্কার ছবি দিন। কেউ দেখার আগে অ্যাডমিন যাচাই করবেন।","Department":"বিভাগ","Choose a department":"বিভাগ বাছাই করুন","Course (type the code or name)":"কোর্স (কোড বা নাম লিখুন)","Pick a suggestion if you see your course, or just type it yourself. An admin will check it and fix the name if needed.":"আপনার কোর্স দেখলে সাজেশন থেকে বাছুন, নইলে নিজে লিখুন। দরকার হলে অ্যাডমিন নাম ঠিক করে দেবেন।","Exam year":"পরীক্ষার বছর","Exam type":"পরীক্ষার ধরন","Semester (year.semester, like 2.1)":"সেমিস্টার (বর্ষ.সেমিস্টার, যেমন ২.১)","Trimester":"ট্রাইমেস্টার","Photos or PDF (up to 10 files)":"ছবি বা পিডিএফ (সর্বোচ্চ ১০টি ফাইল)","Answer sheet photos or PDF (optional, up to 10 files)":"উত্তরপত্রের ছবি বা পিডিএফ (ঐচ্ছিক, সর্বোচ্চ ১০টি)","Your name or nickname (optional, shown as credit)":"আপনার নাম বা ডাকনাম (ঐচ্ছিক, ক্রেডিট হিসেবে দেখানো হবে)","Note (optional)":"নোট (ঐচ্ছিক)","Photos are shrunk automatically. PDFs must be under 4 MB.":"ছবি নিজে থেকেই ছোট হবে। পিডিএফ ৪ এমবির কম হতে হবে।","Send for approval":"অনুমোদনের জন্য পাঠান","Uploading...":"আপলোড হচ্ছে...","Sent for approval":"অনুমোদনের জন্য পাঠানো হয়েছে","Thank you! An admin will check your upload. It will appear in Browse once approved.":"ধন্যবাদ! অ্যাডমিন আপনার আপলোড যাচাই করবেন। অনুমোদনের পর এটি দেখা যাবে।","Upload another":"আরেকটি আপলোড করুন","Choose your university":"বিশ্ববিদ্যালয় বাছাই করুন","Public":"পাবলিক","Private":"প্রাইভেট","International":"আন্তর্জাতিক","No university found":"কোনো বিশ্ববিদ্যালয় পাওয়া যায়নি","Sign in with Google":"গুগল দিয়ে সাইন ইন করুন","to post or vote.":"করে পোস্ট বা ভোট দিন।","Student solutions":"শিক্ষার্থীদের সমাধান","Comments":"মন্তব্য","Post solution":"সমাধান পোস্ট করুন","Post comment":"মন্তব্য পোস্ট করুন","Your solution":"আপনার সমাধান","Question (e.g. Q3)":"প্রশ্ন (যেমন Q3)","Add a comment":"মন্তব্য লিখুন","No solutions yet. Add the first one.":"এখনো কোনো সমাধান নেই। প্রথমটি যোগ করুন।","No comments yet. Ask how to solve a question.":"এখনো কোনো মন্তব্য নেই। কোনো প্রশ্ন কীভাবে করতে হয় জিজ্ঞেস করুন।","Delete":"মুছুন","Exam countdown":"পরীক্ষার কাউন্টডাউন","Exam name (optional)":"পরীক্ষার নাম (ঐচ্ছিক)","Exam date":"পরীক্ষার তারিখ","Start countdown":"কাউন্টডাউন শুরু করুন","Practise now":"এখনই অনুশীলন করুন","Clear":"মুছে ফেলুন","Your exam is today. Good luck!":"আজ আপনার পরীক্ষা। শুভকামনা!","Do one last quick practice.":"শেষবারের মতো একটু অনুশীলন করুন।","Can't find your course?":"আপনার কোর্স খুঁজে পাচ্ছেন না?","Request a course or paper":"কোর্স বা প্রশ্নের অনুরোধ করুন","Send request":"অনুরোধ পাঠান","Most requested. Tap one to upload it:":"সবচেয়ে বেশি অনুরোধ। আপলোড করতে একটিতে ট্যাপ করুন:","Request sent":"অনুরোধ পাঠানো হয়েছে","Top contributors":"সেরা অবদানকারী","Save":"সংরক্ষণ করুন","Saved":"সংরক্ষিত","Share":"শেয়ার","Download PDF":"পিডিএফ ডাউনলোড","Report":"রিপোর্ট","What is wrong?":"সমস্যা কী?","Details (optional)":"বিস্তারিত (ঐচ্ছিক)","Send report":"রিপোর্ট পাঠান","Removed from saved":"সংরক্ষণ থেকে সরানো হয়েছে","Link copied":"লিংক কপি হয়েছে","Thanks! An admin will check it.":"ধন্যবাদ! অ্যাডমিন দেখবেন।","Signed out":"সাইন আউট হয়েছে","Preparing download...":"ডাউনলোড তৈরি হচ্ছে...","No approved papers yet":"এখনো কোনো অনুমোদিত প্রশ্ন নেই","Any paper":"যেকোনো প্রশ্ন","answers":"উত্তরসহ","Start a new streak today":"আজ নতুন স্ট্রিক শুরু করুন","Search course name or code":"কোর্সের নাম বা কোড খুঁজুন","Search by course name or code":"কোর্সের নাম বা কোড দিয়ে খুঁজুন","Search university":"বিশ্ববিদ্যালয় খুঁজুন","Search universities":"বিশ্ববিদ্যালয় খুঁজুন","e.g. CSE 1110 or Data Structures":"যেমন CSE 1110 বা Data Structures","e.g. CSE 2101 or Data Structures":"যেমন CSE 2101 বা Data Structures","Anything the admin should know":"অ্যাডমিনের জানা দরকার এমন কিছু","Switch light or dark theme":"থিম বদলান","Change university":"বিশ্ববিদ্যালয় বদলান","Change language":"ভাষা বদলান"};
+let ts = 0;
+function textSearch(){
+  clearTimeout(ts); const q = S.q.trim().toLowerCase();
+  const ws = q.split(/\s+/).map(w => w.replace(/[%_\\,()]/g, "")).filter(w => w.length > 1).slice(0, 4);
+  if (q.length < 3 || !ws.length) { if (S.hits) { S.hits = null; const e = $("#res"); if (e) e.innerHTML = results(); } return; }
+  ts = setTimeout(async () => {
+    let b = sb.from("paper_text").select("paper_id").limit(300); ws.forEach(w => { b = b.ilike("body", "%" + w + "%"); });
+    const r = await b; if (S.q.trim().toLowerCase() !== q) return;
+    S.hits = new Set((r.data || []).map(x => x.paper_id)); const e = $("#res"); if (e) e.innerHTML = results();
+  }, 400);
+}
+async function getOcr(){
+  if (!window.Tesseract) await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+  return window.Tesseract.createWorker("eng");
+}
+async function ocrPaper(p, w){
+  const r = await sb.storage.from("papers").createSignedUrls(p.file_paths, 600); if (r.error) throw 0;
+  let txt = "";
+  for (const u of r.data) { if (!u.signedUrl || /\.pdf$/i.test(u.path)) continue; const bl = await fetch(u.signedUrl).then(x => x.blob()), o = await w.recognize(bl); txt += o.data.text + "\n"; }
+  txt = txt.replace(/\s+/g, " ").trim();
+  const q = await sb.from("paper_text").upsert({paper_id:p.id, body:txt.slice(0, 20000) || "-"}); if (q.error) throw 0;
+  return true;
+}
+function indexBox(){
+  const n = S.papers.filter(p => S.indexed && S.indexed.has(p.id)).length;
+  return `<h2>Search index</h2><div class="panel"><p class="sub" id="ixs">${n} of ${S.papers.length} papers in this university have searchable text. Reading runs on this device and can take a minute per paper.</p><button class="btn p" data-a="index">Index papers now</button></div>`;
+}
+let ixBusy = false;
+async function indexAll(){
+  if (ixBusy) return;
+  const todo = S.papers.filter(p => !(S.indexed && S.indexed.has(p.id))); if (!todo.length) { toast("Everything is indexed"); return; }
+  ixBusy = true; const st = $("#ixs"); let w;
+  try {
+    w = await getOcr(); let done = 0;
+    for (const p of todo) { if (st) st.textContent = "Reading " + (done + 1) + " of " + todo.length + ": " + p.course_code; try { if (await ocrPaper(p, w)) S.indexed.add(p.id); } catch (_) {} done++; }
+    toast("Indexing finished");
+  } catch (_) { toast("Could not start text reading. Check your internet."); }
+  finally { if (w) await w.terminate(); ixBusy = false; if (S.view === "admin") render(); }
+}
+
+const BN = {"Home":"হোম","Upload":"আপলোড","Admin":"অ্যাডমিন","Ready to practise?":"প্র্যাকটিসের জন্য প্রস্তুত?","Question Bank":"প্রশ্নব্যাংক","Quick Practice":"দ্রুত অনুশীলন","Upload Paper":"প্রশ্ন আপলোড","Latest Papers":"সাম্প্রতিক প্রশ্ন","Courses":"কোর্সসমূহ","Papers":"প্রশ্নপত্র","All":"সব","All years":"সব বছর","All departments":"সব বিভাগ","Midterm":"মিডটার্ম","Final":"ফাইনাল","Quiz":"কুইজ","Spring":"স্প্রিং","Summer":"সামার","Fall":"ফল","Newest first":"নতুন আগে","Most practiced":"সবচেয়ে বেশি অনুশীলিত","Close":"বন্ধ করুন","Practice with a timer":"টাইমার দিয়ে অনুশীলন করুন","Set your time and try the questions. The answers unlock when the timer ends.":"সময় ঠিক করে প্রশ্নগুলো সমাধান করুন। টাইমার শেষ হলে উত্তর খুলে যাবে।","Or type minutes":"অথবা মিনিট লিখুন","Start timer":"টাইমার শুরু করুন","Answers unlock when the timer ends.":"টাইমার শেষ হলে উত্তর খুলবে।","Finish early and show answers":"আগে শেষ করে উত্তর দেখুন","Answers":"উত্তর","Loading...":"লোড হচ্ছে...","Loading answers...":"উত্তর লোড হচ্ছে...","No answer sheet has been added for this paper yet.":"এই প্রশ্নের উত্তরপত্র এখনো যোগ করা হয়নি।","No papers yet":"এখনো কোনো প্রশ্ন নেই","Be the first: tap Upload and share a paper.":"প্রথমজন হোন: আপলোডে ট্যাপ করে একটি প্রশ্ন শেয়ার করুন।","No papers found":"কোনো প্রশ্ন পাওয়া যায়নি","Try different filters, or be the first to upload one in the Upload tab.":"অন্য ফিল্টার চেষ্টা করুন, অথবা আপলোড ট্যাবে প্রথম প্রশ্নটি আপলোড করুন।","Something went wrong":"কিছু একটা ভুল হয়েছে","Could not load papers. Check your internet and try again.":"প্রশ্ন লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।","Offline. Showing saved papers.":"অফলাইন। সংরক্ষিত প্রশ্ন দেখানো হচ্ছে।","Upload a paper.":"প্রশ্ন আপলোড করুন।","Add clear photos of the question paper. Uploads are checked by an admin before anyone sees them.":"প্রশ্নপত্রের পরিষ্কার ছবি দিন। কেউ দেখার আগে অ্যাডমিন যাচাই করবেন।","Department":"বিভাগ","Choose a department":"বিভাগ বাছাই করুন","Course (type the code or name)":"কোর্স (কোড বা নাম লিখুন)","Pick a suggestion if you see your course, or just type it yourself. An admin will check it and fix the name if needed.":"আপনার কোর্স দেখলে সাজেশন থেকে বাছুন, নইলে নিজে লিখুন। দরকার হলে অ্যাডমিন নাম ঠিক করে দেবেন।","Exam year":"পরীক্ষার বছর","Exam type":"পরীক্ষার ধরন","Semester (year.semester, like 2.1)":"সেমিস্টার (বর্ষ.সেমিস্টার, যেমন ২.১)","Trimester":"ট্রাইমেস্টার","Photos or PDF (up to 10 files)":"ছবি বা পিডিএফ (সর্বোচ্চ ১০টি ফাইল)","Answer sheet photos or PDF (optional, up to 10 files)":"উত্তরপত্রের ছবি বা পিডিএফ (ঐচ্ছিক, সর্বোচ্চ ১০টি)","Your name or nickname (optional, shown as credit)":"আপনার নাম বা ডাকনাম (ঐচ্ছিক, ক্রেডিট হিসেবে দেখানো হবে)","Note (optional)":"নোট (ঐচ্ছিক)","Photos are shrunk automatically. PDFs must be under 4 MB.":"ছবি নিজে থেকেই ছোট হবে। পিডিএফ ৪ এমবির কম হতে হবে।","Send for approval":"অনুমোদনের জন্য পাঠান","Uploading...":"আপলোড হচ্ছে...","Sent for approval":"অনুমোদনের জন্য পাঠানো হয়েছে","Thank you! An admin will check your upload. It will appear in Browse once approved.":"ধন্যবাদ! অ্যাডমিন আপনার আপলোড যাচাই করবেন। অনুমোদনের পর এটি দেখা যাবে।","Upload another":"আরেকটি আপলোড করুন","Choose your university":"বিশ্ববিদ্যালয় বাছাই করুন","Public":"পাবলিক","Private":"প্রাইভেট","International":"আন্তর্জাতিক","No university found":"কোনো বিশ্ববিদ্যালয় পাওয়া যায়নি","Sign in with Google":"গুগল দিয়ে সাইন ইন করুন","to post or vote.":"করে পোস্ট বা ভোট দিন।","Student solutions":"শিক্ষার্থীদের সমাধান","Comments":"মন্তব্য","Post solution":"সমাধান পোস্ট করুন","Post comment":"মন্তব্য পোস্ট করুন","Your solution":"আপনার সমাধান","Question (e.g. Q3)":"প্রশ্ন (যেমন Q3)","Add a comment":"মন্তব্য লিখুন","No solutions yet. Add the first one.":"এখনো কোনো সমাধান নেই। প্রথমটি যোগ করুন।","No comments yet. Ask how to solve a question.":"এখনো কোনো মন্তব্য নেই। কোনো প্রশ্ন কীভাবে করতে হয় জিজ্ঞেস করুন।","Delete":"মুছুন","Exam countdown":"পরীক্ষার কাউন্টডাউন","Exam name (optional)":"পরীক্ষার নাম (ঐচ্ছিক)","Exam date":"পরীক্ষার তারিখ","Start countdown":"কাউন্টডাউন শুরু করুন","Practise now":"এখনই অনুশীলন করুন","Clear":"মুছে ফেলুন","Your exam is today. Good luck!":"আজ আপনার পরীক্ষা। শুভকামনা!","Do one last quick practice.":"শেষবারের মতো একটু অনুশীলন করুন।","Can't find your course?":"আপনার কোর্স খুঁজে পাচ্ছেন না?","Request a course or paper":"কোর্স বা প্রশ্নের অনুরোধ করুন","Send request":"অনুরোধ পাঠান","Most requested. Tap one to upload it:":"সবচেয়ে বেশি অনুরোধ। আপলোড করতে একটিতে ট্যাপ করুন:","Request sent":"অনুরোধ পাঠানো হয়েছে","Top contributors":"সেরা অবদানকারী","Save":"সংরক্ষণ করুন","Saved":"সংরক্ষিত","Share":"শেয়ার","Download PDF":"পিডিএফ ডাউনলোড","Report":"রিপোর্ট","What is wrong?":"সমস্যা কী?","Details (optional)":"বিস্তারিত (ঐচ্ছিক)","Send report":"রিপোর্ট পাঠান","Removed from saved":"সংরক্ষণ থেকে সরানো হয়েছে","Link copied":"লিংক কপি হয়েছে","Thanks! An admin will check it.":"ধন্যবাদ! অ্যাডমিন দেখবেন।","Signed out":"সাইন আউট হয়েছে","Preparing download...":"ডাউনলোড তৈরি হচ্ছে...","No approved papers yet":"এখনো কোনো অনুমোদিত প্রশ্ন নেই","Any paper":"যেকোনো প্রশ্ন","answers":"উত্তরসহ","Start a new streak today":"আজ নতুন স্ট্রিক শুরু করুন","Search course, code or question text":"কোর্স, কোড বা প্রশ্নের লেখা খুঁজুন","text match":"লেখায় মিল","Search university":"বিশ্ববিদ্যালয় খুঁজুন","Search universities":"বিশ্ববিদ্যালয় খুঁজুন","e.g. CSE 1110 or Data Structures":"যেমন CSE 1110 বা Data Structures","e.g. CSE 2101 or Data Structures":"যেমন CSE 2101 বা Data Structures","Anything the admin should know":"অ্যাডমিনের জানা দরকার এমন কিছু","Switch light or dark theme":"থিম বদলান","Change university":"বিশ্ববিদ্যালয় বদলান","Change language":"ভাষা বদলান"};
 const BD = "০১২৩৪৫৬৭৮৯", bd = n => String(n).replace(/\d/g, d => BD[d]);
 function trText(t){
   const m = t.match(/^([^A-Za-z0-9]*)([\s\S]*)$/), pre = m[1], r = m[2]; let x;
@@ -760,6 +800,7 @@ document.addEventListener("click", async e => {
   else if (a === "acct" && S.user) { await sb.auth.signOut(); await setUser(null); toast("Signed out"); }
   else if (a === "acct" || a === "signin") await sb.auth.signInWithOAuth({provider:"google", options:{redirectTo: location.origin + location.pathname}});
   else if (a === "lang") { try { localStorage.setItem("onlynotes-lang", S.lang === "bn" ? "en" : "bn"); } catch (_) {} location.reload(); }
+  else if (a === "index") indexAll();
   else if (a === "bm") toggleBm(x);
   else if (a === "saved") { S.saved = !S.saved; render(); }
   else if (a === "share") sharePaper(x);
@@ -779,7 +820,7 @@ document.addEventListener("change", e => {
   if (e.target.name === "uni" && e.target.form && (e.target.form.id === "addc" || e.target.form.id === "ed")) { const d = e.target.form.elements.dept; if (d) d.innerHTML = deptOpts(e.target.value, ""); }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeP(); });
-document.addEventListener("input", e => { if (e.target.id === "q") { S.q = e.target.value; $("#res").innerHTML = results(); } if (e.target.id === "uq") uniBody(); });
+document.addEventListener("input", e => { if (e.target.id === "q") { S.q = e.target.value; $("#res").innerHTML = results(); textSearch(); } if (e.target.id === "uq") uniBody(); });
 document.addEventListener("submit", async e => {
   e.preventDefault();
   if (e.target.id === "up") submitUpload(e.target);
