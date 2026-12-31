@@ -637,7 +637,7 @@ async function loadSocial(p){
   const sols = s.data.sort((a, b) => (n[b.id] || 0) - (n[a.id] || 0) || a.created_at.localeCompare(b.created_at));
   const del = (k, x) => S.user && (S.isAdmin || x.user_id === S.user.id) ? `<button class="btn r" style="min-height:44px;padding:0 16px" data-a="dsc:${k}:${x.id}:${p.id}">Delete</button>` : "";
   e.innerHTML = `<h2>Student solutions</h2>` + (sols.length ? sols.map(x => `<div class="panel" style="margin-top:10px"><div class="acts" style="margin:0;justify-content:space-between"><span class="code">${esc(x.question)}</span><button class="chip" aria-pressed="${!!mine[x.id]}" aria-label="Upvote" data-a="vote:${x.id}:${p.id}">▲ ${n[x.id] || 0}</button></div><p class="sol">${esc(x.body)}</p><span class="sub">by ${esc(x.author)}</span> ${del("solutions", x)}</div>`).join("") : `<p class="sub">No solutions yet. Add the first one.</p>`)
-  + (S.user ? `<form id="solf" class="panel" data-id="${p.id}"><label class="fld"><span>Question (e.g. Q3)</span><input name="question" maxlength="40"></label><label class="fld"><span>Your solution</span><textarea name="body" maxlength="2000" required></textarea></label><button class="btn p" style="margin-top:12px" type="submit">Post solution</button></form>` : `<p class="sub"><button class="btn" data-a="signin">Sign in with Google</button> to post or vote.</p>`)
+  + (S.user ? `<form id="solf" class="panel" data-id="${p.id}"><label class="fld"><span>Question (e.g. Q3)</span><input name="question" maxlength="40"></label><label class="fld"><span>Your solution</span><textarea name="body" maxlength="2000" required></textarea></label><button class="btn p" style="margin-top:12px" type="submit">Post solution</button></form>` : `<p class="sub"><span class="gs"><button class="btn" data-a="signin">Sign in with Google</button></span> to post or vote.</p>`)
   + `<h2>Comments</h2>` + (c.data.length ? c.data.map(x => `<div class="panel" style="margin-top:10px;padding:12px"><b>${esc(x.author)}</b><p class="sol">${esc(x.body)}</p>${del("comments", x)}</div>`).join("") : `<p class="sub">No comments yet. Ask how to solve a question.</p>`)
   + (S.user ? `<form id="comf" class="panel" data-id="${p.id}"><label class="fld"><span>Add a comment</span><textarea name="body" maxlength="1000" required></textarea></label><button class="btn p" style="margin-top:12px" type="submit">Post comment</button></form>` : "");
 }
@@ -842,7 +842,7 @@ function profile(){
   const days = new Set([...h, ...pm].map(x => dk(x.t))); let st = 0, d = new Date(); if (!days.has(dk(d))) d.setDate(d.getDate() - 1); while (days.has(dk(d))) { st++; d.setDate(d.getDate() - 1); }
   let up = 0; try { up = +localStorage.getItem("onlynotes-up") || 0; } catch (_) {}
   const tg = (a, b) => `<i>${N(a)} ${L(b[0], b[1])}</i>`;
-  const who = S.user ? `<div style="display:flex;gap:12px;align-items:center"><span class="ct" style="background:var(--accent);color:#fff;font-weight:800;border-radius:50%">${esc(myName().charAt(0).toUpperCase())}</span><div><b>${esc(myName())}</b><div class="sub">${esc(S.user.email || "")}</div></div></div>` : `<div><b>${L("You are not signed in", "আপনি সাইন ইন করেননি")}</b><p class="sub" style="margin:4px 0 10px">${L("Sign in to post solutions and comments.", "সমাধান ও মন্তব্য করতে সাইন ইন করুন।")}</p><button class="btn p" data-a="signin">${L("Sign in with Google", "গুগল দিয়ে সাইন ইন করুন")}</button></div>`;
+  const who = S.user ? `<div style="display:flex;gap:12px;align-items:center"><span class="ct" style="background:var(--accent);color:#fff;font-weight:800;border-radius:50%">${esc(myName().charAt(0).toUpperCase())}</span><div><b>${esc(myName())}</b><div class="sub">${esc(S.user.email || "")}</div></div></div>` : `<div><b>${L("You are not signed in", "আপনি সাইন ইন করেননি")}</b><p class="sub" style="margin:4px 0 10px">${L("Sign in to post solutions and comments.", "সমাধান ও মন্তব্য করতে সাইন ইন করুন।")}</p><div class="gs"><button class="btn p" data-a="signin">${L("Sign in with Google", "গুগল দিয়ে সাইন ইন করুন")}</button></div></div>`;
   const prev = h.length ? `<div class="list">${[...h].reverse().slice(0, 10).map(x => { const q = S.papers.find(z => z.id === x.id) || {}, c = x.c || q.course_code || L("Paper", "প্রশ্ন"), y = x.y || q.exam_year || "", e = x.e || q.exam_type || ""; return `<button class="cr" data-a="reopen:${x.id}"><span class="ct" style="background:${x.s ? "#10B981" : "#60A5FA"}">${x.s ? "✅" : "📝"}</span><span style="min-width:0"><span class="code">${esc(c)} ${esc(y)}</span><b>${new Date(x.t).toLocaleString(loc, {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"})}</b><span class="tags">${e ? `<i>${esc(e)}</i>` : ""}<i>${fm(x.m)}</i>${x.p ? `<i>+${N(x.p)}</i>` : ""}</span></span></button>`; }).join("")}</div>` : `<div class="empty"><b>${L("No practice yet", "এখনো কোনো অনুশীলন নেই")}</b>${L("Start a timer on any paper and it will show up here.", "যেকোনো প্রশ্নে টাইমার চালু করুন, এখানে দেখা যাবে।")}</div>`;
   const seenS = new Set(), solvedList = [...h].reverse().filter(x => x.s && !seenS.has(x.id) && seenS.add(x.id));
   const solved = solvedList.length ? `<div class="list">${solvedList.slice(0, 10).map(x => { const q = S.papers.find(z => z.id === x.id) || {}, c = x.c || q.course_code || L("Paper", "প্রশ্ন"), y = x.y || q.exam_year || "", e = x.e || q.exam_type || ""; return `<button class="cr" data-a="reopen:${x.id}"><span class="ct" style="background:#10B981">✅</span><span style="min-width:0"><span class="code">${esc(c)} ${esc(y)}</span><b>${new Date(x.t).toLocaleString(loc, {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"})}</b><span class="tags">${e ? `<i>${esc(e)}</i>` : ""}<i>${fm(x.m)}</i></span></span></button>`; }).join("")}</div>` : `<div class="empty"><b>${L("No solved questions yet", "এখনো কোনো সমাধান নেই")}</b>${L("After a timed practice, tap “I solved it” to see it here.", "টাইমার অনুশীলনের পর “সমাধান করেছি” চাপলে এখানে দেখা যাবে।")}</div>`;
@@ -1111,7 +1111,40 @@ setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "ligh
 if (location.hash === "#admin") S.view = "admin";
 render();
 if (PM.running) { PM.iv = setInterval(pmTick, 1000); pmTick(); }
-if (READY) { load().then(openFromHash); sb.auth.getSession().then(r => setUser(r.data.session ? r.data.session.user : null)); }
+// ====== Google sign-in: paste your Google Web Client ID (ends with .apps.googleusercontent.com) ======
+const GOOGLE_CLIENT_ID = "";
+let gNonce = "", gReady = false;
+function gPaint(){
+  if (!gReady) return;
+  document.querySelectorAll(".gs:not([data-g])").forEach(el => {
+    el.dataset.g = "1"; el.innerHTML = ""; el.style.display = "inline-block"; el.style.colorScheme = "light";
+    google.accounts.id.renderButton(el, {theme:"outline", size:"large", shape:"pill", text:"signin_with", locale:S.lang === "bn" ? "bn" : "en"});
+  });
+}
+async function gStart(){
+  if (!READY || !GOOGLE_CLIENT_ID) return;
+  gNonce = crypto.randomUUID();
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(gNonce));
+  const hex = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("");
+  const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client";
+  sc.onload = () => {
+    google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID, nonce:hex, callback: async res => {
+      const r = await sb.auth.signInWithIdToken({provider:"google", token:res.credential, nonce:gNonce});
+      if (r.error) { toast("Could not sign in. Try again."); return; }
+      await setUser(r.data.user);
+      const m = location.hash.match(/^#paper=([\w-]+)$/); if (m) loadSocial(findPaper(m[1]));
+    }});
+    gReady = true; gPaint();
+    new MutationObserver(gPaint).observe(document.body, {childList:true, subtree:true});
+  };
+  document.head.appendChild(sc);
+}
+gStart();
+// Removes leftover sign-in text from the address bar.
+function tidyUrl(){
+  if (/^#(access_token|error)=/.test(location.hash) || location.href.endsWith("#")) history.replaceState(history.state, "", location.pathname + location.search);
+}
+if (READY) { load().then(openFromHash); sb.auth.getSession().then(r => { tidyUrl(); setUser(r.data.session ? r.data.session.user : null); }); }
 </script>
 </body>
 </html>
