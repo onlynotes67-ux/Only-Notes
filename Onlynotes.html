@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Onlynotes - Past exam papers for university students">
 <meta name="twitter:description" content="Browse past papers by university and department, practise with a timer, then check the answers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap">
 <style>
 :root{--bg:#0A0A0A;--card:#161616;--cardb:#262626;--ink:#fff;--muted:#9A9A9A;--accent:#14B8A6;--nav:#111;--hdr:rgba(10,10,10,.88);--code:#5EEAD4;--tabon:#0F3D3A;--tabink:#5EEAD4;--hover:#3a3a3a;--tagbg:#262626;--tagink:#ddd;--sk1:#161616;--sk2:#222;--toastbg:#fff;--toastink:#111;--logo-ink:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 :root[data-theme="light"]{--bg:#FFFFFF;--card:#F4F5F7;--cardb:#E3E6EB;--ink:#0A0A0A;--muted:#5F6672;--accent:#0D9488;--nav:#fff;--hdr:rgba(255,255,255,.92);--code:#0F766E;--tabon:#CCFBF1;--tabink:#0F766E;--hover:#C4CAD3;--tagbg:#E8EAEE;--tagink:#374151;--sk1:#EEF0F3;--sk2:#E2E5EA;--toastbg:#0A0A0A;--toastink:#fff;--logo-ink:#0A0A0A;color-scheme:light}
@@ -110,11 +111,50 @@ body:has(#focus){overflow:hidden}
 .task{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--cardb);margin-top:8px}
 .task input{flex:none;width:24px;height:24px;accent-color:var(--accent)}.tname{flex:1;min-width:0;overflow-wrap:anywhere}.tname.done{text-decoration:line-through;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* selected buttons turn white (black in the light theme) */
+.chip[aria-pressed=true],.tab[aria-current=page]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button{-webkit-tap-highlight-color:transparent}
+.btn,.chip,.icb,.tab{transition:background-color .2s,color .2s,border-color .2s,transform .15s}
+.btn:active,.chip:active,.icb:active,.tab:active,.cc:active,.cr:active,.fti:active{transform:scale(.97)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+/* full screen paper viewer */
+.ov .md.viewer{position:fixed;inset:0;width:auto;max-width:none;height:auto;max-height:none;border:0;border-radius:0}
+.viewer>.vbody{width:100%;max-width:900px;margin:0 auto}
+.vtop .vt{flex:1}.vtop .dl{display:flex;gap:6px;align-items:center;padding:0 14px}
+.viewer .pbar>*{max-width:870px;margin-left:auto;margin-right:auto}.viewer .pbar .wide{display:block}
+.pdf img{cursor:zoom-in}
+.trow{display:flex;gap:10px}.trow .fld{flex:1;margin-top:4px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #747775}
+.btn.p,.btn.g{background:var(--ink);border:1px solid var(--ink);color:var(--bg)}
+.list.one{grid-template-columns:1fr}.phead{display:flex;gap:12px;align-items:center;margin-top:16px}.phead h1{margin:0;overflow-wrap:anywhere;min-width:0}
+#focus{--ink:#fff;--bg:#0a0a0a;--card:rgba(0,0,0,.55);--cardb:rgba(255,255,255,.35);color:#fff;justify-content:space-between;background-size:cover!important;background-position:center!important}
+#focus .pm-time{color:#fff!important;font-family:Oswald,"Arial Narrow",sans-serif;font-size:clamp(48px,17vw,80px);font-weight:600}
+.ftop{width:100%;max-width:520px;display:flex;gap:10px;align-items:center}.ftop select{flex:1;min-width:0;min-height:44px;border-radius:99px;border:0;background:rgba(255,255,255,.18);color:#fff;padding:0 16px;font:inherit}.ftop option{color:#000}
+.ring{width:min(72vw,42vh,340px);aspect-ratio:1;border:3px solid #fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:none}
+.fbtns{display:flex;gap:16px}.fbtns button{min-width:130px;min-height:52px;border-radius:99px;border:2px solid #fff;background:none;color:#fff;font:700 16px inherit;cursor:pointer}.fbtns .main{background:#fff;color:#111}
+.fbar{display:flex;width:100%;max-width:520px;justify-content:space-around}.fbar button{background:none;border:0;color:#fff;opacity:.65;font:12px inherit;display:grid;gap:6px;place-items:center;min-width:72px;min-height:56px;cursor:pointer}.fbar button[aria-pressed=true]{opacity:1;font-weight:700}
+.fsheet{width:100%;max-width:520px;background:rgba(0,0,0,.8);border-radius:20px;padding:14px}
+#flip{position:fixed;inset:0;z-index:59;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;--h:min(24vh,70vw)}
+@media(orientation:landscape){#flip{flex-direction:row;--h:min(60vh,23vw)}}
+.fg{display:flex;gap:2vw}.fd{position:relative;width:calc(var(--h)*.62);height:var(--h);perspective:600px;font:700 calc(var(--h)*.78)/var(--h) Oswald,"Arial Narrow",sans-serif;color:#bbb;text-align:center}
+.fd div{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#202020;backface-visibility:hidden}.fd span{display:block;height:var(--h)}
+.fd .t{top:0;border-radius:14px 14px 0 0;border-bottom:1px solid #000;transform-origin:bottom}.fd .b{bottom:0;border-radius:0 0 14px 14px;border-top:1px solid #000;transform-origin:top}.fd .b span{margin-top:calc(var(--h)/-2 + 1px)}
+.fd .ft1{animation:ft .25s ease-in forwards}.fd .fb1{transform:rotateX(90deg);animation:fb .25s .25s ease-out forwards}
+@keyframes ft{to{transform:rotateX(-90deg)}}@keyframes fb{to{transform:rotateX(0)}}
+#flip button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#111;font-size:18px;cursor:pointer}
+#flip .fs{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:auto;padding:0 20px;border-radius:99px;font-weight:700}
+#flip .fx{left:14px;top:calc(12px + env(safe-area-inset-top,0px))}#flip .fp{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.prow3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.prow3 b{display:block;font-size:28px;color:var(--code)}
+.nrow{display:flex;justify-content:space-between;width:100%;min-height:48px;align-items:center;background:none;border:0;border-bottom:1px solid var(--cardb);color:inherit;font:inherit;cursor:pointer}
+.line{position:relative;height:22px;background:var(--tagbg);border-radius:6px;margin-top:6px}.line i{position:absolute;top:0;bottom:0;min-width:3px;background:var(--accent)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;margin-top:10px}.cal span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:13px;position:relative}.cal em{position:relative;font-style:normal}.cal span::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--card)}
+.chart{display:flex;gap:6px;align-items:flex-end;height:130px;margin-top:12px}.chart div{flex:1;text-align:center;font-size:11px;color:var(--muted)}.chart i{display:block;background:var(--accent);border-radius:6px;min-height:3px}
 </style>
 <script>try{if(localStorage.getItem("onlynotes-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 </head>
 <body>
-<header><div class="wrap bar"><button class="brand" data-a="home" aria-label="Onlynotes, go to the home page" style="background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;min-height:44px"><svg xmlns="http://www.w3.org/2000/svg" height="46" style="display:block" viewBox="0 0 1364 512" role="img" aria-label="Only Notes"><defs><linearGradient id="lg" x1=".75" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#3FDDF2"/><stop offset=".5" stop-color="#2A8CF6"/><stop offset="1" stop-color="#1560E6"/></linearGradient><radialGradient id="lh" cx=".72" cy=".18" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lg)"/><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lh)"/><ellipse cx="205" cy="225" rx="26" ry="40" fill="#fff"/><path d="M285 238Q310 200 335 238" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M195 318Q256 380 330 312" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/></g><g transform="translate(540 107.6) scale(0.9)" fill="none" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2F7BFF" transform="translate(-12 12)"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g><g class="lt"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g></g></svg></button><div style="display:flex;gap:8px;align-items:center"><button class="pill" id="unib" data-a="unis" aria-label="Change university" style="color:var(--ink);font-family:inherit;cursor:pointer;min-height:44px">🎓 DU ▾</button><button class="icb" id="lng" data-a="lang" aria-label="Change language" style="font-size:13px;font-weight:800">বাং</button><button class="icb" id="acct" data-a="acct" aria-label="Sign in with Google">👤</button><button class="icb" id="thm" data-a="theme" aria-label="Switch light or dark theme">☀️</button></div></div></header>
+<header><div class="wrap bar"><button class="brand" data-a="home" aria-label="Onlynotes, go to the home page" style="background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;min-height:44px"><svg xmlns="http://www.w3.org/2000/svg" height="46" style="display:block" viewBox="0 0 1364 512" role="img" aria-label="Only Notes"><defs><linearGradient id="lg" x1=".75" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#3FDDF2"/><stop offset=".5" stop-color="#2A8CF6"/><stop offset="1" stop-color="#1560E6"/></linearGradient><radialGradient id="lh" cx=".72" cy=".18" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lg)"/><path d="M176 56H336A120 120 0 0 1 456 176V432A24 24 0 0 1 432 456H176A120 120 0 0 1 56 336V176A120 120 0 0 1 176 56Z" fill="url(#lh)"/><ellipse cx="205" cy="225" rx="26" ry="40" fill="#fff"/><path d="M285 238Q310 200 335 238" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M195 318Q256 380 330 312" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/></g><g transform="translate(540 107.6) scale(0.9)" fill="none" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2F7BFF" transform="translate(-12 12)"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g><g class="lt"><path transform="translate(24 0)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(208 0)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(392 0)" d="M0 -40V124"/><path transform="translate(452 0)" d="M0 0V62A62 62 0 0 0 124 62V0M124 62V150A38 38 0 0 1 86 188H50"/><path transform="translate(24 245)" d="M0 124V62A62 62 0 0 1 124 62V124"/><path transform="translate(208 245)" d="M0 62A62 62 0 0 1 124 62A62 62 0 0 1 0 62"/><path transform="translate(422 245)" d="M0 -40V84A40 40 0 0 0 40 124H62M-30 0H56"/><path transform="translate(544 245)" d="M0 62H124A62 62 0 1 0 100 111"/><path transform="translate(720 245)" d="M106.2 13.2A54 31 0 0 0 62 0A54 31 0 0 0 8 31A54 31 0 0 0 62 62A54 31 0 0 1 62 124A54 31 0 0 1 17.8 110.8"/></g></g></svg></button><div style="display:flex;gap:8px;align-items:center"><button class="pill" id="unib" data-a="unis" aria-label="Change university" style="color:var(--ink);font-family:inherit;cursor:pointer;min-height:44px">🎓 DU ▾</button><button class="icb" id="lng" data-a="lang" aria-label="Change language" style="font-size:13px;font-weight:800">বাং</button><button class="icb" id="thm" data-a="theme" aria-label="Switch light or dark theme">☀️</button><button class="icb" id="acct" data-a="acct" aria-label="Sign in with Google">👤</button></div></div></header>
 <main class="wrap" id="app"></main>
 <nav class="tabs" aria-label="Main">
 <button class="tab" data-a="go:browse"><span class="em">🏠</span>Home</button>
@@ -270,7 +310,9 @@ function card(p, pend, showU){
 function cgrid(){
   const cm = cmap(), cnt = {}, dp = {};
   S.papers.forEach(p => { if (inDept(p)) { cnt[p.course_code] = (cnt[p.course_code] || 0) + 1; if (!dp[p.course_code]) dp[p.course_code] = pdept(p); } });
-  const list = Object.keys(cnt).sort((a,b) => cnt[b] - cnt[a] || a.localeCompare(b));
+  const bq = (S.bq || "").trim().toLowerCase();
+  const list = Object.keys(cnt).filter(k => !bq || (k + " " + ((cm[ckey(S.uni, k)] || {}).title || "")).toLowerCase().includes(bq)).sort((a,b) => cnt[b] - cnt[a] || a.localeCompare(b));
+  if (!list.length && bq) return `<div class="empty"><b>No course found</b>Check the spelling, or request it below.</div>`;
   if (!list.length) return `<div class="empty"><b>No papers yet</b>Be the first: tap Upload and share a paper.</div>`;
   return `<div class="cg">${list.map((code,i) => { const c = cm[ckey(S.uni, code)] || {title:"", category:""}, k = PAL[i % PAL.length]; return `<button class="cc" style="background:${k[0]};color:${k[1]}${S.course===code?";outline:3px solid #fff":""}" data-a="course:${esc(code)}"><span class="cbadge">${DE[c.department||dp[code]||"EEE"]||CE[c.category]||"📘"}</span><b class="cname"${code.length>10?' style="font-size:'+(code.length>20?14:17)+'px"':""}>${esc(code)}</b><span class="ctitle">${esc(c.title)}</span><span class="ccount">📄 ${cnt[code]}</span></button>`; }).join("")}</div>`;
 }
@@ -294,9 +336,8 @@ function browse(){
   return `<h1>Ready to practise?</h1><p class="lead">${esc(uniName())} &middot; ${S.courses.filter(c => (c.university || "DU") === S.uni).length} courses &middot; ${S.papers.length} papers. Find a paper, set a timer, then check the answers.</p>
   <div class="sw"><span aria-hidden="true">🔍</span><input class="search" id="q" type="search" aria-label="Search course, code or question text" placeholder="Search course, code or question text" value="${esc(S.q)}"></div>
   ${deptChips()}
-  <div class="ft"><button class="fti" data-a="goto:courses"><span class="em">📦</span>Question Bank</button><button class="fti" data-a="rand"><span class="em">⚡</span>Quick Practice</button><button class="fti" data-a="go:upload"><span class="em">📤</span>Upload Paper</button><button class="fti" data-a="goto:papers"><span class="em">📄</span>Latest Papers</button></div>
+  <div class="ft"><button class="fti" data-a="bank"><span class="em">📦</span>Question Bank</button><button class="fti" data-a="rand"><span class="em">⚡</span>Quick Practice</button><button class="fti" data-a="go:upload"><span class="em">📤</span>Upload Paper</button><button class="fti" data-a="goto:papers"><span class="em">📄</span>Latest Papers</button></div>
   ${histBox()}${examBox()}${topContrib()}
-  <h2 id="courses">Courses</h2>${S.loading ? '<div class="cg"><div class="sk"></div><div class="sk"></div></div>' : cgrid()}
   <h2 id="papers">Papers</h2>
   <button class="chip ftog" aria-pressed="${!!S.fopen}" data-a="ftog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M3 6h10M19 6h2M3 12h2M11 12h10M3 18h10M19 18h2"/><circle cx="16" cy="6" r="3"/><circle cx="8" cy="12" r="3"/><circle cx="16" cy="18" r="3"/></svg>Filters${(n => n ? " (" + n + ")" : "")((S.tri !== "All") + (S.ex !== "All") + (S.yr ? 1 : 0))}</button>
   <div class="fbox${S.fopen ? " o" : ""}">
@@ -305,8 +346,7 @@ function browse(){
   <div class="chips" role="group" aria-label="Year">${chips([0,...yrs],S.yr,"yr")}</div>
   <div class="chips" role="group" aria-label="Sort">${chips(["Newest first","Most practiced"],S.sort,"sort")}<button class="chip" aria-pressed="${!!S.saved}" data-a="saved">⭐ Saved (${bms().length})</button></div>
   </div>
-  ${S.course ? `<div class="chips"><button class="chip" aria-pressed="true" data-a="course:">${esc(S.course)} ✕</button></div>` : ""}
-  ${prepBox()}<div id="res">${results()}</div>${reqBox()}`;
+  <div id="res">${results()}</div>${reqBox()}`;
 }
 function upload(){
   if (S.sent) return `<div class="panel" style="text-align:center"><h2>Sent for approval</h2><p class="lead">Thank you! An admin will check your upload. It will appear in Browse once approved.</p><button class="btn p" data-a="again">Upload another</button></div>`;
@@ -361,13 +401,19 @@ function admin(){
   <button class="btn p" type="submit">Add university</button></form>
   <div class="acts"><button class="btn" data-a="logout">Sign out</button></div>`;
 }
+function swap(fn){
+  const go = () => { fn(); window.scrollTo({top:0, behavior:"instant"}); };
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) go(); else document.startViewTransition(go);
+}
 function render(){
   syncAdmin();
   const ub = $("#unib"); if (ub) ub.textContent = "🎓 " + S.uni + " ▾";
   const ab = $("#acct"); if (ab) { ab.textContent = S.user ? myName().charAt(0).toUpperCase() : "👤"; ab.setAttribute("aria-label", S.user ? "Open my profile, signed in as " + myName() : "Open my profile"); }
-  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-current", b.dataset.a === "go:"+S.view ? "page" : "false"));
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-current", b.dataset.a === "go:" + (S.view === "bank" || S.view === "course" ? "browse" : S.view) ? "page" : "false"));
   if (!READY) { $("#app").innerHTML = `<div class="panel"><h2>One setup step left</h2><p>Open <b>Onlynotes.html</b> in GitHub, click the pencil icon, and paste your Supabase publishable key where it says PASTE-YOUR-PUBLISHABLE-KEY-HERE.</p></div>`; return; }
-  $("#app").innerHTML = S.view==="upload" ? upload() : S.view==="admin" ? admin() : S.view==="profile" ? profile() : browse();
+  const sx = [...document.querySelectorAll("#app .chips")].map(c => c.scrollLeft);
+  $("#app").innerHTML = S.view==="upload" ? upload() : S.view==="admin" ? admin() : S.view==="profile" ? profile() : S.view==="bank" ? bankPage() : S.view==="course" ? coursePage() : browse();
+  document.querySelectorAll("#app .chips").forEach((c, i) => c.scrollLeft = sx[i] || 0);
   pmPaint();
 }
 
@@ -414,7 +460,7 @@ async function openPaper(pend, id){
   const c = cof(p) || {title:""};
   if (!pend && location.hash !== "#paper=" + id) { const op = $("#ovh").children.length; (op ? history.replaceState : history.pushState).call(history, null, "", "#paper=" + id); if (!op) S.pushed = true; }
   $("#ovh").innerHTML = `<div class="ov" id="ov"><div class="md viewer" role="dialog" aria-modal="true" aria-label="Paper viewer">
-<div class="vtop"><button class="btn" data-a="close">← Back</button><div><b>${esc(p.course_code)} ${esc(c.title)}</b><span class="sub">${termLabel(p)} ${p.exam_year} &middot; ${esc(p.exam_type)}</span></div></div>
+<div class="vtop"><button class="btn" data-a="close" aria-label="Back">←</button><div class="vt"><b>${esc(p.course_code)} ${esc(c.title)}</b><span class="sub">${termLabel(p)} ${p.exam_year} &middot; ${esc(p.exam_type)}</span></div><button class="btn p dl" data-a="dl:${p.id}" aria-label="Download PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>PDF</button></div>
 <div class="vbody"><p class="sub">Tap a page to zoom in.</p><div id="files"><p class="sub">Loading...</p></div><div id="ansbox"></div>
 ${p.uploader_name?`<p class="sub">Uploaded by ${esc(p.uploader_name)}</p>`:""}${p.uploader_note?`<p class="sub">Note: ${esc(p.uploader_note)}</p>`:""}
 <div class="acts" id="uact"></div><div id="soc"></div><div id="adm"></div><div class="acts" id="vact"></div></div>
@@ -422,7 +468,7 @@ ${p.uploader_name?`<p class="sub">Uploaded by ${esc(p.uploader_name)}</p>`:""}${
   if (S.isAdmin) $("#vact").innerHTML = pend ? `<button class="btn g" data-a="ok:${p.id}">Approve</button><button class="btn r" data-a="no:${p.id}">Reject</button>` : `<button class="btn r" data-a="del:${p.id}" id="delb">Delete paper</button>`;
   if (!pend) { pracIdle(p); $("#uact").innerHTML = actBtns(p); }
   if (S.isAdmin) adminPanel(p, pend);
-  $("#files").innerHTML = await signedHTML(p.file_paths, "Page");
+  $("#files").innerHTML = await signedHTML(p.file_paths, "Page"); showPdfs();
   if (!pend) loadSocial(p);
 }
 async function signedHTML(paths, label){
@@ -430,7 +476,7 @@ async function signedHTML(paths, label){
   let m = {}; try { m = JSON.parse(localStorage.getItem("onlynotes-sig")) || {}; } catch (_) {}
   if (!r.error) { r.data.forEach(u => { if (u.signedUrl) m[u.path] = u.signedUrl; }); try { localStorage.setItem("onlynotes-sig", JSON.stringify(m)); } catch (_) {} }
   else { r = {data: paths.map(q => ({path:q, signedUrl:m[q] || ""}))}; if (!r.data.some(u => u.signedUrl)) return `<p class="err">Could not load the files. Papers you opened before work offline.</p>`; }
-  return r.data.map((u,i) => !u.signedUrl ? "" : /\.pdf$/i.test(u.path) ? `<p><a class="code" href="${esc(u.signedUrl)}" target="_blank" rel="noopener">Open PDF ${i+1}</a></p>` : `<img src="${esc(u.signedUrl)}" alt="${label} ${i+1}" loading="lazy">`).join("");
+  return r.data.map((u,i) => !u.signedUrl ? "" : /\.pdf$/i.test(u.path) ? `<div class="pdf" data-src="${esc(u.signedUrl)}"><p><a class="code" href="${esc(u.signedUrl)}" target="_blank" rel="noopener">Open PDF ${i+1}</a></p></div>` : `<img src="${esc(u.signedUrl)}" alt="${label} ${i+1}" loading="lazy">`).join("");
 }
 function stopT(){ if (T) { clearInterval(T.iv); T = null; } }
 function pracIdle(p){
@@ -439,32 +485,40 @@ function pracIdle(p){
 }
 function pracSetup(id){
   const e = $("#prac"); if (!e) return;
-  e.innerHTML = `<b>Practice with a timer</b><div class="chips">${[30,60,90,120].map(m => `<button class="chip" aria-pressed="${m===60}" data-a="mins:${m}">${m} min</button>`).join("")}</div><label class="fld" style="margin-top:4px"><span>Or type minutes</span><input id="mins" type="number" min="1" max="300" value="60"></label><div class="prow" style="margin-top:10px"><button class="btn" data-a="pcancel:${id}">Cancel</button><button class="btn p" style="flex:1" data-a="tstart:${id}">Start timer</button></div>`;
+  let last = 60; try { last = +localStorage.getItem("onlynotes-exam-mins") || 60; } catch (_) {}
+  e.innerHTML = `<b>Set your exam time</b><div class="chips">${[30,60,90,120,180].map(m => `<button class="chip" aria-pressed="${m===last}" data-a="mins:${m}">${m} min</button>`).join("")}</div><div class="trow"><label class="fld"><span>Hours</span><input id="hrs" type="number" min="0" max="5" value="${Math.floor(last/60)}"></label><label class="fld"><span>Minutes</span><input id="mins" type="number" min="0" max="59" value="${last%60}"></label></div><div class="prow" style="margin-top:10px"><button class="btn" data-a="pcancel:${id}">Cancel</button><button class="btn p" style="flex:1" data-a="tstart:${id}">Start timer</button></div>`;
 }
 function tick(){
   const e = $("#tt"); if (!e || !T) return;
-  T.left = Math.max(0, Math.ceil((T.end - Date.now()) / 1000));
-  e.textContent = String(Math.floor(T.left/60)).padStart(2,"0") + ":" + String(T.left%60).padStart(2,"0");
+  if (!T.paused) T.left = Math.max(0, Math.ceil((T.end - Date.now()) / 1000));
+  e.textContent = pmFmt(T.left);
   e.style.color = T.left <= 60 ? "#EF4444" : T.left <= 300 ? "#F59E0B" : "var(--accent)";
 }
+function pauseT(btn){
+  if (!T) return;
+  if (T.paused) { const d = Date.now() - T.paused; T.end += d; T.start += d; T.paused = 0; } else { tick(); T.paused = Date.now(); }
+  btn.textContent = T.paused ? "Resume" : "Pause"; tick();
+}
+function moreT(){ if (!T) return; T.end += 300000; if (T.paused) T.left += 300; tick(); }
 function startT(id){
-  const m = Math.floor(Number($("#mins").value));
+  const m = Math.floor(Number($("#hrs").value) * 60 + Number($("#mins").value));
   if (!(m >= 1 && m <= 300)) { toast("Enter between 1 and 300 minutes"); return; }
+  try { localStorage.setItem("onlynotes-exam-mins", String(m)); } catch (_) {}
   stopT();
   const bp = S.papers.find(x => x.id === id); if (bp) bp.practice_count = (bp.practice_count || 0) + 1; sb.rpc("bump_practice", {pid:id}).then(() => {}, () => {});
   $("#ansbox").innerHTML = "";
-  $("#prac").innerHTML = `<div class="prow"><div id="tt" role="timer" aria-label="Time left"></div><button class="btn" data-a="tend:${id}">Finish early and show answers</button></div>`;
-  T = {start: Date.now(), end: Date.now() + m*60000, left: m*60, iv: setInterval(() => { tick(); if (T && T.left <= 0) endT(id); }, 1000)};
+  $("#prac").innerHTML = `<div class="prow"><div id="tt" role="timer" aria-label="Time left"></div><div class="prow"><button class="btn" data-a="tpause">Pause</button><button class="btn" data-a="tmore">+5 min</button></div></div><button class="btn p wide" style="margin-top:8px" data-a="tend:${id}">Finish and show answers</button>`;
+  T = {start: Date.now(), end: Date.now() + m*60000, left: m*60, paused: 0, iv: setInterval(() => { tick(); if (T && T.left <= 0) endT(id); }, 1000)};
   tick();
 }
 async function endT(id){
-  const tt = T; stopT(); logPractice(id, tt);
+  const tt = T; if (tt && tt.paused) tt.start += Date.now() - tt.paused; stopT(); logPractice(id, tt);
   const p = S.papers.find(x => x.id === id), e = $("#ansbox"); if (!p || !e) return;
   try { if (navigator.vibrate) navigator.vibrate(300); } catch (_) {}
   pracIdle(p);
   e.innerHTML = `<div class="panel"><b>Answers</b><div id="ans"><p class="sub">Loading answers...</p></div><div class="acts"><button class="btn g" data-a="solved:${id}">✅ I solved it</button></div></div>`;
   e.scrollIntoView();
-  $("#ans").innerHTML = p.answer_paths && p.answer_paths.length ? await signedHTML(p.answer_paths, "Answer page") : '<p class="sub">No answer sheet has been added for this paper yet.</p>';
+  $("#ans").innerHTML = p.answer_paths && p.answer_paths.length ? await signedHTML(p.answer_paths, "Answer page") : '<p class="sub">No answer sheet has been added for this paper yet.</p>'; showPdfs();
 }
 async function fileRows(paths, kind, id){
   if (!paths || !paths.length) return `<p class="sub">No files yet.</p>`;
@@ -493,7 +547,7 @@ async function adminPanel(p, pend){
   $("#af0").innerHTML = await fileRows(p.answer_paths, "a", p.id);
 }
 async function refreshFiles(p){
-  const f = $("#files"); if (f) f.innerHTML = await signedHTML(p.file_paths, "Page");
+  const f = $("#files"); if (f) { f.innerHTML = await signedHTML(p.file_paths, "Page"); showPdfs(); }
   const q = $("#qf"); if (q) q.innerHTML = await fileRows(p.file_paths, "q", p.id);
   const a = $("#af0"); if (a) a.innerHTML = await fileRows(p.answer_paths, "a", p.id);
 }
@@ -551,6 +605,7 @@ function uniBody(){
   $("#ulist").innerHTML = list.length ? list.map(u => `<button class="cr"${u[0]===S.uni?' style="border-color:var(--accent)"':""} data-a="uni:${esc(u[0])}"><span class="ct" style="background:${u[2]==="Public"?"#60A5FA":u[2]==="Private"?"#F472B6":"#FBBF24"}">🎓</span><span style="min-width:0"><span class="code">${esc(u[0])}</span><b>${esc(u[1])}</b><span class="tags"><i>${esc(u[2])}</i></span></span></button>`).join("") : `<div class="empty"><b>No university found</b>Ask an admin to add it.</div>`;
 }
 async function setUni(c){
+  if (S.view === "course") { S.view = "bank"; history.replaceState(null, "", "#bank"); }
   S.uni = c; S.course = ""; S.q = ""; S.dept = "All"; try { localStorage.setItem("onlynotes-dept", "All"); } catch (_) {} S.tri = "All"; S.ex = "All"; S.yr = 0;
   try { localStorage.setItem("onlynotes-uni", c); } catch (_) {}
   closeP(); S.loading = true; render(); await load(); toast("Showing " + uniName());
@@ -599,12 +654,27 @@ async function delPaper(id){
 
 function myName(){ const u = S.user; return u ? ((u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || (u.email || "Student").split("@")[0]) : ""; }
 function savedName(){ try { return localStorage.getItem("onlynotes-name") || ""; } catch (_) { return ""; } }
-function exam(){ try { return JSON.parse(localStorage.getItem("onlynotes-exam")); } catch (_) { return null; } }
-function setExam(form){ const f = form.elements; try { localStorage.setItem("onlynotes-exam", JSON.stringify({date:f.date.value, label:f.label.value.trim().slice(0, 40)})); } catch (_) {} render(); }
+// Saved exams. A countdown saved by the older one-exam version is carried over.
+function exams(){
+  try {
+    const l = JSON.parse(localStorage.getItem("onlynotes-exams")); if (l) return l;
+    const old = JSON.parse(localStorage.getItem("onlynotes-exam")); return old ? [{id:"old", ...old}] : [];
+  } catch (_) { return []; }
+}
+function saveExams(l){ try { localStorage.setItem("onlynotes-exams", JSON.stringify(l)); } catch (_) { toast("Could not save on this device"); } }
+function daysTo(date){ return Math.round((new Date(date + "T00:00:00") - new Date().setHours(0,0,0,0)) / 864e5); }
+function setExam(form){
+  const f = form.elements;
+  saveExams([...exams().filter(x => daysTo(x.date) >= 0), {id:Date.now().toString(36), date:f.date.value, label:f.label.value.trim().slice(0, 40)}]);
+  S.examOpen = false; render();
+}
 function examBox(){
-  const x = exam(), d = x ? Math.ceil((new Date(x.date + "T00:00:00") - new Date().setHours(0,0,0,0)) / 864e5) : -1;
-  if (x && d >= 0) return `<div class="panel" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><b>📅 ${d === 0 ? "Your exam is today. Good luck!" : d + " day" + (d > 1 ? "s" : "") + " until " + esc(x.label || "your exam")}</b><p class="sub" style="margin:4px 0 0">${d > 0 ? "Aim for 1 paper a day. That is " + d + " paper" + (d > 1 ? "s" : "") + " before the exam." : "Do one last quick practice."}</p></div><div class="acts" style="margin:0"><button class="btn p" data-a="rand">Practise now</button><button class="btn" data-a="exclr">Clear</button></div></div>`;
-  return `<form id="exf" class="panel"><b>📅 Exam countdown</b><label class="fld"><span>Exam name (optional)</span><input name="label" maxlength="40" placeholder="e.g. CSE 1110 final"></label><label class="fld"><span>Exam date</span><input name="date" type="date" required></label><button class="btn p" style="margin-top:12px" type="submit">Start countdown</button></form>`;
+  const l = exams().filter(x => daysTo(x.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
+  const rows = l.map(x => { const d = daysTo(x.date); return `<div class="task"><div class="tname"><b>${d === 0 ? "Today: " + esc(x.label || "your exam") : d + " day" + (d > 1 ? "s" : "") + " until " + esc(x.label || "your exam")}</b><div class="sub">${esc(new Date(x.date + "T00:00:00").toLocaleDateString(S.lang === "bn" ? "bn-BD" : "en-GB", {day:"numeric", month:"short", year:"numeric"}))}</div></div><button class="icb" data-a="exclr:${esc(x.id)}" aria-label="Remove exam">✕</button></div>`; }).join("");
+  const today = new Date().toLocaleDateString("en-CA");
+  const form = `<form id="exf"><label class="fld"><span>Exam name (optional)</span><input name="label" maxlength="40" placeholder="e.g. CSE 1110 final"></label><label class="fld"><span>Exam date</span><input name="date" type="date" min="${today}" required></label><div class="acts"><button class="btn p" type="submit">Start countdown</button><button class="btn" type="button" data-a="exform">Cancel</button></div></form>`;
+  const buttons = `<div class="acts"><button class="btn p" data-a="exform">${l.length ? "Add another exam" : "Add exam"}</button>${l.length ? '<button class="btn" data-a="rand">Practise now</button>' : ""}</div>`;
+  return `<div class="panel"><b>📅 Exam countdown</b>${rows}${S.examOpen ? form : buttons}</div>`;
 }
 function topContrib(){
   const m = {}; S.papers.forEach(p => { const n = (p.uploader_name || "").trim(); if (n) m[n] = (m[n] || 0) + 1; });
@@ -637,7 +707,7 @@ async function loadSocial(p){
   const sols = s.data.sort((a, b) => (n[b.id] || 0) - (n[a.id] || 0) || a.created_at.localeCompare(b.created_at));
   const del = (k, x) => S.user && (S.isAdmin || x.user_id === S.user.id) ? `<button class="btn r" style="min-height:44px;padding:0 16px" data-a="dsc:${k}:${x.id}:${p.id}">Delete</button>` : "";
   e.innerHTML = `<h2>Student solutions</h2>` + (sols.length ? sols.map(x => `<div class="panel" style="margin-top:10px"><div class="acts" style="margin:0;justify-content:space-between"><span class="code">${esc(x.question)}</span><button class="chip" aria-pressed="${!!mine[x.id]}" aria-label="Upvote" data-a="vote:${x.id}:${p.id}">▲ ${n[x.id] || 0}</button></div><p class="sol">${esc(x.body)}</p><span class="sub">by ${esc(x.author)}</span> ${del("solutions", x)}</div>`).join("") : `<p class="sub">No solutions yet. Add the first one.</p>`)
-  + (S.user ? `<form id="solf" class="panel" data-id="${p.id}"><label class="fld"><span>Question (e.g. Q3)</span><input name="question" maxlength="40"></label><label class="fld"><span>Your solution</span><textarea name="body" maxlength="2000" required></textarea></label><button class="btn p" style="margin-top:12px" type="submit">Post solution</button></form>` : `<p class="sub"><span class="gs"><button class="btn" data-a="signin">Sign in with Google</button></span> to post or vote.</p>`)
+  + (S.user ? `<form id="solf" class="panel" data-id="${p.id}"><label class="fld"><span>Question (e.g. Q3)</span><input name="question" maxlength="40"></label><label class="fld"><span>Your solution</span><textarea name="body" maxlength="2000" required></textarea></label><button class="btn p" style="margin-top:12px" type="submit">Post solution</button></form>` : `<p class="sub"><span><button class="btn gbtn" data-a="signin" aria-label="Sign in with Google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.9c-.6 3-2.3 5.500-4.8 7.200l7.700 6C44.4 38 47 31.9 47 24.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.500 0 20.100 0 24s1 7.500 2.600 10.800z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.100 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-7.9 6.200C6.500 42.6 14.600 48 24 48z"/></svg>Google</button></span> to post or vote.</p>`)
   + `<h2>Comments</h2>` + (c.data.length ? c.data.map(x => `<div class="panel" style="margin-top:10px;padding:12px"><b>${esc(x.author)}</b><p class="sol">${esc(x.body)}</p>${del("comments", x)}</div>`).join("") : `<p class="sub">No comments yet. Ask how to solve a question.</p>`)
   + (S.user ? `<form id="comf" class="panel" data-id="${p.id}"><label class="fld"><span>Add a comment</span><textarea name="body" maxlength="1000" required></textarea></label><button class="btn p" style="margin-top:12px" type="submit">Post comment</button></form>` : "");
 }
@@ -698,8 +768,8 @@ function tasks(){ try { return JSON.parse(localStorage.getItem("onlynotes-tasks"
 function saveTasks(a){ try { localStorage.setItem("onlynotes-tasks", JSON.stringify(a)); } catch (_) {} }
 function curTask(){ return tasks().find(t => t.id === PM.task); }
 function logPomo(m, p){
-  const a = pomo(); a.push({t:Date.now(), m, p});
-  try { localStorage.setItem("onlynotes-pomo", JSON.stringify(a.slice(-300))); } catch (_) {}
+  const a = pomo(); a.push({t:Date.now(), m, p, k:(curTask() || {}).title});
+  try { localStorage.setItem("onlynotes-pomo", JSON.stringify(a.slice(-3000))); } catch (_) {}
   const l = tasks(), t = l.find(x => x.id === PM.task); if (t) { t.min = (t.min || 0) + m; saveTasks(l); }
   if (p) addPts(p);
 }
@@ -726,7 +796,7 @@ function pmPaint(){
   if (mini) { mini.hidden = !show; const t = curTask(); $("#mini-t").textContent = (PM.running ? "⏱️ " : "⏸️ ") + (t ? t.title : pmInfo()); }
   document.body.classList.toggle("has-mini", show);
   document.title = PM.running ? pmFmt(PM.left) + " " + pmLabel() + " · Onlynotes" : "Onlynotes";
-  pmSave();
+  pmSave(); flipPaint(); idle(); noiseSync(); wakeSync();
 }
 function pmFinishLabel(){ return pmUp() ? L("Finish", "শেষ করুন") : L("Skip", "এড়িয়ে যান"); }
 function pmButtons(){ return `<div class="acts" style="justify-content:center"><button class="btn p pm-toggle" data-a="pm:toggle"></button><button class="btn" data-a="pm:skip">${pmFinishLabel()}</button><button class="btn" data-a="pm:reset">${L("Reset", "রিসেট")}</button></div>`; }
@@ -737,24 +807,125 @@ function pomoInner(){
   <div class="chips" style="flex-wrap:wrap" role="group" aria-label="${L("Timer type", "টাইমারের ধরন")}">${chip("15", "15 / 3")}${chip("25", "25 / 5")}${chip("50", "50 / 10")}${chip("custom", "✏️ " + L("Custom / exam", "কাস্টম / পরীক্ষা"))}${chip("free", "♾️ " + L("Unlimited", "আনলিমিটেড"))}</div>
   ${PM.preset === "custom" ? `<form id="cusf"><div style="display:flex;gap:10px"><label class="fld" style="flex:1"><span>${L("Study minutes", "পড়ার মিনিট")}</span><input name="f" type="number" min="1" max="300" value="${c[0]}" required></label><label class="fld" style="flex:1"><span>${L("Break minutes", "বিরতির মিনিট")}</span><input name="b" type="number" min="1" max="60" value="${c[1]}" required></label></div><button class="btn" style="margin-top:10px" type="submit">${L("Set time", "সময় সেট করুন")}</button></form>` : ""}
   <div style="text-align:center"><div class="sub pm-label" style="font-weight:700"></div>
-  <div class="pm-time" role="timer" style="font-size:54px;font-weight:800;line-height:1.1;margin:6px 0"></div>${pmButtons()}</div>`;
+  <div class="pm-time" role="timer" style="font-size:54px;font-weight:800;line-height:1.1;margin:6px 0"></div>${locked() ? `<p class="sub">Strict Mode is on</p><div class="acts" style="justify-content:center"><button class="btn p" data-a="pm:open">Open timer</button><button class="btn" data-a="pm:stop">Stop</button></div>` : pmButtons()}</div>`;
 }
 function tasksInner(){
-  const l = tasks();
+  const l = tasks().filter(t => !!t.done === (S.tf === "done"));
   return `<b>📝 ${L("Tasks", "কাজ")}</b><form id="tkf" style="display:flex;gap:8px;margin-top:10px"><input name="title" class="search" style="padding-left:18px;min-width:0" maxlength="80" placeholder="${L("What will you study?", "কী পড়বেন?")}" aria-label="${L("New task", "নতুন কাজ")}" required><button class="btn p" type="submit">${L("Add", "যোগ")}</button></form>
   ${l.length ? l.map(t => `<div class="task"><input type="checkbox" data-task="${t.id}" aria-label="${L("Done", "সম্পন্ন")}"${t.done ? " checked" : ""}><span class="tname${t.done ? " done" : ""}">${esc(t.title)}<small class="sub">${t.min ? " · " + fm(t.min) : ""}</small></span>${t.done ? "" : `<button class="icb" data-a="tk:go:${t.id}" aria-label="${L("Start timer for this task", "এই কাজের টাইমার শুরু")}">▶</button>`}<button class="icb" data-a="tk:del:${t.id}" aria-label="${L("Delete task", "কাজ মুছুন")}">✕</button></div>`).join("") : `<p class="sub">${L("Add a task, then tap ▶ to time it.", "কাজ যোগ করুন, তারপর ▶ চাপুন।")}</p>`}`;
 }
+// Backgrounds to choose from, plus the student's own photo.
+const BGS = {forest:["Forest","linear-gradient(170deg,#0b1f17,#14432a 55%,#7a3410)"], night:["Night","linear-gradient(#050816,#1e1b4b)"], ocean:["Ocean","linear-gradient(#031926,#0e7490)"], sunset:["Sunset","linear-gradient(#2a0a3d,#c2410c)"], black:["Black","#000"]};
+function ls(k, d){ try { return localStorage.getItem("onlynotes-" + k) || d; } catch (_) { return d; } }
+function lsSet(k, v){ try { localStorage.setItem("onlynotes-" + k, v); return true; } catch (_) { return false; } }
+let fsheet = "", idleT = 0, stopArm = 0, offArm = 0, hiddenAt = 0, noise = ls("noise", "off"), actx = null, nsrc = null, nkind = "", wake = null;
+function paintBg(){
+  const f = $("#focus"); if (!f) return;
+  const k = ls("bg", "forest"), img = ls("bgimg", "");
+  f.style.background = k === "photo" && img ? `linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),url("${img}")` : (BGS[k] || BGS.forest)[1];
+}
+async function setPhoto(file){
+  try {
+    const b = await createImageBitmap(file), k = Math.min(1, 1280 / Math.max(b.width, b.height)), c = document.createElement("canvas");
+    c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); c.getContext("2d").drawImage(b, 0, 0, c.width, c.height);
+    if (!lsSet("bgimg", c.toDataURL("image/jpeg", .7))) throw 0;
+    lsSet("bg", "photo"); paintBg();
+  } catch (_) { toast("Could not use that photo. Try a smaller one."); }
+}
+const ico = d => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 function focusInner(){
-  const t = curTask();
-  return `<button class="btn fback" data-a="pm:back">← ${L("Back", "ফিরে যান")}</button><div class="sub pm-label" style="font-size:16px;font-weight:700"></div><div class="pm-time big" role="timer"></div>
-  ${t ? `<label class="task" style="border:0"><input type="checkbox" data-task="${t.id}"${t.done ? " checked" : ""}><span class="tname${t.done ? " done" : ""}">${esc(t.title)}</span></label>` : ""}${pmButtons()}`;
+  const strict = ls("strict", "") === "1", c = PRESETS.custom;
+  const item = (a, label, d, on) => `<button data-a="pm:${a}" aria-pressed="${!!on}">${ico(d)}${label}</button>`;
+  const chip = (a, label, on) => `<button class="chip" data-a="pm:${a}" aria-pressed="${on}">${label}</button>`;
+  const sheet = fsheet === "timer" ? `<div class="fsheet"><div class="chips" style="flex-wrap:wrap">${[["15","15 / 3"],["25","25 / 5"],["50","50 / 10"],["custom","Custom"],["free","Unlimited"]].map(([k,n]) => chip("preset:" + k, n, PM.preset === k)).join("")}</div>${PM.preset === "custom" ? `<form id="cusf" style="display:flex;gap:8px;align-items:end"><label class="fld"><span>Study min</span><input name="f" type="number" min="1" max="300" value="${c[0]}"></label><label class="fld"><span>Break min</span><input name="b" type="number" min="1" max="60" value="${c[1]}"></label><button class="btn" type="submit">Set</button></form>` : ""}</div>`
+    : fsheet === "bg" ? `<div class="fsheet"><div class="chips" style="flex-wrap:wrap">${Object.entries(BGS).map(([k,v]) => chip("bg:" + k, v[0], ls("bg","forest") === k)).join("")}<label class="chip" style="display:grid;place-items:center">My photo<input id="bgf" type="file" accept="image/*" hidden></label></div></div>` : "";
+  const opts = tasks().filter(t => !t.done).map(t => `<option value="${esc(t.id)}"${t.id === PM.task ? " selected" : ""}>${esc(t.title)}</option>`).join("");
+  return `<div class="ftop"><button class="icb" data-a="pm:back" aria-label="Back">←</button><select id="ftask" aria-label="Task"><option value="">Select a task…</option>${opts}</select><button class="icb" data-a="pm:sheet:bg" aria-label="Change background">🖼️</button></div>
+  <div class="ring"><div class="pm-time" role="timer"></div><div class="sub pm-label" style="color:#ddd"></div></div>
+  <div class="fbtns">${strict && PM.running && PM.mode === "focus" ? "" : '<button class="main pm-toggle" data-a="pm:toggle"></button>'}<button data-a="pm:stop">Stop</button></div>
+  ${sheet}<div class="fbar">${item("strict", "Strict Mode", "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z", strict)}${item("sheet:timer", "Timer Mode", "M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l3 2M9 2h6", fsheet === "timer")}${item("full", "Full Screen", "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5")}${item("noise", noise === "off" ? "White Noise" : noise === "white" ? "White" : noise === "rain" ? "Rain" : "Deep", "M9 18V5l11-2v13M9 18a3 3 0 11-3-3 3 3 0 013 3zM20 16a3 3 0 11-3-3 3 3 0 013 3z", noise !== "off")}</div>`;
+}
+// Full-screen flip clock
+function flipPaint(){
+  const el = $("#flip"); if (!el) return;
+  const t = PM.left, txt = [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(n => String(n).padStart(2, "0")).join("");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const half = (c, v) => `<div class="${c}"><span>${v}</span></div>`;
+  el.querySelectorAll(".fd").forEach((d, i) => {
+    const v = txt[i], old = d.dataset.v; if (v === old) return;
+    d.dataset.v = v;
+    if (old === undefined || still) { d.innerHTML = half("t", v) + half("b", v); return; }
+    d.innerHTML = half("t", v) + half("b", old) + half("t ft1", old) + half("b fb1", v);
+    setTimeout(() => { if (d.dataset.v === v) d.innerHTML = half("t", v) + half("b", v); }, 600);
+  });
+  const p = el.querySelector(".fp"); p.textContent = PM.running ? "❚❚" : "▶"; p.hidden = locked(); el.querySelector(".fs").hidden = !locked();
+}
+function openFlip(real){
+  if (!$("#focus") || $("#flip")) return;
+  const el = document.createElement("div"); el.id = "flip"; el.dataset.a = "pm:flipx";
+  el.innerHTML = `<button class="fx" data-a="pm:flipx" aria-label="Close full screen">✕</button>${'<div class="fg"><div class="fd"></div><div class="fd"></div></div>'.repeat(3)}<button class="fs" data-a="pm:stop">Stop</button><button class="fp" data-a="pm:toggle" aria-label="Pause or resume"></button>`;
+  document.body.appendChild(el); flipPaint();
+  // The browser only allows real full screen straight after a tap.
+  if (real && el.requestFullscreen) el.requestFullscreen().catch(() => {});
+}
+function closeFlip(){ const el = $("#flip"); if (!el) return; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); el.remove(); }
+// Opens the flip clock after 5 seconds without a touch.
+function idle(reset){
+  const ok = $("#focus") && PM.running && !$("#flip") && !fsheet;
+  if (reset || !ok) { clearTimeout(idleT); idleT = 0; }
+  if (ok && !idleT) idleT = setTimeout(() => { idleT = 0; openFlip(false); }, 5000);
+}
+["pointerdown","keydown","input"].forEach(ev => addEventListener(ev, () => idle(true)));
+function noiseSync(){
+  const want = PM.running && noise !== "off" ? noise : "";
+  if (want === nkind) { if (want && actx.state === "suspended") actx.resume(); return; }
+  if (nsrc) { nsrc.stop(); nsrc = null; }
+  nkind = want; if (!want) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
+    const buf = actx.createBuffer(1, actx.sampleRate * 4, actx.sampleRate), d = buf.getChannelData(0); let last = 0;
+    for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; last = (last + .02 * w) / 1.02; d[i] = want === "deep" ? last * 3.5 : w; }
+    nsrc = actx.createBufferSource(); nsrc.buffer = buf; nsrc.loop = true;
+    const f = actx.createBiquadFilter(), g = actx.createGain(); f.type = "lowpass"; f.frequency.value = want === "rain" ? 1500 : 12000; g.gain.value = want === "white" ? .08 : .25;
+    nsrc.connect(f).connect(g).connect(actx.destination); nsrc.start();
+  } catch (_) { nsrc = null; }
+}
+// Keeps the phone screen on while the focus page is running.
+async function wakeSync(){
+  const want = PM.running && !!$("#focus") && !document.hidden;
+  try {
+    if (want && !wake && navigator.wakeLock) { wake = true; wake = await navigator.wakeLock.request("screen"); wake.onrelease = () => wake = null; }
+    else if (!want && wake && wake.release) await wake.release();
+  } catch (_) { wake = null; }
+}
+function locked(){ return ls("strict", "") === "1" && PM.running && PM.mode === "focus"; }
+function strictFail(){
+  if (!locked() || !hiddenAt || Date.now() - hiddenAt < 10000) return false;
+  hiddenAt = 0; pmStop(); pmReset(); closeFlip(); pmRefresh(); toast("Strict Mode: you left for over 10 seconds, so the session was reset."); return true;
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) hiddenAt = Date.now(); else { strictFail(); hiddenAt = 0; wakeSync(); } });
+function focusAct(x, y){
+  if (locked() && ["toggle","reset","skip","preset"].includes(x)) { toast("Strict Mode is on. Only Stop works."); return true; }
+  if (x === "strict") { if (locked() && Date.now() - offArm > 4000) { offArm = Date.now(); toast("Tap Strict Mode again to turn it off."); } else { offArm = 0; lsSet("strict", ls("strict","") === "1" ? "" : "1"); toast(ls("strict","") ? "Strict Mode on: no pause, and leaving the app resets the session." : "Strict Mode off"); } }
+  else if (x === "sheet") fsheet = fsheet === y ? "" : y;
+  else if (x === "bg") { lsSet("bg", y); paintBg(); }
+  else if (x === "noise") { const l = ["off","white","rain","deep"]; noise = l[(l.indexOf(noise) + 1) % 4]; lsSet("noise", noise); if (noise !== "off" && !PM.running) toast("The sound plays while the timer runs."); }
+  else if (x === "full") { openFlip(true); return true; }
+  else if (x === "flipx") { closeFlip(); idle(true); return true; }
+  else if (x === "stop") {
+    if (locked() && Date.now() - stopArm > 4000) { stopArm = Date.now(); toast("Tap Stop again to give up this session."); return true; }
+    closeFlip(); pmSync(); if (pmUp() && PM.left >= 60) pmDone(); else { pmSaveElapsed(); if (PM.mode !== "focus") pmNext(); else pmReset(); pmRefresh(); }
+    return true;
+  }
+  else return false;
+  pmRefresh(); idle(true); return true;
 }
 function openFocus(){
   if ($("#focus")) return;
-  const f = document.createElement("div"); f.id = "focus"; f.setAttribute("role", "dialog"); f.setAttribute("aria-label", L("Focus timer", "ফোকাস টাইমার")); f.innerHTML = focusInner(); document.body.appendChild(f);
-  history.pushState({focus:1}, "", location.href); pmPaint();
+  const f = document.createElement("div"); f.id = "focus"; f.setAttribute("role", "dialog"); f.setAttribute("aria-label", "Focus timer"); f.innerHTML = focusInner(); document.body.appendChild(f);
+  paintBg(); history.pushState({focus:1}, "", location.href); pmPaint();
 }
-function hideFocus(){ const f = $("#focus"); if (f) { f.remove(); pmPaint(); } }
+function hideFocus(){ const f = $("#focus"); if (f) { closeFlip(); fsheet = ""; f.remove(); pmRefresh(); } }
 function closeFocus(){ if (history.state && history.state.focus) history.back(); else hideFocus(); }
 addEventListener("popstate", hideFocus);
 function pmRefresh(){
@@ -797,16 +968,17 @@ function pmDone(){
   } else toast(L("Break is over. Ready to focus?", "বিরতি শেষ। আবার মনোযোগ দিন?"));
   pmNext(); pmRefresh();
 }
-function pmTick(){ pmSync(); pmPaint(); if (!pmUp() && PM.left <= 0) pmDone(); }
+function pmTick(){ if (strictFail()) return; pmSync(); pmPaint(); if (!pmUp() && PM.left <= 0) pmDone(); }
 function pmSetPreset(y){
   pmSaveElapsed(); PM.preset = y; PM.mode = "focus"; PM.round = 1; pmReset();
   try { localStorage.setItem("onlynotes-pomo-preset", y); } catch (_) {}
   pmRefresh();
 }
 function pmAct(x, y){
+  if (focusAct(x, y)) return;
   if (x === "toggle") {
-    if (PM.running) { pmSync(); pmStop(); pmPaint(); }
-    else { pmStart(); if ($("#focus")) pmPaint(); else openFocus(); }
+    if (PM.running) { pmSync(); pmStop(); pmRefresh(); }
+    else { pmStart(); if ($("#focus")) pmRefresh(); else openFocus(); }
   } else if (x === "reset") { pmStop(); pmReset(); pmRefresh(); }
   else if (x === "skip") {
     pmSync();
@@ -827,35 +999,109 @@ function addTask(form){
   const title = form.elements.title.value.trim().slice(0, 80); if (!title) return;
   saveTasks([...tasks(), {id:Date.now().toString(36), title, done:false, min:0}]); pmRefresh();
 }
-function tickTask(id, done){ const l = tasks(), t = l.find(x => x.id === id); if (t) { t.done = done; saveTasks(l); pmRefresh(); } }
+function tickTask(id, done){ const l = tasks(), t = l.find(x => x.id === id); if (t) { t.done = done; t.at = done ? Date.now() : 0; saveTasks(l); pmRefresh(); } }
 function taskAct(x, id){
+  if (locked()) { openFocus(); return; }
   if (x === "del") { saveTasks(tasks().filter(t => t.id !== id)); if (PM.task === id) PM.task = ""; pmRefresh(); return; }
   if (PM.task !== id || PM.mode !== "focus") { pmSaveElapsed(); PM.task = id; PM.mode = "focus"; pmReset(); }
   pmStart(); openFocus(); pmRefresh();
 }
-function profile(){
-  const h = hist(), loc = S.lang === "bn" ? "bn-BD" : "en-US", P = pts(), lv = lvOf(P), nx = LV[lv + 1];
-  const pm = pomo();
-  const day = i => { const d0 = new Date(); d0.setDate(d0.getDate() - i); const k = dk(d0), es = h.filter(x => dk(x.t) === k), ps = pm.filter(x => dk(x.t) === k); return {d:d0, m:es.reduce((a, x) => a + x.m, 0) + ps.reduce((a, x) => a + x.m, 0), n:es.length + ps.length, s:es.filter(x => x.s).length, p:es.reduce((a, x) => a + (x.p || 0), 0) + ps.reduce((a, x) => a + (x.p || 0), 0)}; };
-  const wk = [6,5,4,3,2,1,0].map(i => day(i)), t = day(0), mx = Math.max(30, ...wk.map(x => x.m)), sum = k => wk.reduce((a, x) => a + x[k], 0);
-  const thisW = sum("m"), lastW = [13,12,11,10,9,8,7].map(i => day(i)).reduce((a, x) => a + x.m, 0);
-  const days = new Set([...h, ...pm].map(x => dk(x.t))); let st = 0, d = new Date(); if (!days.has(dk(d))) d.setDate(d.getDate() - 1); while (days.has(dk(d))) { st++; d.setDate(d.getDate() - 1); }
-  let up = 0; try { up = +localStorage.getItem("onlynotes-up") || 0; } catch (_) {}
-  const tg = (a, b) => `<i>${N(a)} ${L(b[0], b[1])}</i>`;
-  const who = S.user ? `<div style="display:flex;gap:12px;align-items:center"><span class="ct" style="background:var(--accent);color:#fff;font-weight:800;border-radius:50%">${esc(myName().charAt(0).toUpperCase())}</span><div><b>${esc(myName())}</b><div class="sub">${esc(S.user.email || "")}</div></div></div>` : `<div><b>${L("You are not signed in", "আপনি সাইন ইন করেননি")}</b><p class="sub" style="margin:4px 0 10px">${L("Sign in to post solutions and comments.", "সমাধান ও মন্তব্য করতে সাইন ইন করুন।")}</p><div class="gs"><button class="btn p" data-a="signin">${L("Sign in with Google", "গুগল দিয়ে সাইন ইন করুন")}</button></div></div>`;
-  const prev = h.length ? `<div class="list">${[...h].reverse().slice(0, 10).map(x => { const q = S.papers.find(z => z.id === x.id) || {}, c = x.c || q.course_code || L("Paper", "প্রশ্ন"), y = x.y || q.exam_year || "", e = x.e || q.exam_type || ""; return `<button class="cr" data-a="reopen:${x.id}"><span class="ct" style="background:${x.s ? "#10B981" : "#60A5FA"}">${x.s ? "✅" : "📝"}</span><span style="min-width:0"><span class="code">${esc(c)} ${esc(y)}</span><b>${new Date(x.t).toLocaleString(loc, {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"})}</b><span class="tags">${e ? `<i>${esc(e)}</i>` : ""}<i>${fm(x.m)}</i>${x.p ? `<i>+${N(x.p)}</i>` : ""}</span></span></button>`; }).join("")}</div>` : `<div class="empty"><b>${L("No practice yet", "এখনো কোনো অনুশীলন নেই")}</b>${L("Start a timer on any paper and it will show up here.", "যেকোনো প্রশ্নে টাইমার চালু করুন, এখানে দেখা যাবে।")}</div>`;
-  const seenS = new Set(), solvedList = [...h].reverse().filter(x => x.s && !seenS.has(x.id) && seenS.add(x.id));
-  const solved = solvedList.length ? `<div class="list">${solvedList.slice(0, 10).map(x => { const q = S.papers.find(z => z.id === x.id) || {}, c = x.c || q.course_code || L("Paper", "প্রশ্ন"), y = x.y || q.exam_year || "", e = x.e || q.exam_type || ""; return `<button class="cr" data-a="reopen:${x.id}"><span class="ct" style="background:#10B981">✅</span><span style="min-width:0"><span class="code">${esc(c)} ${esc(y)}</span><b>${new Date(x.t).toLocaleString(loc, {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"})}</b><span class="tags">${e ? `<i>${esc(e)}</i>` : ""}<i>${fm(x.m)}</i></span></span></button>`; }).join("")}</div>` : `<div class="empty"><b>${L("No solved questions yet", "এখনো কোনো সমাধান নেই")}</b>${L("After a timed practice, tap “I solved it” to see it here.", "টাইমার অনুশীলনের পর “সমাধান করেছি” চাপলে এখানে দেখা যাবে।")}</div>`;
-  return `<h1>${L("My profile", "আমার প্রোফাইল")}</h1><div class="panel">${who}</div><div class="panel" id="pomo">${pomoInner()}</div><div class="panel" id="tasks">${tasksInner()}</div>
-  <div class="panel" style="text-align:center"><b>🌳 ${L("Point tree", "পয়েন্ট গাছ")}</b><div style="max-width:220px;margin:6px auto 0">${treeSvg(lv)}</div><h2 style="margin:4px 0">${L(LN[lv][0], LN[lv][1])} &middot; ${N(P)} ${L("points", "পয়েন্ট")}</h2>${nx ? `<div style="height:10px;border-radius:99px;background:var(--cardb);overflow:hidden"><div style="width:${Math.round((P - LV[lv]) / (nx - LV[lv]) * 100)}%;height:100%;background:var(--accent)"></div></div><p class="sub">${L(N(nx - P) + " points to grow into a " + LN[lv + 1][0], LN[lv + 1][1] + " হতে আরও " + N(nx - P) + " পয়েন্ট বাকি")}</p>` : `<p class="sub">${L("Your tree is fully grown!", "আপনার গাছ পূর্ণ বড় হয়েছে!")}</p>`}<p class="sub">${L("Earn points: practise 5+ minutes on a paper (10 to 22), mark it solved (+15), upload a paper (+20).", "পয়েন্ট পান: প্রশ্নে ৫+ মিনিট অনুশীলন (১০ থেকে ২২), সমাধান চিহ্নিত (+১৫), প্রশ্ন আপলোড (+২০)।")}</p></div>
-  <div class="panel"><b>📅 ${L("Today's report", "আজকের রিপোর্ট")}</b><h1 style="margin:6px 0">${fm(t.m)}</h1><p class="sub" style="margin:0 0 8px">${L("study time today", "আজকের পড়ার সময়")}</p><div class="tags">${tg(t.n, ["sessions", "সেশন"])}${tg(t.s, ["solved", "সমাধান"])}<i>+${N(t.p)} ${L("points", "পয়েন্ট")}</i></div></div>
-  <div class="panel"><b>📊 ${L("Weekly report", "সাপ্তাহিক রিপোর্ট")}</b><div style="display:flex;gap:6px;align-items:flex-end;margin-top:14px">${wk.map(x => `<div style="flex:1;text-align:center"><div class="sub" style="font-size:11px">${x.m ? N(x.m) : ""}</div><div style="height:${Math.round(x.m / mx * 90)}px;min-height:3px;background:${x.m ? "var(--accent)" : "var(--cardb)"};border-radius:6px"></div><div class="sub" style="font-size:11px;margin-top:4px">${esc(x.d.toLocaleDateString(loc, {weekday:"short"}))}</div></div>`).join("")}</div><div class="tags" style="margin-top:12px"><i>${fm(thisW)}</i>${tg(sum("n"), ["sessions", "সেশন"])}${tg(sum("s"), ["solved", "সমাধান"])}<i>+${N(sum("p"))} ${L("points", "পয়েন্ট")}</i></div><p class="sub">${lastW ? (thisW >= lastW ? "▲ " : "▼ ") + N(Math.abs(Math.round((thisW - lastW) / lastW * 100))) + "% " + L("vs last week", "গত সপ্তাহের তুলনায়") : L("No study recorded last week.", "গত সপ্তাহে কোনো পড়া নেই।")}</p></div>
-  <div class="panel"><b>🏅 ${L("Your totals", "আপনার মোট")}</b><div class="tags" style="margin-top:8px"><i>🔥 ${N(st)} ${L("day streak", "দিনের স্ট্রিক")}</i>${tg(h.length, ["sessions", "সেশন"])}${tg(h.filter(x => x.s).length, ["solved", "সমাধান"])}${tg(up, ["uploads", "আপলোড"])}</div></div>
-  <h2>✅ ${L("Solved questions", "সমাধান করা প্রশ্ন")} (${N(solvedList.length)})</h2>${solved}
-  <h2>🕘 ${L("Previous questions", "আগের প্রশ্ন")}</h2>${prev}
-  <p class="sub">${L("Your progress is saved on this device only.", "আপনার অগ্রগতি শুধু এই ডিভাইসে সংরক্ষিত।")}</p>${S.user ? `<div class="acts"><button class="btn" data-a="logout">${L("Sign out", "সাইন আউট")}</button></div>` : ""}`;
+// ---- Profile: home, forest, statistics, report ----
+const sess = () => [...pomo(), ...hist()].filter(x => x.m > 0);
+const sum = l => l.reduce((a, x) => a + x.m, 0);
+const between = (l, a, b) => l.filter(x => x.t >= a && x.t < b);
+function goal(){ return +ls("goal", "4") || 4; }
+// Start and end of a day, week (from Monday), month or year, "off" steps away from now.
+function span(unit, off){
+  const a = new Date(); a.setHours(0,0,0,0);
+  if (unit === "w") a.setDate(a.getDate() - (a.getDay() + 6) % 7 + 7 * off);
+  if (unit === "d") a.setDate(a.getDate() + off);
+  if (unit === "m") { a.setDate(1); a.setMonth(a.getMonth() + off); }
+  if (unit === "y") { a.setMonth(0, 1); a.setFullYear(a.getFullYear() + off); }
+  const b = new Date(a);
+  if (unit === "d") b.setDate(b.getDate() + 1); else if (unit === "w") b.setDate(b.getDate() + 7); else if (unit === "m") b.setMonth(b.getMonth() + 1); else b.setFullYear(b.getFullYear() + 1);
+  return [a.getTime(), b.getTime()];
 }
-
+const day = t => new Date(t).toLocaleDateString("en-GB", {day:"numeric", month:"short"});
+const tabsRow = (key, cur, items) => `<div class="chips">${items.map(([k, n]) => `<button class="chip" aria-pressed="${cur === k}" data-a="pf:${key}:${k}">${n}</button>`).join("")}</div>`;
+const three = a => `<div class="prow3">${a.map(([v, n]) => `<div><b>${v}</b><span class="sub">${n}</span></div>`).join("")}</div>`;
+// A 24-hour strip showing when the sessions happened.
+function dayLine(l){
+  return `<div class="line">${l.map(x => { const d = new Date(x.t - x.m * 60000), st = (d.getHours() * 60 + d.getMinutes()) / 14.4; return `<i style="left:${st}%;width:${Math.min(x.m / 14.4, 100 - st)}%"></i>`; }).join("")}</div><div class="sub" style="display:flex;justify-content:space-between"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>`;
+}
+function calendar(all){
+  const [a, b] = span("m", S.mo || 0), first = new Date(a), n = Math.round((b - a) / 864e5);
+  let c = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(d => `<span class="sub">${d}</span>`).join("") + "<div></div>".repeat((first.getDay() + 6) % 7);
+  for (let i = 1; i <= n; i++) {
+    const d = new Date(first); d.setDate(i); const m = sum(all.filter(x => dk(x.t) === dk(d))), pc = Math.min(100, Math.round(m / (goal() * 60) * 100));
+    c += `<span title="${fm(m)}" style="background:conic-gradient(var(--accent) ${pc}%,var(--cardb) 0)"><em>${i}</em></span>`;
+  }
+  return `<div class="prow"><button class="icb" data-a="pf:mo:-1" aria-label="Previous month">‹</button><b>${first.toLocaleDateString("en-GB", {month:"long", year:"numeric"})}</b><button class="icb" data-a="pf:mo:1" aria-label="Next month">›</button></div><div class="cal">${c}</div>`;
+}
+function statsPage(){
+  const all = sess(), done = tasks().filter(t => t.done), unit = S.cg || "d", now = Date.now() + 1;
+  const hrs = l => (sum(l) / 60).toFixed(1), cnt = u => done.filter(t => t.at >= span(u, 0)[0]).length;
+  const bars = [-6,-5,-4,-3,-2,-1,0].map(o => { const [a, b] = span(unit, o), d = new Date(a); return {m:sum(between(all, a, b)), n: unit === "y" ? d.getFullYear() : unit === "m" ? d.toLocaleDateString("en-GB", {month:"short"}) : day(a)}; });
+  const mx = Math.max(1, ...bars.map(x => x.m));
+  return `<div class="panel">${three([[hrs(all), "Total focus (h)"], [hrs(between(all, span("w",0)[0], now)), "This week (h)"], [hrs(between(all, span("d",0)[0], now)), "Today (h)"]])}</div>
+  <div class="panel">${three([[done.length, "Tasks completed"], [cnt("w"), "This week"], [cnt("d"), "Today"]])}</div>
+  <div class="panel"><b>Study records</b>${[0,-1,-2,-3,-4,-5,-6].map(o => { const [a, b] = span("d", o); return `<div class="sub" style="margin-top:10px">${o ? day(a) : "Today"}</div>${dayLine(between(all, a, b))}`; }).join("")}</div>
+  <div class="panel"><div class="prow"><b>Daily goal: ${goal()}h</b><div class="prow"><button class="icb" data-a="pf:goal:-1" aria-label="Lower goal">−</button><button class="icb" data-a="pf:goal:1" aria-label="Raise goal">+</button></div></div>${calendar(all)}</div>
+  <div class="panel"><b>Focus time</b>${tabsRow("cg", unit, [["d","Daily"],["w","Weekly"],["m","Monthly"],["y","Yearly"]])}<div class="chart">${bars.map(x => `<div>${x.m ? fm(x.m) : ""}<i style="height:${Math.round(x.m / mx * 80)}px"></i>${x.n}</div>`).join("")}</div></div>`;
+}
+function reportData(){
+  const u = S.rr || "d", off = S.ro || 0, [a, b] = u === "t" ? [0, Date.now() + 1] : span(u, off);
+  const l = between(sess(), a, b), done = tasks().filter(t => t.done && (u === "t" || (t.at >= a && t.at < b))).length;
+  const name = u === "t" ? "All time" : u === "d" ? (off ? day(a) : "Today") : u === "w" ? day(a) + " to " + day(b - 1) : new Date(a).toLocaleDateString("en-GB", {month:"long", year:"numeric"});
+  return {u, l, done, name, m:sum(l), days:Math.round((b - a) / 864e5)};
+}
+function reportPage(){
+  const r = reportData(), by = {};
+  r.l.forEach(x => { const k = x.k || (x.id ? "Question papers" : "No task chosen"); by[k] = (by[k] || 0) + x.m; });
+  const pc = r.u === "t" ? 0 : Math.round(r.m / (goal() * 60 * r.days) * 100);
+  return `${tabsRow("rr", r.u, [["d","Daily"],["w","Weekly"],["m","Monthly"],["t","Total"]])}
+  <div class="prow">${r.u === "t" ? "" : '<button class="icb" data-a="pf:ro:-1" aria-label="Earlier">‹</button>'}<b style="flex:1;text-align:center">${r.name}</b>${r.u === "t" ? "" : '<button class="icb" data-a="pf:ro:1" aria-label="Later">›</button>'}</div>
+  <div class="panel">${three([[fm(r.m), "Focus time"], [r.done, "Completed tasks"], [r.l.length, "Sessions"]])}</div>
+  <div class="panel"><b>Focus periods</b>${dayLine(r.l)}</div>
+  <div class="panel"><b>Time by task</b>${Object.entries(by).sort((x, y) => y[1] - x[1]).map(([k, m]) => `<div class="sub" style="margin-top:10px">${esc(k)} · ${fm(m)}</div><div class="line" style="height:8px"><i style="left:0;width:${m / r.m * 100}%"></i></div>`).join("") || '<p class="sub">Nothing recorded for this period.</p>'}</div>
+  ${r.u === "t" ? "" : `<div class="panel"><b>Goal achievement: ${pc}%</b><div class="line" style="height:10px"><i style="left:0;width:${Math.min(100, pc)}%"></i></div><p class="sub">${fm(r.m)} of ${goal() * r.days}h</p></div>`}
+  <div class="acts"><button class="btn p" data-a="pf:share">Share report</button></div>`;
+}
+function forestPage(){
+  const P = pts(), lv = lvOf(P), nx = LV[lv + 1];
+  const recent = sess().sort((a, b) => b.t - a.t).slice(0, 8);
+  return `<div class="panel" style="text-align:center;background:linear-gradient(#0c4a6e,#155e75 60%,#3f6212);color:#fff"><b>Level ${lv + 1}: ${LN[lv][0]}</b><div style="max-width:240px;margin:0 auto">${treeSvg(lv)}</div><div class="line"><i style="left:0;width:${nx ? (P - LV[lv]) / (nx - LV[lv]) * 100 : 100}%;background:#facc15"></i></div><p>${P}${nx ? " / " + nx : ""} points</p></div>
+  <h2>Recent activity</h2>${recent.map(x => `<div class="task"><span class="tname"><b>${x.id ? "Practised " + esc(x.c || "a paper") : "Focus session"}</b><div class="sub">${fm(x.m)}${x.p ? " · +" + x.p + " points" : ""}</div></span><span class="sub">${day(x.t)}</span></div>`).join("") || '<p class="sub">Finish a timer to start growing your tree.</p>'}`;
+}
+function histList(l){
+  return l.length ? `<div class="list">${l.slice(0, 10).map(x => `<button class="cr" data-a="reopen:${x.id}"><span class="ct">${x.s ? "✅" : "📝"}</span><span><span class="code">${esc(x.c || "Paper")} ${esc(x.y || "")}</span><b>${day(x.t)} · ${fm(x.m)}</b></span></button>`).join("")}</div>` : '<p class="sub">Nothing yet.</p>';
+}
+function profile(){
+  const tab = S.ptab || "home";
+  if (tab !== "home") return `${pageHead({stats:"Statistics", report:"Report", forest:"Forest"}[tab], "")}${tab === "stats" ? statsPage() : tab === "report" ? reportPage() : forestPage()}`;
+  const h = [...hist()].reverse(), t = tasks(), today = between(sess(), span("d",0)[0], Date.now() + 1);
+  const nav = (k, ic, n) => `<button class="fti" data-a="pf:go:${k}"><span class="em">${ic}</span>${n}</button>`;
+  const row = (k, n, v) => `<button class="nrow" data-a="pf:${k}"><span>${n}</span><span class="sub">${v}</span></button>`;
+  const who = S.user ? `<div class="prow"><div><b>${esc(myName())}</b><div class="sub">${esc(S.user.email || "")}</div></div><button class="btn" data-a="logout">Sign out</button></div>` : `<div class="prow"><b>Not signed in</b><button class="btn p" data-a="signin">Sign in with Google</button></div>`;
+  return `<h1>My profile</h1><div class="panel">${who}</div>
+  <div class="ft" style="grid-template-columns:repeat(3,1fr)">${nav("forest","🌱","Forest")}${nav("stats","📊","Statistics")}${nav("report","🏆","Report")}</div>
+  <div class="panel">${row("go:report", "☀️ Today", fm(sum(today)))}${row("tf:open", "📥 Tasks", t.filter(x => !x.done).length)}${row("tf:done", "✔️ Completed", t.filter(x => x.done).length)}</div>
+  <div class="panel" id="pomo">${pomoInner()}</div><div class="panel" id="tasks">${tasksInner()}</div>
+  <h2>Solved questions</h2>${histList(h.filter(x => x.s))}<h2>Previous questions</h2>${histList(h)}
+  <p class="sub">Your progress is saved on this device only.</p>`;
+}
+function pfAct(x, y){
+  if (x === "go") { location.hash = "#me=" + y; return; }
+  if (x === "share") {
+    const r = reportData(), text = `My Onlynotes study report (${r.name}): ${fm(r.m)} focus, ${r.l.length} sessions, ${r.done} tasks done.`;
+    if (navigator.share) navigator.share({text}).catch(() => {}); else navigator.clipboard.writeText(text).then(() => toast("Report copied"), () => toast("Could not copy"));
+    return;
+  }
+  if (x === "tf") S.tf = y; else if (x === "cg") S.cg = y; else if (x === "rr") { S.rr = y; S.ro = 0; }
+  else if (x === "ro") S.ro = Math.min(0, (S.ro || 0) + +y); else if (x === "mo") S.mo = Math.min(0, (S.mo || 0) + +y);
+  else if (x === "goal") lsSet("goal", String(Math.max(1, Math.min(16, goal() + +y))));
+  render(); if (x === "tf") $("#tasks").scrollIntoView();
+}
 function openZoom(src){
   const z = document.createElement("div"); z.id = "zoom"; z.style.cssText = "position:fixed;inset:0;z-index:70;background:#000;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom";
   z.innerHTML = `<button class="btn" data-a="zoomx" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:2">Close</button><img data-a="ztog" src="${esc(src)}" alt="" style="width:100%;max-width:none;display:block;margin:0 auto;cursor:zoom-in">`;
@@ -901,7 +1147,7 @@ async function indexAll(){
   finally { if (w) await w.terminate(); ixBusy = false; if (S.view === "admin") render(); }
 }
 
-const BN = {"Start practice":"অনুশীলন শুরু করুন","Back":"ফিরে যান","Cancel":"বাতিল","Home":"হোম","Upload":"আপলোড","Admin":"অ্যাডমিন","Ready to practise?":"প্র্যাকটিসের জন্য প্রস্তুত?","Question Bank":"প্রশ্নব্যাংক","Quick Practice":"দ্রুত অনুশীলন","Upload Paper":"প্রশ্ন আপলোড","Latest Papers":"সাম্প্রতিক প্রশ্ন","Courses":"কোর্সসমূহ","Papers":"প্রশ্নপত্র","All":"সব","All years":"সব বছর","All departments":"সব বিভাগ","Midterm":"মিডটার্ম","Final":"ফাইনাল","Quiz":"কুইজ","Spring":"স্প্রিং","Summer":"সামার","Fall":"ফল","Newest first":"নতুন আগে","Most practiced":"সবচেয়ে বেশি অনুশীলিত","Close":"বন্ধ করুন","Practice with a timer":"টাইমার দিয়ে অনুশীলন করুন","Set your time and try the questions. The answers unlock when the timer ends.":"সময় ঠিক করে প্রশ্নগুলো সমাধান করুন। টাইমার শেষ হলে উত্তর খুলে যাবে।","Or type minutes":"অথবা মিনিট লিখুন","Start timer":"টাইমার শুরু করুন","Answers unlock when the timer ends.":"টাইমার শেষ হলে উত্তর খুলবে।","Finish early and show answers":"আগে শেষ করে উত্তর দেখুন","Answers":"উত্তর","Loading...":"লোড হচ্ছে...","Loading answers...":"উত্তর লোড হচ্ছে...","No answer sheet has been added for this paper yet.":"এই প্রশ্নের উত্তরপত্র এখনো যোগ করা হয়নি।","No papers yet":"এখনো কোনো প্রশ্ন নেই","Be the first: tap Upload and share a paper.":"প্রথমজন হোন: আপলোডে ট্যাপ করে একটি প্রশ্ন শেয়ার করুন।","No papers found":"কোনো প্রশ্ন পাওয়া যায়নি","Try different filters, or be the first to upload one in the Upload tab.":"অন্য ফিল্টার চেষ্টা করুন, অথবা আপলোড ট্যাবে প্রথম প্রশ্নটি আপলোড করুন।","Something went wrong":"কিছু একটা ভুল হয়েছে","Could not load papers. Check your internet and try again.":"প্রশ্ন লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।","Offline. Showing saved papers.":"অফলাইন। সংরক্ষিত প্রশ্ন দেখানো হচ্ছে।","Upload a paper.":"প্রশ্ন আপলোড করুন।","Add clear photos of the question paper. Uploads are checked by an admin before anyone sees them.":"প্রশ্নপত্রের পরিষ্কার ছবি দিন। কেউ দেখার আগে অ্যাডমিন যাচাই করবেন।","Department":"বিভাগ","Choose a department":"বিভাগ বাছাই করুন","Course (type the code or name)":"কোর্স (কোড বা নাম লিখুন)","Pick a suggestion if you see your course, or just type it yourself. An admin will check it and fix the name if needed.":"আপনার কোর্স দেখলে সাজেশন থেকে বাছুন, নইলে নিজে লিখুন। দরকার হলে অ্যাডমিন নাম ঠিক করে দেবেন।","Exam year":"পরীক্ষার বছর","Exam type":"পরীক্ষার ধরন","Semester (year.semester, like 2.1)":"সেমিস্টার (বর্ষ.সেমিস্টার, যেমন ২.১)","Trimester":"ট্রাইমেস্টার","Photos or PDF (up to 10 files)":"ছবি বা পিডিএফ (সর্বোচ্চ ১০টি ফাইল)","Answer sheet photos or PDF (optional, up to 10 files)":"উত্তরপত্রের ছবি বা পিডিএফ (ঐচ্ছিক, সর্বোচ্চ ১০টি)","Your name or nickname (optional, shown as credit)":"আপনার নাম বা ডাকনাম (ঐচ্ছিক, ক্রেডিট হিসেবে দেখানো হবে)","Note (optional)":"নোট (ঐচ্ছিক)","Photos are shrunk automatically. PDFs can be up to 50 MB.":"ছবি নিজে থেকেই ছোট হবে। পিডিএফ ৫০ এমবি পর্যন্ত হতে পারবে।","Send for approval":"অনুমোদনের জন্য পাঠান","Uploading...":"আপলোড হচ্ছে...","Sent for approval":"অনুমোদনের জন্য পাঠানো হয়েছে","Thank you! An admin will check your upload. It will appear in Browse once approved.":"ধন্যবাদ! অ্যাডমিন আপনার আপলোড যাচাই করবেন। অনুমোদনের পর এটি দেখা যাবে।","Upload another":"আরেকটি আপলোড করুন","Choose your university":"বিশ্ববিদ্যালয় বাছাই করুন","Public":"পাবলিক","Private":"প্রাইভেট","International":"আন্তর্জাতিক","No university found":"কোনো বিশ্ববিদ্যালয় পাওয়া যায়নি","Sign in with Google":"গুগল দিয়ে সাইন ইন করুন","to post or vote.":"করে পোস্ট বা ভোট দিন।","Student solutions":"শিক্ষার্থীদের সমাধান","Comments":"মন্তব্য","Post solution":"সমাধান পোস্ট করুন","Post comment":"মন্তব্য পোস্ট করুন","Your solution":"আপনার সমাধান","Question (e.g. Q3)":"প্রশ্ন (যেমন Q3)","Add a comment":"মন্তব্য লিখুন","No solutions yet. Add the first one.":"এখনো কোনো সমাধান নেই। প্রথমটি যোগ করুন।","No comments yet. Ask how to solve a question.":"এখনো কোনো মন্তব্য নেই। কোনো প্রশ্ন কীভাবে করতে হয় জিজ্ঞেস করুন।","Delete":"মুছুন","Exam countdown":"পরীক্ষার কাউন্টডাউন","Exam name (optional)":"পরীক্ষার নাম (ঐচ্ছিক)","Exam date":"পরীক্ষার তারিখ","Start countdown":"কাউন্টডাউন শুরু করুন","Practise now":"এখনই অনুশীলন করুন","Clear":"মুছে ফেলুন","Your exam is today. Good luck!":"আজ আপনার পরীক্ষা। শুভকামনা!","Do one last quick practice.":"শেষবারের মতো একটু অনুশীলন করুন।","Can't find your course?":"আপনার কোর্স খুঁজে পাচ্ছেন না?","Request a course or paper":"কোর্স বা প্রশ্নের অনুরোধ করুন","Send request":"অনুরোধ পাঠান","Most requested. Tap one to upload it:":"সবচেয়ে বেশি অনুরোধ। আপলোড করতে একটিতে ট্যাপ করুন:","Request sent":"অনুরোধ পাঠানো হয়েছে","Top contributors":"সেরা অবদানকারী","Save":"সংরক্ষণ করুন","Saved":"সংরক্ষিত","Share":"শেয়ার","Download PDF":"পিডিএফ ডাউনলোড","Report":"রিপোর্ট","What is wrong?":"সমস্যা কী?","Details (optional)":"বিস্তারিত (ঐচ্ছিক)","Send report":"রিপোর্ট পাঠান","Removed from saved":"সংরক্ষণ থেকে সরানো হয়েছে","Link copied":"লিংক কপি হয়েছে","Thanks! An admin will check it.":"ধন্যবাদ! অ্যাডমিন দেখবেন।","Signed out":"সাইন আউট হয়েছে","Preparing download...":"ডাউনলোড তৈরি হচ্ছে...","No approved papers yet":"এখনো কোনো অনুমোদিত প্রশ্ন নেই","Any paper":"যেকোনো প্রশ্ন","answers":"উত্তরসহ","Start a new streak today":"আজ নতুন স্ট্রিক শুরু করুন","Search course, code or question text":"কোর্স, কোড বা প্রশ্নের লেখা খুঁজুন","text match":"লেখায় মিল","Search university":"বিশ্ববিদ্যালয় খুঁজুন","Search universities":"বিশ্ববিদ্যালয় খুঁজুন","e.g. CSE 1110 or Data Structures":"যেমন CSE 1110 বা Data Structures","e.g. CSE 2101 or Data Structures":"যেমন CSE 2101 বা Data Structures","Anything the admin should know":"অ্যাডমিনের জানা দরকার এমন কিছু","Switch light or dark theme":"থিম বদলান","Change university":"বিশ্ববিদ্যালয় বদলান","Change language":"ভাষা বদলান","Filters":"ফিল্টার","Tap a page to zoom in.":"বড় করে দেখতে পাতায় ট্যাপ করুন।"};
+const BN = {"Add exam":"পরীক্ষা যোগ করুন","Add another exam":"আরেকটি পরীক্ষা যোগ করুন","Remove exam":"পরীক্ষা মুছুন","Search courses":"কোর্স খুঁজুন","Set your exam time":"পরীক্ষার সময় ঠিক করুন","Hours":"ঘণ্টা","Minutes":"মিনিট","Pause":"থামান","Resume":"আবার শুরু","Finish and show answers":"শেষ করে উত্তর দেখুন","Start practice":"অনুশীলন শুরু করুন","Back":"ফিরে যান","Cancel":"বাতিল","Home":"হোম","Upload":"আপলোড","Admin":"অ্যাডমিন","Ready to practise?":"প্র্যাকটিসের জন্য প্রস্তুত?","Question Bank":"প্রশ্নব্যাংক","Quick Practice":"দ্রুত অনুশীলন","Upload Paper":"প্রশ্ন আপলোড","Latest Papers":"সাম্প্রতিক প্রশ্ন","Courses":"কোর্সসমূহ","Papers":"প্রশ্নপত্র","All":"সব","All years":"সব বছর","All departments":"সব বিভাগ","Midterm":"মিডটার্ম","Final":"ফাইনাল","Quiz":"কুইজ","Spring":"স্প্রিং","Summer":"সামার","Fall":"ফল","Newest first":"নতুন আগে","Most practiced":"সবচেয়ে বেশি অনুশীলিত","Close":"বন্ধ করুন","Practice with a timer":"টাইমার দিয়ে অনুশীলন করুন","Set your time and try the questions. The answers unlock when the timer ends.":"সময় ঠিক করে প্রশ্নগুলো সমাধান করুন। টাইমার শেষ হলে উত্তর খুলে যাবে।","Or type minutes":"অথবা মিনিট লিখুন","Start timer":"টাইমার শুরু করুন","Answers unlock when the timer ends.":"টাইমার শেষ হলে উত্তর খুলবে।","Finish early and show answers":"আগে শেষ করে উত্তর দেখুন","Answers":"উত্তর","Loading...":"লোড হচ্ছে...","Loading answers...":"উত্তর লোড হচ্ছে...","No answer sheet has been added for this paper yet.":"এই প্রশ্নের উত্তরপত্র এখনো যোগ করা হয়নি।","No papers yet":"এখনো কোনো প্রশ্ন নেই","Be the first: tap Upload and share a paper.":"প্রথমজন হোন: আপলোডে ট্যাপ করে একটি প্রশ্ন শেয়ার করুন।","No papers found":"কোনো প্রশ্ন পাওয়া যায়নি","Try different filters, or be the first to upload one in the Upload tab.":"অন্য ফিল্টার চেষ্টা করুন, অথবা আপলোড ট্যাবে প্রথম প্রশ্নটি আপলোড করুন।","Something went wrong":"কিছু একটা ভুল হয়েছে","Could not load papers. Check your internet and try again.":"প্রশ্ন লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।","Offline. Showing saved papers.":"অফলাইন। সংরক্ষিত প্রশ্ন দেখানো হচ্ছে।","Upload a paper.":"প্রশ্ন আপলোড করুন।","Add clear photos of the question paper. Uploads are checked by an admin before anyone sees them.":"প্রশ্নপত্রের পরিষ্কার ছবি দিন। কেউ দেখার আগে অ্যাডমিন যাচাই করবেন।","Department":"বিভাগ","Choose a department":"বিভাগ বাছাই করুন","Course (type the code or name)":"কোর্স (কোড বা নাম লিখুন)","Pick a suggestion if you see your course, or just type it yourself. An admin will check it and fix the name if needed.":"আপনার কোর্স দেখলে সাজেশন থেকে বাছুন, নইলে নিজে লিখুন। দরকার হলে অ্যাডমিন নাম ঠিক করে দেবেন।","Exam year":"পরীক্ষার বছর","Exam type":"পরীক্ষার ধরন","Semester (year.semester, like 2.1)":"সেমিস্টার (বর্ষ.সেমিস্টার, যেমন ২.১)","Trimester":"ট্রাইমেস্টার","Photos or PDF (up to 10 files)":"ছবি বা পিডিএফ (সর্বোচ্চ ১০টি ফাইল)","Answer sheet photos or PDF (optional, up to 10 files)":"উত্তরপত্রের ছবি বা পিডিএফ (ঐচ্ছিক, সর্বোচ্চ ১০টি)","Your name or nickname (optional, shown as credit)":"আপনার নাম বা ডাকনাম (ঐচ্ছিক, ক্রেডিট হিসেবে দেখানো হবে)","Note (optional)":"নোট (ঐচ্ছিক)","Photos are shrunk automatically. PDFs can be up to 50 MB.":"ছবি নিজে থেকেই ছোট হবে। পিডিএফ ৫০ এমবি পর্যন্ত হতে পারবে।","Send for approval":"অনুমোদনের জন্য পাঠান","Uploading...":"আপলোড হচ্ছে...","Sent for approval":"অনুমোদনের জন্য পাঠানো হয়েছে","Thank you! An admin will check your upload. It will appear in Browse once approved.":"ধন্যবাদ! অ্যাডমিন আপনার আপলোড যাচাই করবেন। অনুমোদনের পর এটি দেখা যাবে।","Upload another":"আরেকটি আপলোড করুন","Choose your university":"বিশ্ববিদ্যালয় বাছাই করুন","Public":"পাবলিক","Private":"প্রাইভেট","International":"আন্তর্জাতিক","No university found":"কোনো বিশ্ববিদ্যালয় পাওয়া যায়নি","Sign in with Google":"গুগল দিয়ে সাইন ইন করুন","to post or vote.":"করে পোস্ট বা ভোট দিন।","Student solutions":"শিক্ষার্থীদের সমাধান","Comments":"মন্তব্য","Post solution":"সমাধান পোস্ট করুন","Post comment":"মন্তব্য পোস্ট করুন","Your solution":"আপনার সমাধান","Question (e.g. Q3)":"প্রশ্ন (যেমন Q3)","Add a comment":"মন্তব্য লিখুন","No solutions yet. Add the first one.":"এখনো কোনো সমাধান নেই। প্রথমটি যোগ করুন।","No comments yet. Ask how to solve a question.":"এখনো কোনো মন্তব্য নেই। কোনো প্রশ্ন কীভাবে করতে হয় জিজ্ঞেস করুন।","Delete":"মুছুন","Exam countdown":"পরীক্ষার কাউন্টডাউন","Exam name (optional)":"পরীক্ষার নাম (ঐচ্ছিক)","Exam date":"পরীক্ষার তারিখ","Start countdown":"কাউন্টডাউন শুরু করুন","Practise now":"এখনই অনুশীলন করুন","Clear":"মুছে ফেলুন","Your exam is today. Good luck!":"আজ আপনার পরীক্ষা। শুভকামনা!","Do one last quick practice.":"শেষবারের মতো একটু অনুশীলন করুন।","Can't find your course?":"আপনার কোর্স খুঁজে পাচ্ছেন না?","Request a course or paper":"কোর্স বা প্রশ্নের অনুরোধ করুন","Send request":"অনুরোধ পাঠান","Most requested. Tap one to upload it:":"সবচেয়ে বেশি অনুরোধ। আপলোড করতে একটিতে ট্যাপ করুন:","Request sent":"অনুরোধ পাঠানো হয়েছে","Top contributors":"সেরা অবদানকারী","Save":"সংরক্ষণ করুন","Saved":"সংরক্ষিত","Share":"শেয়ার","Download PDF":"পিডিএফ ডাউনলোড","Report":"রিপোর্ট","What is wrong?":"সমস্যা কী?","Details (optional)":"বিস্তারিত (ঐচ্ছিক)","Send report":"রিপোর্ট পাঠান","Removed from saved":"সংরক্ষণ থেকে সরানো হয়েছে","Link copied":"লিংক কপি হয়েছে","Thanks! An admin will check it.":"ধন্যবাদ! অ্যাডমিন দেখবেন।","Signed out":"সাইন আউট হয়েছে","Preparing download...":"ডাউনলোড তৈরি হচ্ছে...","No approved papers yet":"এখনো কোনো অনুমোদিত প্রশ্ন নেই","Any paper":"যেকোনো প্রশ্ন","answers":"উত্তরসহ","Start a new streak today":"আজ নতুন স্ট্রিক শুরু করুন","Search course, code or question text":"কোর্স, কোড বা প্রশ্নের লেখা খুঁজুন","text match":"লেখায় মিল","Search university":"বিশ্ববিদ্যালয় খুঁজুন","Search universities":"বিশ্ববিদ্যালয় খুঁজুন","e.g. CSE 1110 or Data Structures":"যেমন CSE 1110 বা Data Structures","e.g. CSE 2101 or Data Structures":"যেমন CSE 2101 বা Data Structures","Anything the admin should know":"অ্যাডমিনের জানা দরকার এমন কিছু","Switch light or dark theme":"থিম বদলান","Change university":"বিশ্ববিদ্যালয় বদলান","Change language":"ভাষা বদলান","Filters":"ফিল্টার","Tap a page to zoom in.":"বড় করে দেখতে পাতায় ট্যাপ করুন।"};
 const BD = "০১২৩৪৫৬৭৮৯", bd = n => String(n).replace(/\d/g, d => BD[d]);
 function trText(t){
   const m = t.match(/^([^A-Za-z0-9]*)([\s\S]*)$/), pre = m[1], r = m[2]; let x;
@@ -944,7 +1190,7 @@ function toggleBm(id){
   toast(on ? "Removed from saved" : "Saved"); render();
 }
 function actBtns(p){
-  return `<button class="btn" data-a="bm:${p.id}">${bms().includes(p.id) ? "⭐ Saved" : "☆ Save"}</button><button class="btn" data-a="share:${p.id}">🔗 Share</button><button class="btn" data-a="dl:${p.id}">⬇️ Download PDF</button><button class="btn" data-a="rep:${p.id}">🚩 Report</button><div id="rep" style="width:100%"></div>`;
+  return `<button class="btn" data-a="bm:${p.id}">${bms().includes(p.id) ? "⭐ Saved" : "☆ Save"}</button><button class="btn" data-a="share:${p.id}">🔗 Share</button><button class="btn" data-a="rep:${p.id}">🚩 Report</button><div id="rep" style="width:100%"></div>`;
 }
 function hist(){ try { return JSON.parse(localStorage.getItem("onlynotes-hist")) || []; } catch (_) { return []; } }
 function dk(t){ return new Date(t).toLocaleDateString("en-CA"); }
@@ -962,12 +1208,36 @@ function histBox(){
   const last = [...h].reverse().map(x => S.papers.find(p => p.id === x.id)).find(Boolean), mins = h.reduce((a, x) => a + x.m, 0);
   return `<div class="panel"><b>${n ? "🔥 " + n + "-day streak" : "Start a new streak today"}</b><p class="sub" style="margin:4px 0 0">${h.length} paper${h.length > 1 ? "s" : ""} practised &middot; ${mins} min total</p>${last ? `<button class="btn p" style="margin-top:10px" data-a="view:a:${last.id}">Continue: ${esc(last.course_code)} ${esc(last.exam_type)} ${last.exam_year}</button>` : ""}</div>`;
 }
-function prepBox(){
-  if (!S.course) return "";
-  const l = S.papers.filter(p => p.course_code === S.course && inDept(p)); if (!l.length) return "";
-  const c = cof(l[0]) || {title:""}, n = {}; l.forEach(p => n[p.exam_type] = (n[p.exam_type] || 0) + 1);
-  return `<div class="panel"><b>${esc(S.course)} ${esc(c.title)}</b><p class="sub" style="margin:4px 0 0">Exam prep: ${l.length} papers. Pick one at random to practise.</p><div class="acts">${["Final","Midterm","Quiz"].filter(t => n[t]).map(t => `<button class="btn p" data-a="rc:${t}">🎯 Random ${t} (${n[t]})</button>`).join("")}<button class="btn" data-a="rc:All">Any paper</button></div></div>`;
+function pageHead(title, to){ return `<div class="phead"><button class="icb" data-a="up:${to}" aria-label="Back">←</button><h1>${esc(title)}</h1></div>`; }
+function bankPage(){
+  return `${pageHead("Question Bank", "")}<p class="lead">${esc(uniName())}. Pick a course to see its past papers.</p>
+  <div class="sw"><span aria-hidden="true">🔍</span><input class="search" id="bq" type="search" aria-label="Search courses" placeholder="Search courses" value="${esc(S.bq || "")}"></div>
+  ${deptChips()}
+  <h2>Courses</h2><div id="bres">${S.loading ? '<div class="cg"><div class="sk"></div><div class="sk"></div></div>' : cgrid()}</div>${reqBox()}`;
 }
+function coursePage(){
+  const l = S.papers.filter(p => p.course_code === S.course && inDept(p)).sort((a, b) => b.exam_year - a.exam_year);
+  const c = (l[0] && cof(l[0])) || {title:""}, n = {}; l.forEach(p => n[p.exam_type] = (n[p.exam_type] || 0) + 1);
+  const head = pageHead(S.course, "bank");
+  if (S.loading) return head + `<div class="list one"><div class="sk"></div><div class="sk"></div></div>`;
+  if (S.err) return head + `<div class="empty"><b>Something went wrong</b>${esc(S.err)}</div>`;
+  if (!l.length) return head + `<div class="empty"><b>No papers uploaded for this course yet</b>Be the first: tap Upload and share one.</div>`;
+  return `${head}<p class="lead">${c.title ? esc(c.title) + " · " : ""}${l.length} paper${l.length > 1 ? "s" : ""}</p>
+  <div class="acts">${["Final","Midterm","Quiz"].filter(t => n[t]).map(t => `<button class="btn p" data-a="rc:${t}">🎯 Random ${t} (${n[t]})</button>`).join("")}<button class="btn p" data-a="rc:All">Any paper</button></div>
+  <h2>Papers</h2><div class="list one">${l.map(p => card(p, false)).join("")}</div>`;
+}
+// The address bar decides which page shows, so the phone's Back button works.
+function route(){
+  const h = location.hash, m = h.match(/^#course=(.+)$/);
+  const me = h.match(/^#me=(stats|report|forest)$/);
+  if (me) { S.view = "profile"; S.ptab = me[1]; }
+  else if (h === "#bank") S.view = "bank";
+  else if (m) { S.view = "course"; try { S.course = decodeURIComponent(m[1]); } catch (_) { S.course = m[1]; } }
+  else if (!h && S.view === "profile") S.ptab = "home";
+  else if (!h && (S.view === "bank" || S.view === "course")) S.view = "browse";
+  if (S.view !== "course") S.course = "";
+}
+function leavePage(){ if (/^#(bank$|course=|me=)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); }
 async function openFromHash(){
   const m = location.hash.match(/^#paper=([\w-]+)$/); if (!m) return;
   if (!S.papers.find(x => x.id === m[1])) {
@@ -983,22 +1253,61 @@ async function sharePaper(id){
   try { await navigator.clipboard.writeText(url); toast("Link copied"); } catch (_) { prompt("Copy this link", url); }
 }
 function saveBlob(b, n){ const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+const libs = {};
+function lib(src, name){
+  if (window[name]) return Promise.resolve();
+  return libs[name] || (libs[name] = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = () => { delete libs[name]; no(); }; document.head.appendChild(sc); }));
+}
+// Draws each PDF page as a picture, so PDFs show inside the viewer on phones too.
+async function showPdfs(){
+  const base = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  for (const el of document.querySelectorAll(".pdf[data-src]")) {
+    const url = el.dataset.src; el.removeAttribute("data-src");
+    try {
+      await lib(base + "pdf.min.js", "pdfjsLib");
+      pdfjsLib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js";
+      // isEvalSupported:false stops a harmful uploaded PDF from running code (a known pdf.js bug).
+      const doc = await pdfjsLib.getDocument({url, isEvalSupported:false}).promise;
+      for (let n = 1; n <= Math.min(doc.numPages, 20) && el.isConnected; n++) {
+        const page = await doc.getPage(n), view = page.getViewport({scale: 1600 / page.getViewport({scale:1}).width});
+        const cv = document.createElement("canvas"); cv.width = view.width; cv.height = view.height;
+        await page.render({canvasContext: cv.getContext("2d"), viewport: view}).promise;
+        const img = new Image(); img.src = cv.toDataURL("image/jpeg", .85); img.alt = "PDF page " + n;
+        if (n === 1) { const a = el.querySelector("p"); if (a && doc.numPages <= 20) a.remove(); }
+        el.appendChild(img);
+      }
+    } catch (_) {}
+  }
+}
+// Tries to download at once, and also shows a button: some phone browsers only allow a save straight from a tap.
+function offerPDF(blob, name){
+  const old = $("#dlink"); if (old) { URL.revokeObjectURL(old.href); old.remove(); }
+  const a = document.createElement("a"); a.id = "dlink"; a.className = "btn p wide"; a.href = URL.createObjectURL(blob); a.download = name; a.textContent = "Save PDF";
+  a.style.cssText = "display:block;text-align:center;line-height:46px;text-decoration:none;margin-bottom:8px";
+  const bar = $("#prac"); if (bar) bar.prepend(a); else document.body.appendChild(a);
+  a.click();
+}
+// Joins all question files (photos and PDFs) into one PDF.
 async function dlPaper(id){
   const p = findPaper(id); if (!p) return; toast("Preparing download...");
   try {
+    await lib("https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js", "PDFLib");
     const r = await sb.storage.from("papers").createSignedUrls(p.file_paths, 600); if (r.error) throw 0;
-    const bl = await Promise.all(r.data.map(u => fetch(u.signedUrl).then(x => x.blob()))), name = (p.course_code + " " + p.exam_type + " " + p.exam_year).replace(/[^\w]+/g, "_");
-    if (bl.every(b => b.type.startsWith("image/"))) {
-      if (!window.jspdf) await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
-      const doc = new window.jspdf.jsPDF({unit:"pt", format:"a4"}), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
-      for (let i = 0; i < bl.length; i++) {
-        const bm = await createImageBitmap(bl[i]), k = Math.min(W / bm.width, H / bm.height), w = bm.width * k, h = bm.height * k;
-        const d = await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(bl[i]); });
-        if (i) doc.addPage(); doc.addImage(d, "JPEG", (W - w) / 2, (H - h) / 2, w, h);
+    const out = await PDFLib.PDFDocument.create();
+    for (let i = 0; i < r.data.length; i++) {
+      const res = await fetch(r.data[i].signedUrl, {cache:"no-store"}); if (!res.ok) throw new Error("file " + (i + 1) + " returned " + res.status);
+      const bytes = await res.arrayBuffer(), path = p.file_paths[i];
+      if (/\.pdf$/i.test(path)) {
+        const src = await PDFLib.PDFDocument.load(bytes);
+        (await out.copyPages(src, src.getPageIndices())).forEach(pg => out.addPage(pg));
+      } else {
+        const im = /\.png$/i.test(path) ? await out.embedPng(bytes) : await out.embedJpg(bytes);
+        const k = Math.min(595 / im.width, 842 / im.height), w = im.width * k, h = im.height * k;
+        out.addPage([595, 842]).drawImage(im, {x:(595 - w) / 2, y:(842 - h) / 2, width:w, height:h});
       }
-      doc.save(name + ".pdf");
-    } else bl.forEach((b, i) => saveBlob(b, name + "_" + (i + 1) + "." + (b.type.includes("pdf") ? "pdf" : "jpg")));
-  } catch (_) { toast("Could not download. Try again."); }
+    }
+    offerPDF(new Blob([await out.save()], {type:"application/pdf"}), (p.course_code + " " + p.exam_type + " " + p.exam_year).replace(/[^\w]+/g, "_") + ".pdf");
+  } catch (x) { toast("Could not make the PDF: " + ((x && x.message) || "check your internet")); }
 }
 function showRep(id){
   const e = $("#rep"); if (!e) return;
@@ -1024,28 +1333,32 @@ function syncAdmin(){
   const t = $("#admtab"); if (t) t.style.display = show ? "" : "none";
   if (!show && S.view === "admin") S.view = "browse";
 }
-addEventListener("hashchange", () => { if (location.hash === "#admin") S.view = "admin"; render(); openFromHash(); if (!/^#paper=/.test(location.hash) && $("#ovh").children.length) { S.pushed = false; closeP(); } });
+addEventListener("hashchange", () => { const was = S.view + S.course + S.ptab; S.routed = true; route(); if (location.hash === "#admin") S.view = "admin"; if (was !== S.view + S.course + S.ptab) swap(render); else render(); openFromHash(); if (!/^#paper=/.test(location.hash) && $("#ovh").children.length) { S.pushed = false; closeP(); } });
 document.addEventListener("click", async e => {
-  const zi = e.target.closest("#files img"); if (zi && zi.closest(".md")) { openZoom(zi.src); return; }
+  const zi = e.target.closest("#files img, #ans img"); if (zi && zi.closest(".md")) { openZoom(zi.src); return; }
   const b = e.target.closest("[data-a]"); if (!b) { if (e.target.id === "ov") closeP(); return; }
   const [a, x, y] = b.dataset.a.split(":");
   if (a === "theme") setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
-  else if (a === "go") { S.view = x; render(); window.scrollTo(0,0); }
-  else if (a === "home") { closeP(); S.view = "browse"; S.course = ""; S.q = ""; S.tri = "All"; S.ex = "All"; S.yr = 0; render(); window.scrollTo(0,0); }
+  else if (a === "bank") location.hash = "#bank";
+  else if (a === "up") { if (S.routed) history.back(); else location.hash = x ? "#" + x : ""; }
+  else if (a === "go") leavePage(), swap(() => { S.view = x; render(); });
+  else if (a === "home") { closeP(); leavePage(); S.view = "browse"; S.course = ""; S.q = ""; S.tri = "All"; S.ex = "All"; S.yr = 0; swap(render); }
   else if (a === "f") { const v = b.dataset.a.split(":")[2]; if (x==="yr") S.yr = Number(v); else S[x] = v; render(); }
   else if (a === "dept") { S.dept = x; S.course = ""; try { localStorage.setItem("onlynotes-dept", x); } catch (_) {} render(); }
   else if (a === "view") openPaper(x === "p", y);
-  else if (a === "course") { S.course = x || ""; render(); if (x) document.getElementById("papers").scrollIntoView(); }
+  else if (a === "course") location.hash = "#course=" + encodeURIComponent(x);
   else if (a === "goto") { const t = document.getElementById(x); if (t) t.scrollIntoView(); }
   else if (a === "rand") { if (!S.papers.length) { toast("No approved papers yet"); return; } openPaper(false, S.papers[Math.floor(Math.random() * S.papers.length)].id); }
   else if (a === "close") closeP();
   else if (a === "ok") review(x, "approved");
   else if (a === "no") review(x, "rejected");
   else if (a === "del") delPaper(x);
-  else if (a === "mins") { $("#mins").value = x; document.querySelectorAll('#prac [data-a^="mins:"]').forEach(c => c.setAttribute("aria-pressed", c === b)); }
+  else if (a === "mins") { $("#hrs").value = Math.floor(x / 60); $("#mins").value = x % 60; document.querySelectorAll('#prac [data-a^="mins:"]').forEach(c => c.setAttribute("aria-pressed", c === b)); }
   else if (a === "psetup") pracSetup(x);
   else if (a === "pcancel") pracIdle({id:x});
   else if (a === "tstart") startT(x);
+  else if (a === "tpause") pauseT(b);
+  else if (a === "tmore") moreT();
   else if (a === "tend") endT(x);
   else if (a === "rmf") { const q = b.dataset.a.split(":"); rmFile(q[1], q[2], Number(q[3])); }
   else if (a === "addf") addFiles(x, y);
@@ -1054,7 +1367,8 @@ document.addEventListener("click", async e => {
   else if (a === "utab") { S.utab = x; uniBody(); }
   else if (a === "uni") setUni(x);
   else if (a === "logout") { await sb.auth.signOut(); await setUser(null); }
-  else if (a === "acct") { S.view = "profile"; render(); window.scrollTo(0, 0); }
+  else if (a === "pf") pfAct(x, y);
+  else if (a === "acct") leavePage(), S.ptab = "home", swap(() => { S.view = "profile"; render(); });
   else if (a === "pm") pmAct(x, y);
   else if (a === "tk") taskAct(x, y);
   else if (a === "solved") markSolved(x);
@@ -1075,18 +1389,21 @@ document.addEventListener("click", async e => {
   else if (a === "vote") vote(x, y);
   else if (a === "dsc") { const q = b.dataset.a.split(":"); delSocial(q[1], q[2], q[3]); }
   else if (a === "upfor") { S.prefill = x; S.view = "upload"; render(); window.scrollTo(0,0); }
-  else if (a === "exclr") { try { localStorage.removeItem("onlynotes-exam"); } catch (_) {} render(); }
+  else if (a === "exform") { S.examOpen = !S.examOpen; render(); }
+  else if (a === "exclr") { saveExams(exams().filter(e => e.id !== x)); render(); }
 });
 document.addEventListener("change", e => {
   if (e.target.dataset.task) tickTask(e.target.dataset.task, e.target.checked);
+  if (e.target.id === "bgf" && e.target.files[0]) setPhoto(e.target.files[0]);
+  if (e.target.id === "ftask") PM.task = e.target.value;
   if (e.target.id === "aun") { S.au = e.target.value; const l = $("#alist"); if (l) l.innerHTML = approvedList(); }
   if (e.target.name === "files" || e.target.name === "answers") { const bx = $(e.target.name === "files" ? "#pv1" : "#pv2"); if (bx) bx.innerHTML = [...e.target.files].map(f => f.type.startsWith("image/") ? `<img src="${URL.createObjectURL(f)}" alt="">` : `<span class="tags"><i>📄 ${esc(f.name)}</i></span>`).join(""); }
   if (e.target.id === "dep") $("#cl").innerHTML = courseList(e.target.value);
   if (e.target.id === "deps") { S.dept = e.target.value; S.course = ""; try { localStorage.setItem("onlynotes-dept", S.dept); } catch (_) {} render(); }
   if (e.target.name === "uni" && e.target.form && (e.target.form.id === "addc" || e.target.form.id === "ed")) { const d = e.target.form.elements.dept; if (d) d.innerHTML = deptOpts(e.target.value, ""); }
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") { if ($("#focus")) closeFocus(); else closeP(); } });
-document.addEventListener("input", e => { if (e.target.id === "aqs") { S.aq = e.target.value; const l = $("#alist"); if (l) l.innerHTML = approvedList(); } if (e.target.id === "q") { S.q = e.target.value; $("#res").innerHTML = results(); textSearch(); } if (e.target.id === "uq") uniBody(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if ($("#flip")) closeFlip(); else if ($("#focus")) closeFocus(); else closeP(); } });
+document.addEventListener("input", e => { if (e.target.id === "aqs") { S.aq = e.target.value; const l = $("#alist"); if (l) l.innerHTML = approvedList(); } if (e.target.id === "q") { S.q = e.target.value; $("#res").innerHTML = results(); textSearch(); } if (e.target.id === "uq") uniBody(); if (e.target.id === "bq") { S.bq = e.target.value; $("#bres").innerHTML = cgrid(); } });
 document.addEventListener("submit", async e => {
   e.preventDefault();
   if (e.target.id === "up") submitUpload(e.target);
@@ -1109,6 +1426,7 @@ document.addEventListener("submit", async e => {
 
 setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
 if (location.hash === "#admin") S.view = "admin";
+route();
 render();
 if (PM.running) { PM.iv = setInterval(pmTick, 1000); pmTick(); }
 // ====== Google sign-in: paste your Google Web Client ID (ends with .apps.googleusercontent.com) ======
