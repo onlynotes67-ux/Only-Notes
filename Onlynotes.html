@@ -18,8 +18,8 @@
 <meta name="twitter:description" content="Browse past papers by university and department, practise with a timer, then check the answers.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap">
 <style>
-:root{--bg:#0A0A0A;--card:#161616;--cardb:#262626;--ink:#fff;--muted:#9A9A9A;--accent:#14B8A6;--nav:#111;--hdr:rgba(10,10,10,.88);--code:#5EEAD4;--tabon:#0F3D3A;--tabink:#5EEAD4;--hover:#3a3a3a;--tagbg:#262626;--tagink:#ddd;--sk1:#161616;--sk2:#222;--toastbg:#fff;--toastink:#111;--logo-ink:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-:root[data-theme="light"]{--bg:#FFFFFF;--card:#F4F5F7;--cardb:#E3E6EB;--ink:#0A0A0A;--muted:#5F6672;--accent:#0D9488;--nav:#fff;--hdr:rgba(255,255,255,.92);--code:#0F766E;--tabon:#CCFBF1;--tabink:#0F766E;--hover:#C4CAD3;--tagbg:#E8EAEE;--tagink:#374151;--sk1:#EEF0F3;--sk2:#E2E5EA;--toastbg:#0A0A0A;--toastink:#fff;--logo-ink:#0A0A0A;color-scheme:light}
+:root{--bg:#0A0A0A;--card:#161616;--cardb:#262626;--ink:#fff;--muted:#9A9A9A;--accent:#2A8CF6;--nav:#111;--hdr:rgba(10,10,10,.88);--code:#5AA9FF;--tabon:#0F2A4D;--tabink:#5AA9FF;--hover:#3a3a3a;--tagbg:#262626;--tagink:#ddd;--sk1:#161616;--sk2:#222;--toastbg:#fff;--toastink:#111;--logo-ink:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="light"]{--bg:#FFFFFF;--card:#F4F5F7;--cardb:#E3E6EB;--ink:#0A0A0A;--muted:#5F6672;--accent:#1560E6;--nav:#fff;--hdr:rgba(255,255,255,.92);--code:#1560E6;--tabon:#DBEAFE;--tabink:#1560E6;--hover:#C4CAD3;--tagbg:#E8EAEE;--tagink:#374151;--sk1:#EEF0F3;--sk2:#E2E5EA;--toastbg:#0A0A0A;--toastink:#fff;--logo-ink:#0A0A0A;color-scheme:light}
 .lt{stroke:var(--logo-ink)}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 *{box-sizing:border-box}
@@ -58,7 +58,7 @@ h2{font-size:19px;margin:28px 0 12px;font-weight:800}
 .chip{flex:none;min-height:44px;border-radius:99px;border:1px solid var(--cardb);background:var(--card);color:var(--ink);padding:0 18px;font:700 14px inherit;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--c,var(--accent));border-color:var(--c,var(--accent));color:#0A0A0A}
 .btn{min-height:48px;border-radius:99px;border:1px solid var(--cardb);background:var(--card);color:var(--ink);padding:0 22px;font:700 15px inherit;cursor:pointer}
-.btn.p{background:#0F766E;border:1px solid var(--accent);color:#fff}
+.btn.p{background:#1560E6;border:1px solid var(--accent);color:#fff}
 .btn.g{background:#10B981;border:0;color:#04251a}.btn.r{background:#EF4444;border:0;color:#fff}.btn:disabled{opacity:.55;cursor:wait}
 .list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));margin-top:10px}
 .cr{display:flex;gap:14px;align-items:center;border:1px solid var(--cardb);background:var(--card);border-radius:22px;padding:14px;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;transition:transform .2s,border-color .2s}
@@ -150,6 +150,32 @@ button{-webkit-tap-highlight-color:transparent}
 .line{position:relative;height:22px;background:var(--tagbg);border-radius:6px;margin-top:6px}.line i{position:absolute;top:0;bottom:0;min-width:3px;background:var(--accent)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;margin-top:10px}.cal span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:13px;position:relative}.cal em{position:relative;font-style:normal}.cal span::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--card)}
 .chart{display:flex;gap:6px;align-items:flex-end;height:130px;margin-top:12px}.chart div{flex:1;text-align:center;font-size:11px;color:var(--muted)}.chart i{display:block;background:var(--accent);border-radius:6px;min-height:3px}
+.cal button{aspect-ratio:1;border-radius:12px;border:1px solid var(--cardb);background:var(--card);color:inherit;font:inherit;cursor:pointer;padding:0}.cal button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.cal small{display:block;color:var(--accent);line-height:.6}
+.scene{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(#60a5fa,#dbeafe 70%);color:#0a0a0a;text-align:center;padding-top:14px;margin-top:16px}.scene svg{display:block}.hill{background:#4d7c0f;color:#fff;padding:12px 16px}
+.suns{display:flex;justify-content:center;gap:14px;min-height:76px;margin-top:8px}.suns button{width:72px;height:72px;border-radius:50%;border:4px solid #fde68a;background:#facc15;color:#422006;font:inherit;font-weight:800;cursor:pointer}
+/* bold button text (the old "font: ... inherit" shorthand was invalid, so browsers ignored it) */
+.btn,.chip,.fbtns button,.fti,.gbtn{font-family:inherit;font-weight:600}
+.btn{font-size:15px}.chip,.fti{font-size:14px}.fbtns button{font-size:16px}.fbar button{font-family:inherit;font-size:12px;font-weight:600}
+.sumr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}.sumr b{display:block;font-size:22px;color:var(--code)}.sumr span{font-size:11px;color:var(--muted)}
+.qa{margin-top:14px}.qa .opts{display:none;margin-top:10px}.qa.open .opts{display:block}.qrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.qrow select{min-height:44px;border-radius:99px;background:var(--card);color:var(--ink);border:1px solid var(--cardb);padding:0 12px;max-width:150px;font:inherit}
+.pm{background:none;border:0;font-size:24px;min-width:40px;min-height:44px;cursor:pointer;filter:grayscale(1);opacity:.45;padding:0}.pm.on{filter:none;opacity:1}
+.tc{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--cardb);border-radius:16px;padding:12px;margin-top:8px}.tc input{appearance:none;flex:none;width:28px;height:28px;margin:0;border-radius:50%;border:3px solid var(--p);cursor:pointer}.tc input:checked{background:var(--p)}
+.pop{position:fixed;inset:0;z-index:57;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px}.pop>div{background:var(--bg);border:1px solid var(--cardb);border-radius:24px;padding:18px;width:100%;max-width:380px;max-height:90dvh;overflow:auto;text-align:center}
+.flags{display:grid;grid-template-columns:1fr 1fr;gap:16px}.flags button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}.flags i{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 6px;border-radius:50%;background:var(--p);font-style:normal;font-size:28px}
+.rec{display:grid;grid-template-columns:64px 1fr;font-size:11px;color:var(--muted);align-items:center}.rec .line{margin:0;border-radius:0;height:30px;border-bottom:1px solid var(--cardb);background:repeating-linear-gradient(90deg,var(--cardb) 0 1px,transparent 1px 16.666%)}
+.hrs{display:grid;grid-template-columns:repeat(6,1fr)}
+.gchart{display:grid;grid-template-columns:28px 1fr;gap:6px;margin-top:16px;font-size:11px;color:var(--muted)}.yax{display:flex;flex-direction:column;justify-content:space-between;height:160px}.plot{display:flex;gap:10px;align-items:flex-end;height:160px;border-bottom:1px solid var(--cardb);background:linear-gradient(var(--cardb),var(--cardb)) top/100% 1px no-repeat,linear-gradient(var(--cardb),var(--cardb)) center/100% 1px no-repeat}.plot i{flex:1;background:var(--accent);border-radius:6px 6px 0 0}.xax{grid-column:2;display:flex;gap:10px;text-align:center}.xax span{flex:1}
+.cal span.sub::before{display:none}
+.fs2{position:relative;margin-top:16px;border-radius:28px;overflow:hidden}.fs2>svg{display:block;width:100%}
+.orb{position:absolute;width:62px;height:62px;border-radius:50%;border:3px solid #fff8;background:radial-gradient(circle at 35% 30%,#fffbe6,#fde047 45%,#f59e0b);box-shadow:0 0 22px 8px #fde04788;color:#713f12;font:800 14px/1 inherit;font-family:inherit;cursor:pointer;animation:bob 3.2s ease-in-out infinite;transition:left .7s ease-in,top .7s ease-in,transform .7s ease-in,opacity .7s ease-in}
+.orb.go{animation:none;transform:scale(.15);opacity:.2}@keyframes bob{50%{translate:6px -10px}}
+.cloud{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(30px)}}
+.crown{transform-origin:200px 330px;animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{rotate:-1deg}to{rotate:1deg}}
+.grew .tree{animation:pop .8s ease}.tree{transform-origin:200px 350px}@keyframes pop{40%{scale:1.08}}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:12px}.stages div{border:1px solid var(--cardb);border-radius:12px;padding:8px 2px;color:var(--muted)}.stages div.on{border-color:var(--accent);color:var(--ink)}.stages b{display:block;font-size:20px}
+.orb{width:68px;height:84px;border:0;border-radius:0;background:none;box-shadow:none;padding:0;display:grid;justify-items:center;align-content:start;gap:0}.orb svg{width:62px;height:62px;filter:drop-shadow(0 0 8px #fde047)}
+.orb b{margin-top:-4px;background:#fff;color:#9a3412;border-radius:99px;padding:3px 9px;font:800 13px/1.2 system-ui,sans-serif;box-shadow:0 2px 6px #0004}
+.rays{transform-origin:330px 74px;animation:spin 40s linear infinite}@keyframes spin{to{rotate:360deg}}
 </style>
 <script>try{if(localStorage.getItem("onlynotes-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 </head>
@@ -305,7 +331,7 @@ function courseOpts(dep){
 function card(p, pend, showU){
   const known = cof(p), c = known || {title:""}, n = p.file_paths.length, x = EX[p.exam_type] || ["#64748B","📄"];
   const ans = p.answer_paths && p.answer_paths.length;
-  return `<button class="cr" data-a="view:${pend?"p":"a"}:${p.id}"><span class="ct" style="background:${x[0]}">${x[1]}</span><span style="min-width:0"><span class="code">${esc(p.course_code)}</span><b>${esc(c.title)}</b><span class="tags"><i style="background:${TR[p.trimester]||"#5EEAD4"};color:#0A0A0A">${termLabel(p)} ${p.exam_year}</i><i style="background:${x[0]};color:#0A0A0A">${esc(p.exam_type)}</i><i>${n} file${n>1?"s":""}</i>${ans?'<i style="background:#FBBF24;color:#0A0A0A">answers</i>':""}${p.practice_count?`<i>🔥 ${p.practice_count}</i>`:""}${bms().includes(p.id)?"<i>⭐</i>":""}${S.q.trim() && S.hits && S.hits.has(p.id) ? "<i>📝 text match</i>" : ""}${pend&&!known?'<i style="background:#FBBF24;color:#0A0A0A">custom course</i>':""}${pend||showU?`<i>${esc(U(p))}</i>`:""}</span></span></button>`;
+  return `<button class="cr" data-a="view:${pend?"p":"a"}:${p.id}"><span class="ct" style="background:${x[0]}">${x[1]}</span><span style="min-width:0"><span class="code">${esc(p.course_code)}</span><b>${esc(c.title)}</b><span class="tags"><i style="background:${TR[p.trimester]||"#7EB6FF"};color:#0A0A0A">${termLabel(p)} ${p.exam_year}</i><i style="background:${x[0]};color:#0A0A0A">${esc(p.exam_type)}</i><i>${n} file${n>1?"s":""}</i>${ans?'<i style="background:#FBBF24;color:#0A0A0A">answers</i>':""}${p.practice_count?`<i>🔥 ${p.practice_count}</i>`:""}${bms().includes(p.id)?"<i>⭐</i>":""}${S.q.trim() && S.hits && S.hits.has(p.id) ? "<i>📝 text match</i>" : ""}${pend&&!known?'<i style="background:#FBBF24;color:#0A0A0A">custom course</i>':""}${pend||showU?`<i>${esc(U(p))}</i>`:""}</span></span></button>`;
 }
 function cgrid(){
   const cm = cmap(), cnt = {}, dp = {};
@@ -735,43 +761,37 @@ if ("serviceWorker" in navigator) addEventListener("load", () => navigator.servi
 
 S.sort = "Newest first";
 const N = n => S.lang === "bn" ? bd(n) : String(n), L = (e, b) => S.lang === "bn" ? b : e;
-const LV = [0, 50, 150, 300, 600, 1000], LN = [["Seed","বীজ"],["Sprout","চারা"],["Sapling","ছোট গাছ"],["Young tree","তরুণ গাছ"],["Big tree","বড় গাছ"],["Fruit tree","ফলের গাছ"]];
+const LV = [0, 150, 250, 500], LN = [["Sprout","চারা"],["Branches","ডালপালা"],["Leafy tree","পাতাভরা গাছ"],["Fruit tree","ফলের গাছ"]];
 function fm(m){ return m >= 60 ? N(Math.floor(m / 60)) + L("h ", "ঘ ") + N(m % 60) + L("m", "মি") : N(m) + L(" min", " মিনিট"); }
 function pts(){ try { return +localStorage.getItem("onlynotes-pts") || 0; } catch (_) { return 0; } }
 function lvOf(v){ let l = 0; LV.forEach((x, i) => { if (v >= x) l = i; }); return l; }
-function addPts(n){ if (!n) return; const a = lvOf(pts()); try { localStorage.setItem("onlynotes-pts", String(pts() + n)); } catch (_) {} if (lvOf(pts()) > a) setTimeout(() => toast("🌳 " + L("Your tree grew!", "আপনার গাছ বড় হয়েছে!")), 1500); }
-function logUpload(){ try { localStorage.setItem("onlynotes-up", String((+localStorage.getItem("onlynotes-up") || 0) + 1)); } catch (_) {} addPts(20); toast("+20 " + L("points for uploading", "আপলোডের জন্য পয়েন্ট")); }
+function jget(k, d){ try { return JSON.parse(localStorage.getItem("onlynotes-" + k)) || d; } catch (_) { return d; } }
+function addPts(p, n){
+  if (!p) return;
+  const o = {id:Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t:Date.now(), p, n:n || "Activity"};
+  try { localStorage.setItem("onlynotes-suns", JSON.stringify([...jget("suns", []), o].slice(-60))); localStorage.setItem("onlynotes-sunlog", JSON.stringify([...jget("sunlog", []), o].slice(-40))); } catch (_) {}
+}
+function logUpload(){ try { localStorage.setItem("onlynotes-up", String((+localStorage.getItem("onlynotes-up") || 0) + 1)); } catch (_) {} addPts(20, "Uploaded a paper"); toast("+20 " + L("points for uploading", "আপলোডের জন্য পয়েন্ট")); }
 function markSolved(id){
   const h = hist(); let e = null; for (let i = h.length - 1; i >= 0; i--) if (h[i].id === id) { e = h[i]; break; }
   if (!e || e.s) { toast(L("Already marked", "আগেই চিহ্নিত করা হয়েছে")); return; }
-  e.s = 1; if (e.p > 0) { e.p += 15; addPts(15); }
+  e.s = 1; if (e.p > 0) { e.p += 15; addPts(15, "Solved a question"); }
   try { localStorage.setItem("onlynotes-hist", JSON.stringify(h)); } catch (_) {}
   const b = document.querySelector('[data-a="solved:' + id + '"]'); if (b) b.outerHTML = `<span class="tags"><i style="background:#10B981;color:#04251a">✅ ${L("Solved", "সমাধান হয়েছে")}</i></span>`;
-  toast(e.p > 15 ? "+15 " + L("points", "পয়েন্ট") : L("Marked as solved", "সমাধান হয়েছে বলে চিহ্নিত"));
-}
-function treeSvg(lv){
-  let b = "";
-  if (lv === 0) b = '<ellipse cx="100" cy="178" rx="9" ry="6" fill="#8B5A2B"/>';
-  else if (lv === 1) b = '<path d="M100 184V148" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/><ellipse cx="86" cy="148" rx="15" ry="8" fill="#22c55e" transform="rotate(-25 86 148)"/><ellipse cx="114" cy="142" rx="15" ry="8" fill="#16a34a" transform="rotate(25 114 142)"/>';
-  else {
-    const h = [0,0,34,52,66,74][lv], r = [0,0,20,28,34,38][lv], cy = 184 - h, c = (x, y, rr, f) => `<circle cx="${x}" cy="${y}" r="${rr}" fill="${f}"/>`;
-    b = `<rect x="${lv > 3 ? 91 : 94}" y="${cy}" width="${lv > 3 ? 18 : 12}" height="${h}" rx="4" fill="#8B5A2B"/>` + c(100 - r * .75, cy + r * .15, r * .72, "#16a34a") + c(100 + r * .75, cy + r * .15, r * .72, "#16a34a") + c(100, cy - r * .3, r, "#22c55e") + (lv > 3 ? c(100, cy - r * .85, r * .7, "#4ade80") : "");
-    if (lv === 5) b += [[84, cy - 4], [120, cy - 12], [100, cy + 14], [128, cy + 12], [76, cy - 18]].map(q => c(q[0], q[1], 4.5, "#ef4444")).join("");
-  }
-  return `<svg viewBox="0 0 200 200" width="100%" role="img" aria-label="Tree level ${lv}"><ellipse cx="100" cy="188" rx="70" ry="8" fill="#5b3a1e" opacity=".45"/>${b}</svg>`;
+  toast(e.p > 15 ? "+15 " + L("g sunlight", "গ্রাম রোদ") : L("Marked as solved", "সমাধান হয়েছে বলে চিহ্নিত"));
 }
 // ---- Study timer: presets, custom/exam, unlimited, tasks, focus page ----
 const PRESETS = {"15":[15,3], "25":[25,5], "50":[50,10], custom:[180,10], free:[0,5]};
 try { const c = JSON.parse(localStorage.getItem("onlynotes-pomo-custom")); if (c && c[0] >= 1 && c[1] >= 1) PRESETS.custom = c; } catch (_) {}
 function pomo(){ try { return JSON.parse(localStorage.getItem("onlynotes-pomo")) || []; } catch (_) { return []; } }
 function tasks(){ try { return JSON.parse(localStorage.getItem("onlynotes-tasks")) || []; } catch (_) { return []; } }
-function saveTasks(a){ try { localStorage.setItem("onlynotes-tasks", JSON.stringify(a)); } catch (_) {} }
+function saveTasks(a){ setTimeout(() => { if (S.view === "profile") render(); }); try { localStorage.setItem("onlynotes-tasks", JSON.stringify(a)); } catch (_) {} }
 function curTask(){ return tasks().find(t => t.id === PM.task); }
 function logPomo(m, p){
-  const a = pomo(); a.push({t:Date.now(), m, p, k:(curTask() || {}).title});
+  const a = pomo(); a.push({t:Date.now(), m, p, k:(t => t && (t.course ? t.course + ": " : "") + t.title)(curTask())});
   try { localStorage.setItem("onlynotes-pomo", JSON.stringify(a.slice(-3000))); } catch (_) {}
   const l = tasks(), t = l.find(x => x.id === PM.task); if (t) { t.min = (t.min || 0) + m; saveTasks(l); }
-  if (p) addPts(p);
+  if (p) addPts(p, "Focus session");
 }
 const PM = {preset:"25", mode:"focus", running:false, end:0, round:1, iv:null, total:1500, left:1500, task:""};
 function pmDur(mode){ const f = PRESETS[PM.preset]; return (mode === "focus" ? f[0] : mode === "short" ? f[1] : f[1] * 3) * 60; }
@@ -809,10 +829,68 @@ function pomoInner(){
   <div style="text-align:center"><div class="sub pm-label" style="font-weight:700"></div>
   <div class="pm-time" role="timer" style="font-size:54px;font-weight:800;line-height:1.1;margin:6px 0"></div>${locked() ? `<p class="sub">Strict Mode is on</p><div class="acts" style="justify-content:center"><button class="btn p" data-a="pm:open">Open timer</button><button class="btn" data-a="pm:stop">Stop</button></div>` : pmButtons()}</div>`;
 }
+const todayKey = () => dk(Date.now());
+function taskList(kind){
+  const t = tasks(), d = todayKey();
+  if (kind === "done") return t.filter(x => x.done);
+  const open = t.filter(x => !x.done);
+  if (kind === "today") return open.filter(x => x.due && x.due <= d);
+  if (kind === "planned") return open.filter(x => x.due && x.due > d).sort((a, b) => a.due.localeCompare(b.due));
+  if (kind === "cal") return t.filter(x => x.due === (S.cd || d));
+  return open;
+}
+function taskCalendar(){
+  const [a, b] = span("m", S.cm || 0), first = new Date(a), n = Math.round((b - a) / 864e5), all = tasks();
+  let c = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(d => `<span class="sub">${d}</span>`).join("") + "<div></div>".repeat((first.getDay() + 6) % 7);
+  for (let i = 1; i <= n; i++) {
+    const d = new Date(first); d.setDate(i); const k = dk(d), m = all.filter(x => x.due === k && !x.done).length;
+    c += `<button data-a="pf:cd:${k}" aria-pressed="${(S.cd || todayKey()) === k}">${i}<small>${m ? "•" : " "}</small></button>`;
+  }
+  return `<div class="prow" style="margin-top:10px"><button class="icb" data-a="pf:cm:-1" aria-label="Previous month">‹</button><b>${first.toLocaleDateString("en-GB", {month:"long", year:"numeric"})}</b><button class="icb" data-a="pf:cm:1" aria-label="Next month">›</button></div><div class="cal">${c}</div>`;
+}
+const PRI = [["No priority","#9ca3af"],["Low priority","#22c55e"],["Medium priority","#f59e0b"],["High priority","#ef4444"]];
+const addDays = (key, n) => { const d = new Date(key + "T12:00:00"); d.setDate(d.getDate() + n); return dk(d); };
+const niceDate = k => k === todayKey() ? "Today" : k === addDays(todayKey(), 1) ? "Tomorrow" : new Date(k + "T12:00:00").toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short", year:"numeric"});
+const hm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+// The task being typed. It gets a fresh default date on each page.
+function draft(){
+  const k = S.tf || "open", key = k + (S.cd || "");
+  if (!S.draft || S.draft.key !== key) S.draft = {key, title:"", est:0, pri:0, course:"", rep:"", due:k === "today" ? todayKey() : k === "planned" ? addDays(todayKey(), 1) : k === "cal" ? S.cd || todayKey() : ""};
+  return S.draft;
+}
+function taskCard(t){
+  const p = Math.round((t.min || 0) / 25 * 10) / 10, late = t.due && t.due < todayKey() && !t.done;
+  const info = [t.est ? "🍅 " + p + " / " + t.est : p ? "🍅 " + p : "", t.due ? `<span${late ? ' style="color:#ef4444"' : ""}>📅 ${niceDate(t.due)}</span>` : "", t.rep ? "🔁 " + esc(t.rep) : "", esc(t.course || "")].filter(Boolean).join(" · ");
+  return `<div class="tc" style="--p:${PRI[t.pri || 0][1]}"><input type="checkbox" data-task="${esc(t.id)}" aria-label="Done"${t.done ? " checked" : ""}><span class="tname${t.done ? " done" : ""}">${esc(t.title)}<div class="sub">${info}</div></span>${t.done ? "" : `<button class="icb" data-a="tk:go:${esc(t.id)}" aria-label="Start timer">▶</button>`}<button class="icb" data-a="tk:del:${esc(t.id)}" aria-label="Delete task">✕</button></div>`;
+}
+function popup(){
+  const d = draft();
+  if (S.pop === "pri") return `<div class="pop" data-a="tk:pop"><div data-a="tk:stay"><div class="flags">${[3,2,1,0].map(n => `<button data-a="tk:pri:${n}" style="--p:${PRI[n][1]}"><i>🚩</i>${PRI[n][0]}</button>`).join("")}</div></div></div>`;
+  if (S.pop !== "date") return "";
+  const [a, b] = span("m", S.dm || 0), first = new Date(a), n = Math.round((b - a) / 864e5);
+  let c = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(x => `<span class="sub">${x}</span>`).join("") + "<div></div>".repeat((first.getDay() + 6) % 7);
+  for (let i = 1; i <= n; i++) { const x = new Date(first); x.setDate(i); c += `<button data-a="tk:due:${dk(x)}" aria-pressed="${d.due === dk(x)}">${i}</button>`; }
+  const quick = [["Today", todayKey()], ["Tomorrow", addDays(todayKey(), 1)], ["In 7 days", addDays(todayKey(), 7)], ["Someday", ""]];
+  return `<div class="pop" data-a="tk:pop"><div data-a="tk:stay"><b>Due date</b><div class="chips" style="flex-wrap:wrap;justify-content:center">${quick.map(([l, v]) => `<button class="chip" data-a="tk:due:${v}" aria-pressed="${d.due === v}">${l}</button>`).join("")}</div>
+  <div class="prow"><button class="icb" data-a="tk:dm:-1" aria-label="Previous month">‹</button><b>${first.toLocaleDateString("en-GB", {month:"long", year:"numeric"})}</b><button class="icb" data-a="tk:dm:1" aria-label="Next month">›</button></div><div class="cal">${c}</div>
+  <p class="sub">Repeat</p><div class="chips" style="justify-content:center">${[["","Never"],["daily","Daily"],["weekly","Weekly"]].map(([v, l]) => `<button class="chip" data-a="tk:rep:${v}" aria-pressed="${d.rep === v}">${l}</button>`).join("")}</div><button class="btn p" data-a="tk:pop">Done</button></div></div>`;
+}
 function tasksInner(){
-  const l = tasks().filter(t => !!t.done === (S.tf === "done"));
-  return `<b>📝 ${L("Tasks", "কাজ")}</b><form id="tkf" style="display:flex;gap:8px;margin-top:10px"><input name="title" class="search" style="padding-left:18px;min-width:0" maxlength="80" placeholder="${L("What will you study?", "কী পড়বেন?")}" aria-label="${L("New task", "নতুন কাজ")}" required><button class="btn p" type="submit">${L("Add", "যোগ")}</button></form>
-  ${l.length ? l.map(t => `<div class="task"><input type="checkbox" data-task="${t.id}" aria-label="${L("Done", "সম্পন্ন")}"${t.done ? " checked" : ""}><span class="tname${t.done ? " done" : ""}">${esc(t.title)}<small class="sub">${t.min ? " · " + fm(t.min) : ""}</small></span>${t.done ? "" : `<button class="icb" data-a="tk:go:${t.id}" aria-label="${L("Start timer for this task", "এই কাজের টাইমার শুরু")}">▶</button>`}<button class="icb" data-a="tk:del:${t.id}" aria-label="${L("Delete task", "কাজ মুছুন")}">✕</button></div>`).join("") : `<p class="sub">${L("Add a task, then tap ▶ to time it.", "কাজ যোগ করুন, তারপর ▶ চাপুন।")}</p>`}`;
+  const k = S.tf || "open", d = draft(), all = tasks(), start = span("d", 0)[0];
+  const open = k === "done" ? [] : taskList(k).filter(t => !t.done);
+  const done = all.filter(t => t.done && (k === "done" || k === "open" || (k === "today" && t.at >= start) || (k === "cal" && t.due === (S.cd || todayKey()))));
+  const spent = k === "today" ? sum(between(sess(), start, Date.now() + 1)) : [...open, ...done].reduce((a, t) => a + (t.min || 0), 0);
+  const box = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
+  const stars = Array.from({length:Math.max(5, d.est)}, (_, i) => `<button type="button" class="pm${i < d.est ? " on" : ""}" data-a="tk:est:${i + 1}" aria-label="${i + 1} Pomodoros">🍅</button>`).join("");
+  return `<div class="panel"><div class="sumr">${box(hm(open.reduce((a, t) => a + (t.est || 0) * 25, 0)), "Estimated time")}${box(open.length, "Tasks left")}${box(hm(spent), "Time spent")}${box(done.length, "Completed")}</div></div>
+  ${k === "cal" ? taskCalendar() : ""}
+  ${k === "done" ? "" : `<form id="tkf" class="qa${S.addOpen ? " open" : ""}"><input name="title" class="search" style="padding-left:20px" maxlength="80" autocomplete="off" placeholder="＋ Add a task…" aria-label="New task" value="${esc(d.title)}" required>
+  <div class="opts"><div class="sub">Estimated Pomodoros</div><div class="qrow" style="gap:2px">${stars}<button type="button" class="chip" data-a="tk:est:${Math.min(20, Math.max(5, d.est) + 1)}" aria-label="More">+</button></div>
+  <div class="qrow"><button type="button" class="chip" data-a="tk:pop:date">📅 ${d.due ? niceDate(d.due) : "Someday"}${d.rep ? " 🔁" : ""}</button><button type="button" class="chip" data-a="tk:pop:pri" style="border-color:${PRI[d.pri][1]}">🚩 ${PRI[d.pri][0]}</button>
+  <select id="tcourse" aria-label="Course tag"><option value="">No course</option>${[...new Set(S.courses.map(c => c.code))].map(c => `<option${c === d.course ? " selected" : ""}>${esc(c)}</option>`).join("")}</select><button class="btn p" type="submit">Done</button></div></div></form>`}
+  ${open.map(taskCard).join("") || (k === "done" ? "" : '<p class="sub">No tasks here.</p>')}
+  ${done.length && k !== "done" ? `<div class="acts" style="justify-content:center"><button class="chip" data-a="tk:showdone">${S.hideDone ? "Show" : "Hide"} completed tasks</button></div>` : ""}
+  ${k === "done" || !S.hideDone ? done.map(taskCard).join("") : ""}${k === "done" && !done.length ? '<p class="sub">Nothing completed yet.</p>' : ""}${popup()}`;
 }
 // Backgrounds to choose from, plus the student's own photo.
 const BGS = {forest:["Forest","linear-gradient(170deg,#0b1f17,#14432a 55%,#7a3410)"], night:["Night","linear-gradient(#050816,#1e1b4b)"], ocean:["Ocean","linear-gradient(#031926,#0e7490)"], sunset:["Sunset","linear-gradient(#2a0a3d,#c2410c)"], black:["Black","#000"]};
@@ -961,10 +1039,10 @@ function pmDone(){
   pmStop();
   try { if (navigator.vibrate) navigator.vibrate([300, 100, 300]); } catch (_) {}
   if (wasFocus) {
-    const earned = pomo().filter(x => dk(x.t) === dk(Date.now()) && x.p > 0).length;
-    const p = earned < 6 && m >= 1 ? Math.max(1, Math.min(10, Math.floor(m / 5))) : 0;
+    const earned = pomo().filter(x => dk(x.t) === dk(Date.now())).reduce((a, x) => a + (x.p || 0), 0);
+    const p = Math.max(0, Math.min(m, 200 - earned)); // 1g per minute, up to 200g a day
     if (m >= 1) logPomo(m, p);
-    toast(L("Focus session done!", "ফোকাস সেশন শেষ!") + (p ? " +" + N(p) + " " + L("points", "পয়েন্ট") : ""));
+    toast(L("Focus session done!", "ফোকাস সেশন শেষ!") + (p ? " +" + N(p) + " " + L("g sunlight", "গ্রাম রোদ") : ""));
   } else toast(L("Break is over. Ready to focus?", "বিরতি শেষ। আবার মনোযোগ দিন?"));
   pmNext(); pmRefresh();
 }
@@ -995,12 +1073,29 @@ function setCustom(form){
   PRESETS.custom = [f, b]; try { localStorage.setItem("onlynotes-pomo-custom", JSON.stringify([f, b])); } catch (_) {}
   pmSetPreset("custom");
 }
-function addTask(form){
-  const title = form.elements.title.value.trim().slice(0, 80); if (!title) return;
-  saveTasks([...tasks(), {id:Date.now().toString(36), title, done:false, min:0}]); pmRefresh();
+function addTask(){
+  const d = draft(), title = d.title.trim().slice(0, 80); if (!title) return;
+  const {key, ...t} = d; S.draft = null; S.addOpen = false;
+  saveTasks([...tasks(), {...t, title, id:Date.now().toString(36), done:false, min:0, due:t.due || (t.rep ? todayKey() : "")}]); pmRefresh();
 }
-function tickTask(id, done){ const l = tasks(), t = l.find(x => x.id === id); if (t) { t.done = done; t.at = done ? Date.now() : 0; saveTasks(l); pmRefresh(); } }
+function tickTask(id, done){ const l = tasks(), t = l.find(x => x.id === id); if (t) { t.done = done; t.at = done ? Date.now() : 0;
+    if (done && !t.sun && l.filter(x => x.sun === dk(Date.now())).length < 10) { t.sun = dk(Date.now()); addPts(5, "Completed a task"); }
+    // A repeating task leaves a fresh copy for its next date, only once.
+    if (done && t.rep && !t.spawned) { const step = t.rep === "weekly" ? 7 : 1; let next = addDays(t.due || todayKey(), step); while (next <= todayKey()) next = addDays(next, step); t.spawned = true; l.push({...t, id:Date.now().toString(36), done:false, at:0, min:0, spawned:false, due:next}); toast("Next one: " + niceDate(next)); }
+    saveTasks(l); pmRefresh(); } }
 function taskAct(x, id){
+  if (["pop","stay","est","pri","due","dm","rep","showdone"].includes(x)) {
+    const d = draft(); S.addOpen = true;
+    if (x === "stay") return;
+    if (x === "pop") { S.pop = id || ""; S.dm = 0; }
+    else if (x === "est") d.est = d.est === +id ? 0 : +id;
+    else if (x === "pri") { d.pri = +id; S.pop = ""; }
+    else if (x === "due") d.due = id || "";
+    else if (x === "dm") S.dm = (S.dm || 0) + +id;
+    else if (x === "rep") { d.rep = id || ""; if (d.rep && !d.due) d.due = todayKey(); }
+    else S.hideDone = !S.hideDone;
+    pmRefresh(); return;
+  }
   if (locked()) { openFocus(); return; }
   if (x === "del") { saveTasks(tasks().filter(t => t.id !== id)); if (PM.task === id) PM.task = ""; pmRefresh(); return; }
   if (PM.task !== id || PM.mode !== "focus") { pmSaveElapsed(); PM.task = id; PM.mode = "focus"; pmReset(); }
@@ -1043,11 +1138,18 @@ function statsPage(){
   const hrs = l => (sum(l) / 60).toFixed(1), cnt = u => done.filter(t => t.at >= span(u, 0)[0]).length;
   const bars = [-6,-5,-4,-3,-2,-1,0].map(o => { const [a, b] = span(unit, o), d = new Date(a); return {m:sum(between(all, a, b)), n: unit === "y" ? d.getFullYear() : unit === "m" ? d.toLocaleDateString("en-GB", {month:"short"}) : day(a)}; });
   const mx = Math.max(1, ...bars.map(x => x.m));
+  // Monthly goal figures for the month shown in the calendar.
+  const [ma, mb] = span("m", S.mo || 0), byDay = {};
+  between(all, ma, mb).forEach(x => { const k = dk(x.t); byDay[k] = (byDay[k] || 0) + x.m; });
+  const mins = Object.values(byDay), met = mins.filter(m => m >= goal() * 60).length;
+  const rate = Math.round(sum(between(all, ma, mb)) / (goal() * 60 * Math.round((mb - ma) / 864e5)) * 100);
+  const top = Math.max(2, Math.ceil(mx / 60 / 2) * 2), used = bars.filter(x => x.m);
+  const records = [0,-1,-2,-3,-4,-5,-6].map(o => { const [a, b] = span("d", o); return `<span>${o ? day(a) : "Today"}</span>${dayLine(between(all, a, b)).split("</div>")[0]}</div>`; }).join("");
   return `<div class="panel">${three([[hrs(all), "Total focus (h)"], [hrs(between(all, span("w",0)[0], now)), "This week (h)"], [hrs(between(all, span("d",0)[0], now)), "Today (h)"]])}</div>
-  <div class="panel">${three([[done.length, "Tasks completed"], [cnt("w"), "This week"], [cnt("d"), "Today"]])}</div>
-  <div class="panel"><b>Study records</b>${[0,-1,-2,-3,-4,-5,-6].map(o => { const [a, b] = span("d", o); return `<div class="sub" style="margin-top:10px">${o ? day(a) : "Today"}</div>${dayLine(between(all, a, b))}`; }).join("")}</div>
-  <div class="panel"><div class="prow"><b>Daily goal: ${goal()}h</b><div class="prow"><button class="icb" data-a="pf:goal:-1" aria-label="Lower goal">−</button><button class="icb" data-a="pf:goal:1" aria-label="Raise goal">+</button></div></div>${calendar(all)}</div>
-  <div class="panel"><b>Focus time</b>${tabsRow("cg", unit, [["d","Daily"],["w","Weekly"],["m","Monthly"],["y","Yearly"]])}<div class="chart">${bars.map(x => `<div>${x.m ? fm(x.m) : ""}<i style="height:${Math.round(x.m / mx * 80)}px"></i>${x.n}</div>`).join("")}</div></div>`;
+  <div class="panel"><b>Pomodoro records</b><div class="rec" style="margin-top:12px"><span></span><div class="hrs">${["0:00","4:00","8:00","12:00","16:00","20:00"].map(h => `<span>${h}</span>`).join("")}</div>${records}</div></div>
+  <div class="panel"><div class="prow"><b>Monthly focus goal</b><div class="prow"><button class="icb" data-a="pf:goal:-1" aria-label="Lower daily goal">−</button><b>${goal()}h</b><button class="icb" data-a="pf:goal:1" aria-label="Raise daily goal">+</button></div></div><p class="sub">Focus days: ${mins.length} · Goal-met days: ${met} · Completion: ${rate}%</p>${calendar(all)}</div>
+  <div class="panel"><b>Focus time</b><p class="sub">Highest: ${fm(Math.max(0, ...bars.map(x => x.m)))} · Average: ${fm(Math.round(sum(used) / (used.length || 1)))}</p>${tabsRow("cg", unit, [["d","Daily"],["w","Weekly"],["m","Monthly"],["y","Yearly"]])}<div class="gchart"><div class="yax"><span>${top}h</span><span>${top / 2}h</span><span>0</span></div><div class="plot">${bars.map(x => `<i title="${fm(x.m)}" style="height:${x.m / (top * 60) * 100}%"></i>`).join("")}</div><div class="xax">${bars.map(x => `<span>${x.n}</span>`).join("")}</div></div></div>
+  <div class="panel"><b>Tasks</b>${three([[done.length, "Completed"], [cnt("w"), "This week"], [cnt("d"), "Today"]])}</div>`;
 }
 function reportData(){
   const u = S.rr || "d", off = S.ro || 0, [a, b] = u === "t" ? [0, Date.now() + 1] : span(u, off);
@@ -1067,30 +1169,164 @@ function reportPage(){
   ${r.u === "t" ? "" : `<div class="panel"><b>Goal achievement: ${pc}%</b><div class="line" style="height:10px"><i style="left:0;width:${Math.min(100, pc)}%"></i></div><p class="sub">${fm(r.m)} of ${goal() * r.days}h</p></div>`}
   <div class="acts"><button class="btn p" data-a="pf:share">Share report</button></div>`;
 }
+// Daily login and streak sunlight is made once a day.
+function daily(){
+  const log = jget("rewards", []), d = todayKey(), has = (key, k) => log.some(x => x.k === k && dk(x.t) === key);
+  if (has(d, "login")) return;
+  let streak = 1; const c = new Date(); c.setDate(c.getDate() - 1); while (has(dk(c), "login")) { streak++; c.setDate(c.getDate() - 1); }
+  if (!lsSet("rewards", JSON.stringify([...log, {k:"login", t:Date.now()}].slice(-200)))) return;
+  addPts(10, "Daily login"); if (streak > 1) addPts(Math.min(20, streak * 2), streak + "-day streak");
+}
+// The tapped sunlight flies into the tree.
+function claim(id){
+  const l = jget("suns", []), o = l.find(x => x.id === id), b = document.querySelector('[data-a="pf:claim:' + id + '"]'); if (!o || !b) return;
+  const before = lvOf(pts());
+  if (!lsSet("suns", JSON.stringify(l.filter(x => x !== o))) || !lsSet("pts", String(pts() + o.p))) { toast("Could not save on this device"); return; }
+  b.disabled = true; b.classList.add("go"); b.style.left = "calc(50% - 31px)"; b.style.top = "62%";
+  setTimeout(() => { if (lvOf(pts()) > before) toast("🌳 Your tree reached: " + LN[lvOf(pts())][0]); S.grew = true; if (S.view === "profile") render(); S.grew = false; }, 750);
+}
+const circ = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const f1 = n => Math.round(n * 10) / 10;
+// Repeatable "random" numbers, so the tree keeps the same shape every time.
+function rng(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+const leaf = (x, y, a, k, f) => `<path d="M0 0Q7 -8 20 0Q7 8 0 0Z" fill="${f}" transform="translate(${f1(x)} ${f1(y)}) rotate(${Math.round(a)}) scale(${f1(k)})"/>`;
+// One limb that gets thinner toward its tip.
+function limb(x, y, cx, cy, ex, ey, w, we){
+  const a = Math.atan2(ey - y, ex - x) + Math.PI / 2, dx = Math.cos(a), dy = Math.sin(a), m = (w + we) / 2;
+  return `<path d="M${f1(x - dx * w)} ${f1(y - dy * w)}Q${f1(cx - dx * m)} ${f1(cy - dy * m)} ${f1(ex - dx * we)} ${f1(ey - dy * we)}L${f1(ex + dx * we)} ${f1(ey + dy * we)}Q${f1(cx + dx * m)} ${f1(cy + dy * m)} ${f1(x + dx * w)} ${f1(y + dy * w)}Z" fill="url(#bark)"/>`;
+}
+const LIMBS = [
+  [200,300, 172,262, 126,240, 8,3], [201,285, 232,250, 278,232, 8,3], [199,262, 178,222, 150,180, 8,2.5], [202,255, 224,212, 256,176, 7.5,2.5], [200,250, 194,195, 204,132, 9,2],
+  [150,249, 134,224, 110,214, 3.5,1.2], [250,240, 270,214, 296,206, 3.5,1.2], [171,213, 140,196, 122,168, 3.5,1.2], [231,207, 262,190, 282,152, 3.5,1.2], [198,196, 176,164, 170,128, 3.5,1.2], [200,182, 228,158, 234,122, 3.5,1.2]];
+const TIPS = [[126,240],[278,232],[150,180],[256,176],[204,132],[110,214],[296,206],[122,168],[282,152],[170,128],[234,122],[175,215],[228,205],[200,170]];
+function treeArt(lv, P){
+  if (lv === 0) return `<path d="M197 386Q200 362 197 345Q196 332 202 322L205 324Q201 336 203 347Q206 364 204 386Z" fill="#4d7c0f"/><path d="M201 324C176 330 160 316 158 300C180 296 198 306 201 324Z" fill="#65a30d"/><path d="M202 322C204 300 220 286 244 288C242 310 224 324 202 322Z" fill="#84cc16"/><path d="M201 324Q184 314 164 303M202 322Q220 306 240 291" stroke="#3f6212" stroke-width="1.5" fill="none"/><path d="M198 383q-12 2-18 8M203 383q11 2 19 7" stroke="#7c4a1e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  // Trunk flares into roots that run along the soil.
+  const wood = `<path d="M188 250C192 305 190 348 178 370C168 384 150 386 130 394C154 393 168 392 180 387C177 394 170 399 160 404C178 402 188 395 194 388C196 396 196 402 192 411C203 404 206 395 207 388C214 396 224 401 240 402C229 396 224 391 222 386C236 392 252 391 272 395C250 385 232 383 222 370C210 348 208 305 212 250Z" fill="url(#bark)"/><path d="M196 370Q200 320 196 275M206 378Q203 345 207 305" stroke="#3b220d" stroke-width="1.6" fill="none" opacity=".6"/>` + LIMBS.map(l => limb(...l)).join("");
+  const r = rng(7);
+  if (lv === 1) return wood + TIPS.slice(0, 11).map(t => leaf(t[0], t[1], -60 + r() * 30, .6, "#84cc16") + leaf(t[0], t[1], -130 - r() * 30, .5, "#65a30d")).join("");
+  const spread = lv === 3 ? 38 : 31, count = lv === 3 ? 62 : 40;
+  const cluster = (tones, dy) => TIPS.map(([x, y]) => { let o = ""; for (let i = 0; i < count / 2; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * spread; o += leaf(x + Math.cos(a) * d - 8, y + Math.sin(a) * d * .8 + dy, r() * 360, .65 + r() * .45, tones[i % tones.length]); } return o; }).join("");
+  const apple = ([x, y]) => `<g transform="translate(${x} ${y})"><path d="M0 -6C5 -11 13 -7 12 1C11 9 5 13 0 10C-5 13 -11 9 -12 1C-13 -7 -5 -11 0 -6Z" fill="url(#red)"/><path d="M0 -6q0-6 4-9" stroke="#5b3410" stroke-width="1.8" fill="none"/><ellipse cx="-5" cy="-2" rx="2.5" ry="3.5" fill="#fff" opacity=".55"/></g>`;
+  const fruit = lv === 3 ? [[140,196],[262,190],[204,150],[118,224],[284,220],[226,206],[176,222],[252,152],[158,154],[214,116],[190,190],[296,178]].slice(0, Math.min(12, 6 + Math.floor((P - LV[3]) / 60))).map(apple).join("") : "";
+  return `<g class="crown">${cluster(["#14532d","#166534"], 6)}</g>` + wood + `<g class="crown">${cluster(["#15803d","#16a34a","#22c55e","#16a34a"], -2)}${cluster(["#4ade80","#86efac","#22c55e"], -10).replace(/scale\([\d.]+\)/g, "scale(.5)")}${fruit}</g>`;
+}
+function scene(P){
+  const lv = lvOf(P), next = LV[lv + 1], frac = next ? (P - LV[lv]) / (next - LV[lv]) : 1, r = rng(23);
+  const cloud = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path class="cloud" d="M0 16q-16 0-14-11q2-9 13-8q3-14 19-14q15 0 18 12q15-2 16 10q0 11-14 11z" fill="#fff" opacity=".85"/></g>`;
+  const rays = Array.from({length:16}, (_, i) => `<path d="M327.5 ${i % 2 ? 28 : 16}L330 ${i % 2 ? 6 : -14}L332.5 ${i % 2 ? 28 : 16}L330 42Z" fill="${i % 2 ? "#fb923c" : "#f4511e"}" transform="rotate(${i * 22.5} 330 74)"/>`).join("");
+  const blade = (x, y, k, f) => `<path d="M${f1(x - 5 * k)} ${f1(y)}Q${f1(x - 3 * k)} ${f1(y - 8 * k)} ${f1(x - 7 * k)} ${f1(y - 13 * k)}Q${f1(x)} ${f1(y - 8 * k)} ${f1(x)} ${f1(y - 3 * k)}Q${f1(x + k)} ${f1(y - 14 * k)} ${f1(x + 6 * k)} ${f1(y - 17 * k)}Q${f1(x + 3 * k)} ${f1(y - 7 * k)} ${f1(x + 5 * k)} ${f1(y)}Z" fill="${f}"/>`;
+  let grass = ""; for (let i = 0; i < 70; i++) { const y = 352 + r() * 86; grass += blade(r() * 400, y, .35 + (y - 350) / 130, i % 3 ? "#3f7d20" : "#86c440"); }
+  let front = ""; for (let i = 0; i < 16; i++) front += blade(150 + r() * 104, 388 + r() * 14, .45 + r() * .35, i % 2 ? "#4d8c27" : "#6fae35");
+  return `<svg viewBox="0 0 400 440" role="img" aria-label="Your ${LN[lv][0]}"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".55" stop-color="#cfe8fd"/><stop offset=".8" stop-color="#ffe9cf"/></linearGradient><radialGradient id="glow"><stop offset=".25" stop-color="#fef08a"/><stop offset="1" stop-color="#fef08a" stop-opacity="0"/></radialGradient><radialGradient id="sun"><stop offset="0" stop-color="#ffd166"/><stop offset=".6" stop-color="#ff7b2e"/><stop offset="1" stop-color="#e8431f"/></radialGradient><linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc63f"/><stop offset="1" stop-color="#4d8c27"/></linearGradient><linearGradient id="bark" gradientUnits="userSpaceOnUse" x1="176" y1="0" x2="226" y2="0"><stop offset="0" stop-color="#9a6a3a"/><stop offset=".5" stop-color="#74481f"/><stop offset="1" stop-color="#46290f"/></linearGradient><radialGradient id="red" cx=".35" cy=".3"><stop offset="0" stop-color="#ff6b5e"/><stop offset="1" stop-color="#b91c1c"/></radialGradient><radialGradient id="soil"><stop offset="0" stop-color="#5a3514"/><stop offset=".55" stop-color="#6b4a1c" stop-opacity=".8"/><stop offset="1" stop-color="#6b4a1c" stop-opacity="0"/></radialGradient></defs>
+  <rect width="400" height="440" fill="url(#sky)"/>${circ(330,74,62,"url(#glow)")}${circ(330,74,27,"#fde047")}${cloud(44,96,1.1)}${cloud(236,160,.7)}
+  <path d="M0 346Q200 332 400 346V440H0Z" fill="url(#land)"/><ellipse cx="200" cy="392" rx="${lv ? 108 : 48}" ry="${lv ? 20 : 12}" fill="url(#soil)"/>${grass}
+  <g class="tree"><g transform="translate(200 390) scale(${f1((.9 + .1 * frac) * 100) / 100}) translate(-200 -390)">${treeArt(lv, P)}</g></g>${front}</svg>`;
+}
+const SUNNY = `<svg viewBox="-32 -32 64 64" aria-hidden="true">${Array.from({length:10}, (_, i) => `<path d="M-6 -18Q0 -36 6 -18Z" fill="#fbbf24" transform="rotate(${i * 36})"/>`).join("")}<circle r="20" fill="#fde047" stroke="#f59e0b" stroke-width="3"/><path d="M-11 -6Q-7 -14 2 -13" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`;
 function forestPage(){
-  const P = pts(), lv = lvOf(P), nx = LV[lv + 1];
-  const recent = sess().sort((a, b) => b.t - a.t).slice(0, 8);
-  return `<div class="panel" style="text-align:center;background:linear-gradient(#0c4a6e,#155e75 60%,#3f6212);color:#fff"><b>Level ${lv + 1}: ${LN[lv][0]}</b><div style="max-width:240px;margin:0 auto">${treeSvg(lv)}</div><div class="line"><i style="left:0;width:${nx ? (P - LV[lv]) / (nx - LV[lv]) * 100 : 100}%;background:#facc15"></i></div><p>${P}${nx ? " / " + nx : ""} points</p></div>
-  <h2>Recent activity</h2>${recent.map(x => `<div class="task"><span class="tname"><b>${x.id ? "Practised " + esc(x.c || "a paper") : "Focus session"}</b><div class="sub">${fm(x.m)}${x.p ? " · +" + x.p + " points" : ""}</div></span><span class="sub">${day(x.t)}</span></div>`).join("") || '<p class="sub">Finish a timer to start growing your tree.</p>'}`;
+  daily();
+  const P = pts(), lv = lvOf(P), next = LV[lv + 1], suns = jget("suns", []);
+  const at = [[6,14],[27,6],[50,13],[9,33],[73,27],[36,27]];
+  const orbs = suns.slice(0, 6).map((o, i) => `<button class="orb" style="left:${at[i][0]}%;top:${at[i][1]}%;animation-delay:-${i * .6}s" data-a="pf:claim:${o.id}" aria-label="Collect ${o.p} grams of sunlight from ${esc(o.n)}">${SUNNY}<b>${o.p}g</b></button>`).join("");
+  const log = jget("sunlog", []).slice(-8).reverse();
+  return `<div class="fs2${S.grew ? " grew" : ""}">${scene(P)}${orbs}</div>
+  <div class="panel"><div class="prow"><b>Level ${lv + 1}: ${LN[lv][0]}</b><span class="sub">${P}g${next ? " / " + next + "g" : ""}</span></div><div class="line" style="height:12px"><i style="left:0;width:${next ? (P - LV[lv]) / (next - LV[lv]) * 100 : 100}%;background:#facc15"></i></div><p class="sub">${suns.length ? "Tap the sunlight to feed your tree" + (suns.length > 6 ? " (" + (suns.length - 6) + " more waiting)" : "") + ". " : ""}${next ? next - P + "g more to reach " + LN[lv + 1][0] + "." : "Your tree is bearing fruit!"}</p>
+  <div class="stages">${[["🌱",0],["🌿",1],["🌳",2],["🍎",3]].map(([ic, i]) => `<div class="${i === lv ? "on" : ""}"><b>${ic}</b>${LN[i][0]}<br>${LV[i]}g</div>`).join("")}</div></div>
+  <div class="panel"><b>How to earn sunlight</b><p class="sub">Focus timer: 1g a minute (200g a day) · Practise a paper 5+ min: 10–22g · Solve a question: 15g · Upload a paper: 20g · Finish a task: 5g (10 a day) · Daily login: 10g, plus a streak bonus</p></div>
+  <h2>Recent activity</h2>${log.map(x => `<div class="task"><span class="tname"><b>${esc(x.n)}</b><div class="sub">Generated ${x.p}g of sunlight</div></span><span class="sub">${day(x.t)}</span></div>`).join("") || '<p class="sub">Nothing yet.</p>'}`;
 }
 function histList(l){
   return l.length ? `<div class="list">${l.slice(0, 10).map(x => `<button class="cr" data-a="reopen:${x.id}"><span class="ct">${x.s ? "✅" : "📝"}</span><span><span class="code">${esc(x.c || "Paper")} ${esc(x.y || "")}</span><b>${day(x.t)} · ${fm(x.m)}</b></span></button>`).join("")}</div>` : '<p class="sub">Nothing yet.</p>';
 }
+// ---- Leaderboard and groups (need internet and sign-in) ----
+const socKey = () => [S.ptab, S.days || 7, S.gid || "", S.user && S.user.id].join("|");
+// Send the last 7 days of study minutes. Only time studied after joining counts.
+async function syncFocus(since){
+  const from = new Date(since).getTime(), by = {};
+  sess().filter(x => x.t >= from && x.t > Date.now() - 6 * 864e5).forEach(x => { const k = dk(x.t); by[k] = (by[k] || 0) + x.m; });
+  const rows = Object.entries(by).map(([day, m]) => ({user_id:S.user.id, day, minutes:Math.min(960, m)}));
+  if (rows.length) await sb.from("focus_days").upsert(rows);
+}
+async function loadSoc(){
+  const key = socKey(); S.soc = {key, loading:true};
+  const out = {key};
+  try {
+    const me = await sb.from("study_profiles").select("nickname,created_at").eq("user_id", S.user.id).maybeSingle();
+    if (me.error) throw me.error;
+    out.me = me.data;
+    if (me.data) {
+      await syncFocus(me.data.created_at);
+      const r = S.ptab === "board" ? await sb.rpc("leaderboard", {days:S.days || 7}) : S.gid ? await sb.rpc("group_board", {gid:S.gid, days:S.days || 7}) : await sb.rpc("list_groups");
+      if (r.error) throw r.error;
+      out.rows = r.data || [];
+    }
+  } catch (_) { out.err = "Could not load. Check your internet. The admin may also need to run the database update."; }
+  if (S.soc.key !== key) return;
+  S.soc = out; if (S.view === "profile") render();
+}
+function ranks(rows){
+  return rows.length ? rows.map((r, i) => `<div class="tc"${r.me ? ' style="border-color:var(--accent)"' : ""}><b style="width:30px">${["🥇","🥈","🥉"][i] || i + 1}</b><span class="tname">${esc(r.nickname)}${r.me ? " (you)" : ""}</span><b class="code">${fm(r.minutes)}</b></div>`).join("") : '<p class="sub">No study time yet. Finish a focus session to appear here.</p>';
+}
+function socialPage(){
+  if (!S.user) return `<div class="panel"><p>Sign in to see the leaderboard and join groups.</p><button class="btn p" data-a="signin">Sign in with Google</button></div>`;
+  if (!navigator.onLine) return '<div class="empty"><b>You are offline</b>This page needs internet.</div>';
+  if (!S.soc || S.soc.key !== socKey()) loadSoc();
+  const d = S.soc;
+  if (d.loading) return '<div class="sk"></div>';
+  if (d.err) return `<div class="empty"><b>Something went wrong</b>${d.err}<div class="acts" style="justify-content:center"><button class="btn" data-a="pf:retry">Try again</button></div></div>`;
+  if (!d.me) return `<form id="lbjoin" class="panel"><b>Choose a nickname</b><p class="sub">Others will see your nickname and study time, never your email. Only time studied after you join counts.</p><label class="fld"><span>Nickname</span><input name="nick" minlength="2" maxlength="24" required></label><button class="btn p" style="margin-top:12px" type="submit">Join</button></form>`;
+  const period = tabsRow("days", String(S.days || 7), [["1","Today"],["7","7 days"],["30","30 days"],["3650","All time"]]);
+  const quit = '<div class="acts"><button class="chip" data-a="pf:quit">Delete my leaderboard data</button></div>';
+  if (S.ptab === "board") return period + ranks(d.rows) + quit;
+  if (S.gid) return `<div class="acts"><button class="chip" data-a="pf:shut">← All groups</button></div><h2>${esc(S.gname || "Group")}</h2>${period}${ranks(d.rows)}`;
+  return `${d.rows.map(g => `<div class="panel"><b>${esc(g.name)}</b><p class="sub">${esc(g.about)}</p><p class="sub">👤 ${g.members} · ⏱️ ${fm(g.minutes)} in 30 days</p><div class="acts">${g.joined ? `<button class="btn p" data-a="pf:open:${g.id}">Open</button><button class="btn" data-a="pf:leave:${g.id}">Leave</button>` : `<button class="btn p" data-a="pf:join:${g.id}">Join</button>`}${g.mine || S.isAdmin ? `<button class="btn r" data-a="pf:gdel:${g.id}">Delete</button>` : ""}</div></div>`).join("") || '<p class="sub">No groups yet. Create the first one.</p>'}
+  <form id="grpf" class="panel"><b>Create a group</b><label class="fld"><span>Group name</span><input name="gname" minlength="3" maxlength="40" required></label><label class="fld"><span>About (optional)</span><input name="about" maxlength="120"></label><button class="btn p" style="margin-top:12px" type="submit">Create group</button></form>${quit}`;
+}
+async function socForm(form){
+  const f = form.elements;
+  if (form.id === "lbjoin") {
+    const r = await sb.from("study_profiles").insert({user_id:S.user.id, nickname:f.nick.value.trim()});
+    if (r.error) { toast(r.error.code === "23505" ? "That nickname is taken" : "Could not join. Try again."); return; }
+  } else {
+    const r = await sb.from("study_groups").insert({name:f.gname.value.trim(), about:f.about.value.trim(), owner:S.user.id}).select().single();
+    if (r.error) { toast(r.error.message.includes("Too many") ? "You can own up to 3 groups" : "Could not create the group"); return; }
+    await sb.from("group_members").insert({group_id:r.data.id, user_id:S.user.id});
+  }
+  S.soc = null; render();
+}
+let armSoc = "";
+async function socAct(x, y){
+  if (x === "days") S.days = +y;
+  else if (x === "open") { S.gid = y; const g = (S.soc.rows || []).find(r => r.id === y); S.gname = g && g.name; }
+  else if (x === "shut") S.gid = "";
+  else if (x !== "retry") {
+    if ((x === "gdel" || x === "quit") && armSoc !== x + y) { armSoc = x + y; toast("Tap again to confirm"); setTimeout(() => armSoc = "", 4000); return; }
+    armSoc = "";
+    const r = x === "join" ? await sb.from("group_members").insert({group_id:y, user_id:S.user.id})
+      : x === "leave" ? await sb.from("group_members").delete().eq("group_id", y).eq("user_id", S.user.id)
+      : x === "gdel" ? await sb.from("study_groups").delete().eq("id", y)
+      : await sb.from("study_profiles").delete().eq("user_id", S.user.id);
+    if (r.error) toast("That did not work. Try again.");
+  }
+  S.soc = null; render();
+}
 function profile(){
   const tab = S.ptab || "home";
+  if (tab === "list") return `${pageHead({open:"Tasks", today:"Today", planned:"Planned", cal:"Calendar", done:"Completed"}[S.tf] || "Tasks", "")}<div id="tasks">${tasksInner()}</div>`;
+  if (tab === "board" || tab === "groups") return pageHead(tab === "board" ? "Leaderboard" : "Groups", "") + socialPage();
   if (tab !== "home") return `${pageHead({stats:"Statistics", report:"Report", forest:"Forest"}[tab], "")}${tab === "stats" ? statsPage() : tab === "report" ? reportPage() : forestPage()}`;
-  const h = [...hist()].reverse(), t = tasks(), today = between(sess(), span("d",0)[0], Date.now() + 1);
-  const nav = (k, ic, n) => `<button class="fti" data-a="pf:go:${k}"><span class="em">${ic}</span>${n}</button>`;
-  const row = (k, n, v) => `<button class="nrow" data-a="pf:${k}"><span>${n}</span><span class="sub">${v}</span></button>`;
-  const who = S.user ? `<div class="prow"><div><b>${esc(myName())}</b><div class="sub">${esc(S.user.email || "")}</div></div><button class="btn" data-a="logout">Sign out</button></div>` : `<div class="prow"><b>Not signed in</b><button class="btn p" data-a="signin">Sign in with Google</button></div>`;
-  return `<h1>My profile</h1><div class="panel">${who}</div>
-  <div class="ft" style="grid-template-columns:repeat(3,1fr)">${nav("forest","🌱","Forest")}${nav("stats","📊","Statistics")}${nav("report","🏆","Report")}</div>
-  <div class="panel">${row("go:report", "☀️ Today", fm(sum(today)))}${row("tf:open", "📥 Tasks", t.filter(x => !x.done).length)}${row("tf:done", "✔️ Completed", t.filter(x => x.done).length)}</div>
-  <div class="panel" id="pomo">${pomoInner()}</div><div class="panel" id="tasks">${tasksInner()}</div>
+  const h = [...hist()].reverse();
+  const icon = (k, ic, n) => `<button class="chip" data-a="pf:go:${k}">${ic} ${n}</button>`;
+  const row = (k, n) => { const l = taskList(k), m = l.reduce((a, x) => a + (x.min || 0), 0); return `<button class="nrow" data-a="pf:go:${k}"><span>${n}</span><span class="sub">${k === "cal" ? "" : (m ? fm(m) + " · " : "") + l.length}</span></button>`; };
+  return `<h1>${S.user ? esc(myName()) : "My profile"}</h1><div class="chips">${icon("forest","🌱","Forest")}${icon("stats","📊","Statistics")}${icon("report","📋","Report")}${icon("board","🏆","Leaderboard")}${icon("groups","👥","Groups")}</div>
+  <div class="panel">${row("today","☀️ Today")}${row("planned","🗓️ Planned")}${row("cal","📅 Calendar")}${row("done","✔️ Completed")}${row("open","📥 Tasks")}</div>
+  <div class="panel" id="pomo">${pomoInner()}</div>
   <h2>Solved questions</h2>${histList(h.filter(x => x.s))}<h2>Previous questions</h2>${histList(h)}
-  <p class="sub">Your progress is saved on this device only.</p>`;
+  <p class="sub">Your progress is saved on this device only.</p><div class="acts">${S.user ? '<button class="btn" data-a="logout">Sign out</button>' : '<button class="btn p" data-a="signin">Sign in with Google</button>'}</div>`;
 }
 function pfAct(x, y){
+  if (["days","open","shut","join","leave","gdel","quit","retry"].includes(x)) { socAct(x, y); return; }
   if (x === "go") { location.hash = "#me=" + y; return; }
   if (x === "share") {
     const r = reportData(), text = `My Onlynotes study report (${r.name}): ${fm(r.m)} focus, ${r.l.length} sessions, ${r.done} tasks done.`;
@@ -1099,8 +1335,9 @@ function pfAct(x, y){
   }
   if (x === "tf") S.tf = y; else if (x === "cg") S.cg = y; else if (x === "rr") { S.rr = y; S.ro = 0; }
   else if (x === "ro") S.ro = Math.min(0, (S.ro || 0) + +y); else if (x === "mo") S.mo = Math.min(0, (S.mo || 0) + +y);
+  else if (x === "claim") claim(y); else if (x === "cd") S.cd = y; else if (x === "cm") S.cm = (S.cm || 0) + +y;
   else if (x === "goal") lsSet("goal", String(Math.max(1, Math.min(16, goal() + +y))));
-  render(); if (x === "tf") $("#tasks").scrollIntoView();
+  render();
 }
 function openZoom(src){
   const z = document.createElement("div"); z.id = "zoom"; z.style.cssText = "position:fixed;inset:0;z-index:70;background:#000;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom";
@@ -1198,7 +1435,7 @@ function logPractice(id, tt){
   const h = hist(), em = tt ? (Date.now() - tt.start) / 60000 : 0, pp = findPaper(id) || {}, today = dk(Date.now());
   let pt = em >= 5 ? 10 + Math.min(12, Math.floor(em / 5)) : 0; if (pt && h.some(x => x.id === id && x.p > 0 && dk(x.t) === today)) pt = 0;
   h.push({id, t:Date.now(), m: tt ? Math.max(1, Math.round(em)) : 0, p:pt, c:pp.course_code, e:pp.exam_type, y:pp.exam_year});
-  if (pt) { addPts(pt); toast("+" + pt + " " + L("points", "পয়েন্ট")); } else toast(L("Practise 5+ minutes on a new paper to earn points.", "পয়েন্ট পেতে নতুন প্রশ্নে ৫+ মিনিট অনুশীলন করুন।"));
+  if (pt) { addPts(pt, "Practised a paper"); toast("+" + pt + " " + L("g sunlight", "গ্রাম রোদ")); } else toast(L("Practise 5+ minutes on a new paper to earn points.", "পয়েন্ট পেতে নতুন প্রশ্নে ৫+ মিনিট অনুশীলন করুন।"));
   try { localStorage.setItem("onlynotes-hist", JSON.stringify(h.slice(-200))); } catch (_) {}
 }
 function histBox(){
@@ -1229,8 +1466,8 @@ function coursePage(){
 // The address bar decides which page shows, so the phone's Back button works.
 function route(){
   const h = location.hash, m = h.match(/^#course=(.+)$/);
-  const me = h.match(/^#me=(stats|report|forest)$/);
-  if (me) { S.view = "profile"; S.ptab = me[1]; }
+  const me = h.match(/^#me=(stats|report|forest|board|groups|today|planned|open|done|cal)$/);
+  if (me) { const page = /^(stats|report|forest|board|groups)$/.test(me[1]); S.view = "profile"; S.ptab = page ? me[1] : "list"; if (!page) S.tf = me[1]; S.pop = ""; S.addOpen = false; S.soc = null; S.gid = ""; }
   else if (h === "#bank") S.view = "bank";
   else if (m) { S.view = "course"; try { S.course = decodeURIComponent(m[1]); } catch (_) { S.course = m[1]; } }
   else if (!h && S.view === "profile") S.ptab = "home";
@@ -1394,6 +1631,7 @@ document.addEventListener("click", async e => {
 });
 document.addEventListener("change", e => {
   if (e.target.dataset.task) tickTask(e.target.dataset.task, e.target.checked);
+  if (e.target.id === "tcourse") draft().course = e.target.value;
   if (e.target.id === "bgf" && e.target.files[0]) setPhoto(e.target.files[0]);
   if (e.target.id === "ftask") PM.task = e.target.value;
   if (e.target.id === "aun") { S.au = e.target.value; const l = $("#alist"); if (l) l.innerHTML = approvedList(); }
@@ -1402,14 +1640,16 @@ document.addEventListener("change", e => {
   if (e.target.id === "deps") { S.dept = e.target.value; S.course = ""; try { localStorage.setItem("onlynotes-dept", S.dept); } catch (_) {} render(); }
   if (e.target.name === "uni" && e.target.form && (e.target.form.id === "addc" || e.target.form.id === "ed")) { const d = e.target.form.elements.dept; if (d) d.innerHTML = deptOpts(e.target.value, ""); }
 });
+document.addEventListener("focusin", e => { if (e.target.form && e.target.form.id === "tkf") { S.addOpen = true; e.target.form.classList.add("open"); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { if ($("#flip")) closeFlip(); else if ($("#focus")) closeFocus(); else closeP(); } });
-document.addEventListener("input", e => { if (e.target.id === "aqs") { S.aq = e.target.value; const l = $("#alist"); if (l) l.innerHTML = approvedList(); } if (e.target.id === "q") { S.q = e.target.value; $("#res").innerHTML = results(); textSearch(); } if (e.target.id === "uq") uniBody(); if (e.target.id === "bq") { S.bq = e.target.value; $("#bres").innerHTML = cgrid(); } });
+document.addEventListener("input", e => { if (e.target.id === "aqs") { S.aq = e.target.value; const l = $("#alist"); if (l) l.innerHTML = approvedList(); } if (e.target.id === "q") { S.q = e.target.value; $("#res").innerHTML = results(); textSearch(); } if (e.target.id === "uq") uniBody(); if (e.target.form && e.target.form.id === "tkf" && e.target.name === "title") draft().title = e.target.value; if (e.target.id === "bq") { S.bq = e.target.value; $("#bres").innerHTML = cgrid(); } });
 document.addEventListener("submit", async e => {
   e.preventDefault();
   if (e.target.id === "up") submitUpload(e.target);
   if (e.target.id === "reqf") sendReq(e.target);
   if (e.target.id === "repf") sendRep(e.target);
   if (e.target.id === "exf") setExam(e.target);
+  if (e.target.id === "lbjoin" || e.target.id === "grpf") socForm(e.target);
   if (e.target.id === "tkf") addTask(e.target);
   if (e.target.id === "cusf") setCustom(e.target);
   if (e.target.id === "solf") addSocial(e.target, "solutions");
